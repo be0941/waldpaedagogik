@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Waldpädagogik – Karteikarten-Lernapp</title>
+  <link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#1f4d36" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="description" content="Karteikarten-Lernapp für die theoretische Prüfung: Staatliches Zertifikat Waldpädagogik (Stand November 2023) mit allen 156 Fragen." />
   <style>
     :root {
@@ -1533,5 +1536,12 @@
       }
     })();
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
 </body>
 </html>
