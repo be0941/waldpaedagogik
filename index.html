@@ -1,164 +1,1537 @@
 <!DOCTYPE html>
-<html lang="de" class="light">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Waldpädagogik – Karteikarten-Lernapp</title>
   <meta name="description" content="Karteikarten-Lernapp für die theoretische Prüfung: Staatliches Zertifikat Waldpädagogik (Stand November 2023) mit allen 156 Fragen." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            forest: {
-              50: '#f3f7f4',
-              100: '#e2ebe4',
-              200: '#c6d8ca',
-              300: '#9ebe9f',
-              400: '#729c77',
-              500: '#517d57',
-              600: '#3d6342',
-              700: '#324f36',
-              800: '#2a402d',
-              900: '#233526',
-              950: '#121d14',
-            },
-            parchment: '#f8f6f1',
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    /* 3D Flip Animation */
-    .perspective {
-      perspective: 1400px;
+    :root {
+      --bg: #f6f7f3;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --border: #d7e0d4;
+      --text: #1c241d;
+      --text-muted: #556356;
+      --accent: #1f4d36;
+      --accent-hover: #173a29;
+      --accent-soft: #e3ede6;
+      --accent-text: #ffffff;
+      --again: #c2410c;
+      --again-bg: #fff1eb;
+      --again-border: #fdba74;
+      --unsure: #a16207;
+      --unsure-bg: #fefce8;
+      --unsure-border: #fde047;
+      --known: #15803d;
+      --known-bg: #f0fdf4;
+      --known-border: #86efac;
+      --shadow: 0 8px 24px rgba(31, 77, 54, 0.08);
+      --radius: 16px;
     }
+
+    html.dark {
+      --bg: #101712;
+      --surface: #18231b;
+      --surface-alt: #213025;
+      --border: #2c4031;
+      --text: #edf2ee;
+      --text-muted: #9eb0a1;
+      --accent: #3d7a58;
+      --accent-hover: #4b926b;
+      --accent-soft: #213829;
+      --accent-text: #ffffff;
+      --again: #fb923c;
+      --again-bg: #361d12;
+      --again-border: #7c2d12;
+      --unsure: #facc15;
+      --unsure-bg: #33290b;
+      --unsure-border: #713f12;
+      --known: #4ade80;
+      --known-bg: #122e1c;
+      --known-border: #166534;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap {
+      padding-bottom: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .seg-known { background-color: var(--known); }
+    .seg-unsure { background-color: var(--unsure); }
+    .seg-again { background-color: var(--again); }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      min-height: 38px;
+    }
+
+    button:hover {
+      background-color: var(--surface-alt);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 38px;
+      height: 38px;
+    }
+
+    .btn-label {
+      display: inline;
+    }
+
+    @media (max-width: 600px) {
+      .btn-label-hide-sm {
+        display: none;
+      }
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 20px 0 40px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Quick Start Bar */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .quick-actions button {
+      flex: 1 1 200px;
+      padding: 12px 16px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    /* Topics Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .topic-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .topic-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topic-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    html.dark .topic-count {
+      color: #a7f3c8;
+    }
+
+    .topic-stats {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Study View */
+    .study-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .study-info {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .study-info span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .card-scene {
+      perspective: 1400px;
+      margin-bottom: 16px;
+    }
+
     .card-inner {
       position: relative;
       width: 100%;
       min-height: 360px;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
+      cursor: pointer;
     }
+
     .card-inner.is-flipped {
       transform: rotateY(180deg);
     }
+
     .card-face {
+      position: absolute;
+      inset: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      overflow-y: auto;
     }
+
     .card-back {
       transform: rotateY(180deg);
+      cursor: default;
     }
-    /* Custom subtle scrollbar */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      color: var(--text-muted);
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(81, 125, 87, 0.35);
-      border-radius: 9999px;
+
+    .badge-topic {
+      background-color: var(--accent-soft);
+      color: var(--accent);
     }
-    .dark .custom-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(158, 190, 159, 0.3);
+
+    html.dark .badge-topic {
+      color: #a7f3c8;
     }
-    /* Formatted answer content */
+
+    .badge-known { background-color: var(--known-bg); color: var(--known); border: 1px solid var(--known-border); }
+    .badge-unsure { background-color: var(--unsure-bg); color: var(--unsure); border: 1px solid var(--unsure-border); }
+    .badge-again { background-color: var(--again-bg); color: var(--again); border: 1px solid var(--again-border); }
+
+    .question-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 16px 8px;
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .answer-body {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text);
+      flex: 1;
+    }
+
     .answer-body ul {
-      list-style-type: disc;
-      padding-left: 1.25rem;
-      margin-top: 0.4rem;
-      margin-bottom: 0.4rem;
+      padding-left: 20px;
+      margin: 6px 0;
     }
+
     .answer-body li {
-      margin-bottom: 0.25rem;
+      margin-bottom: 4px;
     }
+
     .answer-body p {
-      margin-bottom: 0.45rem;
+      margin-bottom: 8px;
     }
-    .answer-body p:last-child {
-      margin-bottom: 0;
-    }
+
     .answer-body table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.5rem;
+      margin: 8px 0;
       font-size: 0.85rem;
     }
-    .answer-body th, .answer-body td {
-      border: 1px solid rgba(81, 125, 87, 0.25);
-      padding: 0.4rem 0.5rem;
+
+    .answer-body th,
+    .answer-body td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
       text-align: left;
       vertical-align: top;
     }
-    .dark .answer-body th, .dark .answer-body td {
-      border-color: rgba(158, 190, 159, 0.22);
-    }
+
     .answer-body th {
-      background-color: rgba(81, 125, 87, 0.1);
+      background-color: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .svg-box {
+      margin-top: 14px;
+      padding: 12px;
+      background-color: var(--surface-alt);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Rating & Navigation */
+    .study-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-again {
+      background-color: var(--again-bg);
+      color: var(--again);
+      border-color: var(--again-border);
+      padding: 12px;
+    }
+
+    .btn-unsure {
+      background-color: var(--unsure-bg);
+      color: var(--unsure);
+      border-color: var(--unsure-border);
+      padding: 12px;
+    }
+
+    .btn-known {
+      background-color: var(--known-bg);
+      color: var(--known);
+      border-color: var(--known-border);
+      padding: 12px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    kbd {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 0.72rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-sm {
+      max-width: 500px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .search-controls input {
+      flex: 1 1 220px;
+    }
+
+    .search-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-item:hover {
+      border-color: var(--accent);
+    }
+
+    .search-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .search-item-q {
+      font-size: 0.9rem;
       font-weight: 600;
     }
-    .dark .answer-body th {
-      background-color: rgba(158, 190, 159, 0.12);
+
+    .data-section {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-section:last-child {
+      border-bottom: none;
+    }
+
+    .data-section h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .data-section p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
     }
   </style>
 </head>
-<body class="bg-parchment text-stone-800 dark:bg-forest-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
+<body>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-parchment/90 dark:bg-forest-950/90 backdrop-blur border-b border-forest-200/70 dark:border-forest-800/70">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-forest-700 dark:bg-forest-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <!-- Pine tree icon -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L6 9h3l-4 6h4l-3 5h12l-3-5h4l-4-6h3L12 2z"></path>
-            <path d="M12 20v2"></path>
-          </svg>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand" id="btnHomeLogo" title="Zur Themen-Übersicht">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L6 9h3l-4 6h4l-3 5h12l-3-5h4l-4-6h3L12 2z"></path>
+              <path d="M12 20v2"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Waldpädagogik</h1>
+            <p>Staatliches Zertifikat · 156 Karten</p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-forest-900 dark:text-forest-50 truncate">Waldpädagogik</h1>
-          <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">Staatliches Zertifikat · 156 Karten</p>
+        <div class="header-actions">
+          <button id="btnOpenSearch" title="Suche & Übersicht">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <span class="btn-label-hide-sm">Suche &amp; Übersicht</span>
+          </button>
+          <button id="btnOpenData" title="Export / Import &amp; Reset">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span class="btn-label-hide-sm">Daten</span>
+          </button>
+          <button id="btnTheme" class="btn-icon" title="Dark Mode umschalten" aria-label="Dark Mode umschalten">
+            <span id="themeIcon">🌙</span>
+          </button>
         </div>
       </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btnOverview" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-forest-900 border border-forest-200 dark:border-forest-700 text-forest-800 dark:text-forest-100 hover:bg-forest-50 dark:hover:bg-forest-800 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <span class="hidden sm:inline">Suche & Übersicht</span>
-        </button>
-
-        <button id="btnShortcuts" title="Tastenkürzel" class="p-2 rounded-xl bg-white dark:bg-forest-900 border border-forest-200 dark:border-forest-700 text-forest-800 dark:text-forest-100 hover:bg-forest-50 dark:hover:bg-forest-800 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
-          </svg>
-        </button>
-
-        <button id="btnTheme" title="Dark Mode umschalten" class="p-2 rounded-xl bg-white dark:bg-forest-900 border border-forest-200 dark:border-forest-700 text-forest-800 dark:text-forest-100 hover:bg-forest-50 dark:hover:bg-forest-800 transition">
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="globalProgressText">Lernstand: 0 / 156 gewusst (0%)</span>
+          <span id="globalProgressDetail">0 unsicher · 0 nochmal · 156 offen</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-seg seg-known" id="barKnown" style="width: 0%"></div>
+          <div class="progress-seg seg-unsure" id="barUnsure" style="width: 0%"></div>
+          <div class="progress-seg seg-again" id="barAgain" style="width: 0%"></div>
+        </div>
       </div>
     </div>
+  </header>
 
-    <!-- Global Progress Bar -->
-    <div class="max-w-5xl mx-auto px-4 pb-2.5">
-      <div class="flex items-center justify-between text-[11px] text-stone-600 dark:text-stone-400 mb-1 flex-wrap gap-x-3 gap-y-0.5">
-        <span id="progressSummary" class="font-medium text-forest-800 dark:text-forest-200">Lernstand: 0 / 156 gewusst (0%)</span>
-        <div class="flex items-center gap-3">
-          <span
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Dashboard View -->
+    <section id="dashboardView">
+      <div class="quick-actions">
+        <button class="btn-primary" id="btnStartAll">Alle 156 gemischt starten</button>
+        <button id="btnStartOpen">Nur offene &amp; unsichere lernen</button>
+        <button id="btnStartAgain">Nur „Nochmal“ wiederholen</button>
+      </div>
+      <h2 class="section-title">16 Themenbereiche</h2>
+      <div class="topics-grid" id="topicsGrid"></div>
+    </section>
+
+    <!-- Study View -->
+    <section id="studyView" class="hidden">
+      <div class="study-topbar">
+        <button id="btnBackDashboard">← Übersicht</button>
+        <div class="study-info" id="studyDeckTitle">Deck</div>
+        <button id="btnShuffle">🔀 Mischen</button>
+      </div>
+
+      <div class="card-scene">
+        <div class="card-inner" id="cardInner" role="button" tabindex="0" aria-label="Karteikarte umdrehen">
+          <div class="card-face card-front">
+            <div class="card-meta">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="badge" id="cardNumberBadge">Frage 1</span>
+                <span class="badge badge-topic" id="cardTopicBadge">Thema</span>
+              </div>
+              <span class="badge" id="cardStatusBadge">Offen</span>
+            </div>
+            <div class="question-text" id="cardQuestion">Frage wird geladen...</div>
+            <div class="flip-hint">Klicken oder <kbd>Leertaste</kbd> drücken, um die Antwort zu zeigen</div>
+          </div>
+
+          <div class="card-face card-back">
+            <div class="card-meta">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="badge" id="cardBackNumberBadge">Frage 1</span>
+                <span class="badge badge-topic" id="cardBackTopicBadge">Thema</span>
+              </div>
+              <span class="badge">Antwort</span>
+            </div>
+            <div class="answer-body" id="cardAnswer"></div>
+            <div class="svg-box hidden" id="cardSvgBox"></div>
+            <div class="flip-hint">Zurück zur Frage: <kbd>Leertaste</kbd> oder unten umdrehen</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-controls">
+        <button class="btn-primary" id="btnFlipCard" style="width:100%;padding:12px;">Antwort zeigen</button>
+
+        <div class="rating-row hidden" id="ratingRow">
+          <button class="btn-again" id="btnRateAgain">Nochmal <kbd>1</kbd></button>
+          <button class="btn-unsure" id="btnRateUnsure">Unsicher <kbd>2</kbd></button>
+          <button class="btn-known" id="btnRateKnown">Gewusst <kbd>3</kbd></button>
+        </div>
+
+        <div class="nav-row">
+          <button id="btnPrevCard">← Vorherige</button>
+          <span id="cardCounter" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Karte 1 von 1</span>
+          <button id="btnNextCard">Nächste →</button>
+        </div>
+
+        <div class="shortcut-hint">
+          Tastenkürzel: <kbd>Leertaste</kbd> Umdrehen · <kbd>1</kbd> Nochmal · <kbd>2</kbd> Unsicher · <kbd>3</kbd> Gewusst · <kbd>←</kbd> <kbd>→</kbd> Navigation
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Waldpädagogik-Lernapp · Staatliches Zertifikat (Stand November 2023) · Alle Daten werden lokal im Browser gespeichert.
+  </footer>
+
+  <!-- Search & Overview Modal -->
+  <div class="modal-backdrop hidden" id="searchModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Suche &amp; Übersicht (156 Karten)</h2>
+        <button class="btn-icon" id="btnCloseSearch" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-controls">
+          <input type="text" id="searchInput" placeholder="Stichwort suchen (z. B. Borkenkäfer, FSC, Rehwild)..." />
+          <select id="filterTopic"></select>
+          <select id="filterStatus">
+            <option value="all">Alle Status</option>
+            <option value="open">Offen</option>
+            <option value="again">Nochmal</option>
+            <option value="unsure">Unsicher</option>
+            <option value="known">Gewusst</option>
+          </select>
+        </div>
+        <div id="searchCount" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;"></div>
+        <div class="search-list" id="searchList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Management Modal -->
+  <div class="modal-backdrop hidden" id="dataModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Datenverwaltung</h2>
+        <button class="btn-icon" id="btnCloseData" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="data-section">
+          <h3>Fortschritt exportieren</h3>
+          <p>Lade deinen aktuellen Lernstand als JSON-Datei herunter, um ihn zu sichern oder auf ein anderes Gerät zu übertragen.</p>
+          <button class="btn-primary" id="btnExportJson">Als JSON herunterladen</button>
+        </div>
+        <div class="data-section">
+          <h3>Fortschritt importieren</h3>
+          <p>Wähle eine zuvor exportierte JSON-Datei aus oder füge den JSON-Text hier ein.</p>
+          <input type="file" id="importFile" accept=".json,application/json" style="margin-bottom:8px;width:100%;" />
+          <textarea id="importText" rows="3" placeholder='{"1":"known","2":"unsure"}' style="width:100%;margin-bottom:8px;"></textarea>
+          <button id="btnImportJson">Importieren</button>
+        </div>
+        <div class="data-section">
+          <h3>Lernstand zurücksetzen</h3>
+          <p>Setzt alle 156 Karten wieder auf „Offen“. Dies kann nicht rückgängig gemacht werden.</p>
+          <button class="btn-again" id="btnResetProgress">Komplett zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "waldpaedagogik_progress_v1";
+      var THEME_KEY = "waldpaedagogik_theme_v1";
+
+      var TOPICS = [
+        { id: "nachhaltigkeit", name: "Nachhaltigkeit", range: "1–9" },
+        { id: "wald-allgemein", name: "Wald allgemein", range: "10–18" },
+        { id: "funktionen", name: "Funktionen des Waldes", range: "19–21" },
+        { id: "forstwirtschaft", name: "Forstwirtschaft", range: "22–37" },
+        { id: "jagd", name: "Jagd", range: "38–65" },
+        { id: "waldgeschichte", name: "Waldgeschichte", range: "66–71" },
+        { id: "boden", name: "Boden", range: "72–79" },
+        { id: "wasser", name: "Wasser", range: "80–83" },
+        { id: "tiere", name: "Tiere des Waldes", range: "84–95" },
+        { id: "baum", name: "Baum", range: "96–109" },
+        { id: "holz", name: "Holz", range: "110–121" },
+        { id: "waldschutz", name: "Waldschutz", range: "122–129" },
+        { id: "rechtliches", name: "Rechtliches", range: "130–138" },
+        { id: "pilze", name: "Pilze", range: "139–145" },
+        { id: "gefahren", name: "Gefahren / Gefahrenabwehr", range: "146–152" },
+        { id: "oekologie", name: "Ökologie", range: "153–156" }
+      ];
+
+      var CARDS = [
+        { id: 1, topic: "nachhaltigkeit", q: "Was bedeutet der Begriff \"Forstliche Nachhaltigkeit\"?", a: "<p>Vielfältige Überlegungen, praktische Erfahrungen und hoheitliche Regelungen befassten sich mit der Aufgabe, wie auf Dauer die nötige Versorgung mit Holz gesichert werden könnte.</p><p><strong>Carl von Carlowitz</strong> formulierte 1713 als Erster ein Konzept der Nachhaltigkeit. Der Forstwissenschaftler <strong>Georg Ludwig Hartig</strong> fasste es 100 Jahre später so zusammen: „Aus den Waldungen des Staates soll jährlich nicht mehr und nicht weniger Holz genommen werden, als bei guter Bewirtschaftung mit immerwährender Nachhaltigkeit daraus zu beziehen möglich ist.“</p><p>Damit sorgt Nachhaltigkeit für einen gerechten Ausgleich der Ansprüche der lebenden Generation mit denen ihrer Nachkommen – <strong>Nachhaltigkeit als Generationenvertrag</strong>.</p>" },
+        { id: 2, topic: "nachhaltigkeit", q: "Skizzieren Sie das sogenannte Nachhaltigkeitsdreieck!", a: "<p>Das Nachhaltigkeitsdreieck zeigt, dass Nachhaltigkeit mehr als den Aspekt des Umweltschutzes beinhaltet. Es bringt wirtschaftlich-gesellschaftliche Entwicklungen mit der Umwelt und sozialen Interessen in Einklang, sodass die Bedürfnisse aller lebenden Menschen und gleichzeitig auch die der kommenden Generationen befriedigt werden.</p><p>Das Dreieck ist <strong>gleichseitig</strong> konzipiert, um zu verdeutlichen, dass allen drei Aspekten (Ökologie, Ökonomie, Soziales) die gleiche Bedeutung zukommt. Ein ähnliches Prinzip ist das Drei-Säulen-Modell.</p>", svg: "triangle" },
+        { id: 3, topic: "nachhaltigkeit", q: "Mit welchem Instrumentarium wird sichergestellt, dass nicht mehr Holz entnommen wird als nachwächst?", a: "<ul><li>Forsteinrichtung</li><li>Waldinventur</li></ul>" },
+        { id: 4, topic: "nachhaltigkeit", q: "Holz als Energiequelle: Nennen Sie je zwei Vor- und zwei Nachteile.", a: "<p><strong>Vorteile:</strong></p><ul><li>CO₂-neutral</li><li>nachwachsender Rohstoff</li><li>kurze Wege</li><li>wenig Energie für die Bereitstellung des Rohstoffes im Vergleich zu Öl</li></ul><p><strong>Nachteile:</strong></p><ul><li>Es bleibt nichts mehr im Wald, daher Nährstoffentzug</li><li>aufgrund der Nachfrage wird teilweise hochwertiges Holz verheizt</li><li>Feinstaub</li></ul>" },
+        { id: 5, topic: "nachhaltigkeit", q: "Welche Zertifizierungen gibt es, die eine nachhaltige Nutzung gewährleisten?", a: "<ul><li><strong>FSC®:</strong> Forest Stewardship Council</li><li><strong>PEFC:</strong> Programme for Endorsement of Forest Certification Schemes</li><li><strong>DFSZ:</strong> Zertifizierungssystem für Forstunternehmer (basiert auf PEFC &amp; FSC, bundesweit anerkannt)</li></ul><table><tr><th>Kriterium</th><th>FSC</th><th>PEFC</th></tr><tr><td><strong>Akkreditierung</strong></td><td>Durch internationalen FSC-Vorstand nach Gebührenzahlung (Zweifel an Unabhängigkeit).</td><td>Durch unabhängige Zertifizierer nach ISO-Vorschriften (nationale Akkreditierungsstelle).</td></tr><tr><td><strong>Referenzflächen</strong></td><td>Staats-/Kommunalwald &gt; 1.000 ha: 5% Stilllegung als Referenzfläche.</td><td>Keine Stilllegung gefordert (integrativer Naturschutz).</td></tr><tr><td><strong>Baumartenwahl</strong></td><td>Langfristig standortheimische Bestockung; Fremdländer (z.B. Douglasie) nur in Mischung.</td><td>Mischbestände mit standortgerechten Baumarten angepasster Herkünfte.</td></tr><tr><td><strong>Totholz</strong></td><td>Totholzmanagementstrategie zur Steigerung des Totholzanteils.</td><td>Erhalt von Totholz und Höhlenbäumen in angemessenem Umfang.</td></tr><tr><td><strong>Biozideinsatz</strong></td><td>Nur auf behördliche Anordnung; Lineatus-begiftetes Holz erst nach 6 Monaten verkaufbar.</td><td>Flächig nur als letztes Mittel nach fachkundiger Begutachtung; Polterbegiftung nicht reglementiert.</td></tr></table>" },
+        { id: 6, topic: "nachhaltigkeit", q: "Nennen Sie Vorteile eines Holzproduktes von der Entstehung bis zum Ende der Lebensdauer.", a: "<ul><li>Bei der Produktion wird CO₂ gebunden, Artenvielfalt gefördert, Hochwasserschutz (alle Vorteile nachhaltiger Wälder).</li><li>Verarbeitung ist weniger energieaufwendig als bei Metall, Zement oder Plastik.</li><li>In Möbeln bleibt das CO₂ langfristig gespeichert.</li><li>Am Ende kann es thermisch genutzt werden und ist CO₂-neutral.</li><li>Nachwachsender Rohstoff.</li></ul>" },
+        { id: 7, topic: "nachhaltigkeit", q: "Wie wird der Begriff Nachhaltigkeit heute definiert?", a: "<p>Nachhaltigkeit ist ein Handlungsprinzip zur Ressourcennutzung, bei dem eine dauerhafte Bedürfnisbefriedigung durch die Bewahrung der natürlichen Regenerationsfähigkeit der beteiligten Systeme (vor allem von Lebewesen und Ökosystemen) gewährleistet werden soll.</p><p>Vom englischen Wort <em>sustainable</em> (<em>to sustain</em> = aushalten bzw. ertragen): Die beteiligten Systeme können ein bestimmtes Maß an Ressourcennutzung dauerhaft aushalten, ohne Schaden zu nehmen.</p>" },
+        { id: 8, topic: "nachhaltigkeit", q: "Nennen Sie Vorteile der energetischen Nutzung von Holz gegenüber fossilen Brennstoffen.", a: "<ul><li>CO₂-neutral</li><li>kurze Wege</li><li>wenig Herstellungsenergie nötig</li><li>nachwachsende Ressource</li></ul>" },
+        { id: 9, topic: "nachhaltigkeit", q: "Welche Holzprodukte zur energetischen Nutzung gibt es? Nennen Sie drei Beispiele mit kurzer Beschreibung.", a: "<ul><li><strong>Pellets:</strong> gepresstes Sägemehl</li><li><strong>Hackschnitzel:</strong> grob gehäckseltes Restholz</li><li><strong>Stückgut:</strong> Holzscheite</li></ul>" },
+        { id: 10, topic: "wald-allgemein", q: "Welche Gesetze gibt es, die die Belange für den Wald in Deutschland und Bayern regeln?", a: "<ul><li>Bundeswaldgesetz (BWaldG)</li><li>Bayerisches Waldgesetz (BayWaldG)</li><li>Bayerisches Agrarwirtschaftsgesetz (BayAgrarWiG)</li><li>Forstschäden-Ausgleichsgesetz (ForstSchAusglG)</li><li>Bayerisches Jagdgesetz (BayJG) &amp; Ausführungsverordnung (AVBayJG)</li><li>PuKWFV &amp; ABestPuKWFV (Förderung privater/körperschaftlicher Waldwirtschaft)</li><li>Körperschaftswaldverordnung (KWaldV)</li><li>Bayerisches Naturschutzgesetz (BayNatSchG)</li><li>Bundesnaturschutzgesetz (BNatSchG)</li></ul>" },
+        { id: 11, topic: "wald-allgemein", q: "Nennen Sie drei Vorteile eines Mischwaldes gegenüber einem Reinbestand.", a: "<ul><li>Schädlingsbefall ist geringer, dadurch sterben weniger Bäume ab.</li><li>Höhere Stabilität gegenüber abiotischen Schäden (z. B. Sturm).</li><li>Höhere Artenvielfalt (Tier- und Pflanzenwelt), stabileres Ökosystem.</li><li>Durch sich ergänzende Kronen- und Wurzelsysteme werden Nährstoffe, Wasser und Licht besser aufgenommen und verwertet (robuster gegen Klimawandel).</li></ul>" },
+        { id: 12, topic: "wald-allgemein", q: "Weshalb ist Totholz im Ökosystem Wald wichtig?", a: "<ul><li>Gibt dem Boden wertvolle Nährstoffe zurück (Mineralisierung durch Pilze &amp; Insekten).</li><li>Fördert Mikroorganismen, die den Boden lockern, durchlüften und die Wasserspeicherung verbessern.</li><li>Bietet vielen spezialisierten Tier- und Pflanzenarten einen Lebensraum und steigert die Artenvielfalt.</li><li>Zerfällt sehr langsam (Jahrzehnte), sodass CO₂ nur sehr langsam wieder an die Atmosphäre abgegeben wird.</li></ul>" },
+        { id: 13, topic: "wald-allgemein", q: "Wie hoch ist der Waldanteil in Bayern / bundesweit?", a: "<ul><li><strong>Bayern:</strong> 2.492.326 ha Wald von 7.054.157 ha Gesamtfläche = <strong>35,3%</strong> (Stand 2019).</li><li><strong>Deutschland:</strong> 10.658.779 ha Wald von 35.758.065 ha Gesamtfläche = <strong>29,8%</strong> (Stand 2019).</li></ul>" },
+        { id: 14, topic: "wald-allgemein", q: "Nennen Sie die Hauptbaumarten in Bayern, getrennt nach Nadel- und Laubholz.", a: "<ul><li><strong>Nadelbaumarten:</strong> Fichte, (Wald-)Kiefer, Weißtanne, Lärche</li><li><strong>Laubbaumarten:</strong> (Rot-)Buche, Eiche, Bergahorn, Esche, Linde, Ulme</li></ul>" },
+        { id: 15, topic: "wald-allgemein", q: "Welche Faktoren sind für die Wüchsigkeit und Konkurrenzkraft der Baumarten im Wald entscheidend?", a: "<ul><li>Nährstoffversorgung, Durchlüftung und Reaktion (sauer/alkalisch) des Bodens</li><li>Bodenfeuchtigkeit &amp; Wasserversorgung</li><li>Höhenlage</li><li>Wärmeangebot &amp; Klima</li><li>Lichtangebot</li></ul>" },
+        { id: 16, topic: "wald-allgemein", q: "Welche fremdländischen Baumarten werden in Bayern momentan forstlich genutzt?", a: "<p>Mit ca. <strong>1,7% Anteil</strong> an der Waldfläche u.a.:</p><ul><li>Douglasie, Weymouthskiefer, Roteiche, Robinie</li><li>Außerdem nicht ursprünglich heimisch: Walnuss, Ross- und Edelkastanie</li></ul>" },
+        { id: 17, topic: "wald-allgemein", q: "Welche Funktionen hat ein Waldrand und wie ist er idealerweise aufgebaut?", a: "<p><strong>Funktionen:</strong></p><ul><li>Wertvoller Lebensraum (Deckung für Wild → weniger Verbiss im Inneren; Insekten, Vögel, Amphibien, Reptilien, Kleinsäuger → hoher Artenreichtum).</li><li>Schutz vor äußeren Einflüssen (Erosionsschutz, Windbremsung über das Kronendach, Erhalt der Feuchtigkeit / Innenklima).</li></ul><p><strong>Idealer Aufbau (von außen nach innen):</strong></p><ul><li><strong>Saum:</strong> Stauden und Kräuter</li><li><strong>Strauchgürtel:</strong> Sträucher (fließende Übergänge)</li><li><strong>Mantel:</strong> Sträucher, locker umgeben von Halbbäumen (Eberesche, Mehlbeere)</li><li><strong>Übergangszone:</strong> gelockerter Übergang zum Hauptbestand</li></ul>" },
+        { id: 18, topic: "wald-allgemein", q: "Aus welchen Gründen findet momentan ein verstärkter Umbau von Nadelreinbeständen in Mischwälder statt?", a: "<ul><li>Gleichaltrige Monokulturen (Fichte/Kiefer) sind im Klimawandel instabil und anfällig für Stürme, Waldbrände und spezialisierte Schadinsekten.</li><li>Mischwälder haben mehr Struktur im Boden und Kronenraum.</li><li>Höhere Artenvielfalt, bessere Licht-/Wasser-/Nährstoffversorgung und mehr Handlungsoptionen für die Zukunft.</li><li>Widerstandsfähiger gegen extreme Wetterereignisse.</li></ul>" },
+        { id: 19, topic: "funktionen", q: "Nennen Sie drei Funktionen des Waldes mit je zwei Beispielen.", a: "<ul><li><strong>Nutzfunktion:</strong> Holz, Wild, Beeren, Pilze</li><li><strong>Schutzfunktion:</strong> Lawinen-, Steinschlag-, Muren-, Hochwasser-, Lärm-, Staub-, Wasser-, Boden-, Klima- und Immissionsschutz</li><li><strong>Erholungsfunktion:</strong> Radfahren, Wandern, Waldbaden</li><li><strong>Bildungsfunktion:</strong> Waldführungen, Schule im Wald, Waldkindergarten</li></ul>" },
+        { id: 20, topic: "funktionen", q: "Wie wird Erosion durch Wald verhindert?", a: "<ul><li>Aufbau von Humus verhindert Erosion durch hohe Wassersaugfähigkeit.</li><li>Starke Durchwurzelung hält den Boden fest.</li><li>Viel Wasser wird durch den Wald aufgenommen.</li></ul>" },
+        { id: 21, topic: "funktionen", q: "Nennen Sie Gründe, warum Wasserschutzgebiete häufig im Wald liegen.", a: "<ul><li>Waldboden speichert und filtert das Wasser hervorragend.</li><li>Kein Einsatz von chemischen Mitteln im Vergleich zur Landwirtschaft.</li></ul>" },
+        { id: 22, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Auszeichnen\"?", a: "<p>Der Förster markiert die Bäume, die bei der nächsten Hiebsmaßnahme gefällt werden sollen.</p>" },
+        { id: 23, topic: "forstwirtschaft", q: "Nach welchen Entscheidungskriterien können zu fällende Bäume ausgewählt werden? Nennen Sie drei.", a: "<ul><li>Negative Auslese</li><li>Positive Auslese</li><li>Mischungsregulierung</li><li>Standraumregulierung</li><li>Verkaufssortiment</li></ul>" },
+        { id: 24, topic: "forstwirtschaft", q: "Welche zwei wichtigsten Systeme werden momentan zur Holzernte angewandt? Nennen Sie je einen Vor- und einen Nachteil.", a: "<ul><li><strong>Motormanuell:</strong> Vorteil: bestandsschonend, nährstoffreiches Kronenmaterial bleibt im Bestand. Nachteil: gefährlich, teuer.</li><li><strong>Vollmechanisiert:</strong> Vorteil: sicher, günstiger. Nachteil: viele Rückegassen, schwere Maschinen (Bodenverdichtung).</li></ul>" },
+        { id: 25, topic: "forstwirtschaft", q: "Was bedeutet \"standortgerechte Baumartenwahl\"?", a: "<p>Es werden nur Bäume verwendet, die an das Klima, den Standort, die Meereshöhe sowie die geografische Breite und Höhe angepasst sind (autochthone Baumarten).</p>" },
+        { id: 26, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Durchforstung\"?", a: "<p>Im Laufe eines Bestandslebens erfolgen mehrere Durchforstungen (ca. alle 10–15 Jahre). Der Fokus liegt darauf, einen gemischten, stabilen, gesunden, ertragreichen und wertvollen Bestand zu fördern.</p>" },
+        { id: 27, topic: "forstwirtschaft", q: "Wie ist bei der Holzernte die Befahrung des Waldes mit schweren Fahrzeugen geregelt und wie wird diese realisiert?", a: "<p><strong>Kein flächiges Befahren!</strong> Die Befahrung wird auf dauerhaft angelegte Rückewege und Rückegassen konzentriert.</p>" },
+        { id: 28, topic: "forstwirtschaft", q: "Was ist eine Rückegasse, was ist ein Rückeweg?", a: "<ul><li><strong>Rückeweg:</strong> Herstellung mit Erdarbeiten (dauerhaft angelegt).</li><li><strong>Rückegasse:</strong> Herstellung ohne Erdarbeiten, nur aufschneiden (dauerhaft angelegt).</li></ul>" },
+        { id: 29, topic: "forstwirtschaft", q: "Was sind die Vorteile der Naturverjüngung gegenüber einer Pflanzung?", a: "<ul><li>Ökologischer und ökonomischer</li><li>Bessere Wurzelentwicklung</li><li>Kein Pflanzschock</li><li>Stabiler</li></ul>" },
+        { id: 30, topic: "forstwirtschaft", q: "Was sind autochthone Pflanzen?", a: "<p>Standortangepasste, einheimische Pflanzen, die den besten Anwuchserfolg versprechen.</p>" },
+        { id: 31, topic: "forstwirtschaft", q: "Was ist ein Harvester, was ein Forwarder?", a: "<ul><li><strong>Harvester:</strong> Vollernter (fällt, entastet und schneidet Sortimente ein).</li><li><strong>Forwarder:</strong> Vorlieferfahrzeug (transportiert das Holz bis zur Waldstraße).</li></ul>" },
+        { id: 32, topic: "forstwirtschaft", q: "Skizzieren Sie die hochmechanisierte Holzernte.", a: "<p>Der <strong>Harvester</strong> schneidet Bäume ab, entastet sie, schneidet die Sortimente ein und legt sie beidseitig der Rückegasse ab. Danach sammelt der <strong>Forwarder</strong> das Holz ein und fährt es an die Forststraße, um es dort nach Sortimenten sortiert zu poltern. Zuletzt holt es der <strong>LKW</strong> ab.</p>" },
+        { id: 33, topic: "forstwirtschaft", q: "Skizzieren Sie die motormanuelle Holzernte.", a: "<p>Die <strong>Waldarbeiter</strong> fällen die Bäume mit der Motorsäge, entasten sie und schneiden die Sortimente ein. Anschließend bleibt der <strong>Holzrücker</strong> mit seinem Rückefahrzeug auf der Rückegasse stehen, seilt die Stämme heran und fährt sie zur Forststraße, wo er sie nach Sortimenten sortiert poltert.</p>" },
+        { id: 34, topic: "forstwirtschaft", q: "Mit welchen Methoden kann man Wälder verjüngen?", a: "<ul><li>Naturverjüngung (NVJ)</li><li>Saat</li><li>Pflanzung</li></ul>" },
+        { id: 35, topic: "forstwirtschaft", q: "Was verstehen Sie unter dem Begriff \"Bestandspflege\" in jungen Waldbeständen?", a: "<ul><li>Mischungsregulierung</li><li>Stabilisierung</li><li>Negative Auslese</li></ul>" },
+        { id: 36, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Zielstärkennutzung\"?", a: "<p>Es werden gezielt die Bäume entnommen, die die gewünschte Stärke für das Verkaufssortiment erreicht haben.</p>" },
+        { id: 37, topic: "forstwirtschaft", q: "Was ist ein naturnaher Wirtschaftswald? Nennen Sie drei Erkennungsmerkmale für Naturnähe oder -ferne.", a: "<ul><li><strong>Naturnähe:</strong> autochthone Baumarten, vitale Bäume, Mischung, gestufter Aufbau</li><li><strong>Naturferne:</strong> Monokultur, Altersklassenwald, kranke Bäume</li></ul>" },
+        { id: 38, topic: "jagd", q: "Wie heißt die männliche, die weibliche und die juvenile Gämse?", a: "<p>Gamsbock, Gamsgeiß, Gamskitz</p>" },
+        { id: 39, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Reh?", a: "<p>Rehbock, Rehgeiß (Ricke), Rehkitz</p>" },
+        { id: 40, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Rotwild?", a: "<p>Hirsch, Hirschkuh (Alttier, Tier), Hirschkalb</p>" },
+        { id: 41, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Wildschwein?", a: "<p>Keiler, Bache, Frischling (Überläufer zwischen 12 und 24 Monaten)</p>" },
+        { id: 42, topic: "jagd", q: "Nennen Sie fünf Wildarten, die ein natürliches Vorkommen in Bayern haben.", a: "<p>Rotwild, Rehwild, Gamswild, Schwarzwild, Fuchs, Auerwild, Feldhase, Dachs u. a.</p>" },
+        { id: 43, topic: "jagd", q: "Welche zwei Jagdarten kennen Sie?", a: "<p>Z. B. Ansitzjagd, Pirschjagd, Baujagd, Beizjagd, Fallenjagd, Stöberjagd, Suche, Buschieren</p>" },
+        { id: 44, topic: "jagd", q: "Welche Legitimation gibt es für die Jagd in heutiger Zeit noch?", a: "<ul><li>Erzeugung von natürlichen, gesunden Lebensmitteln (Wildfleisch)</li><li>Wildschadensverhütung</li><li>Aufbau naturgemäßer Mischbestände ermöglichen</li><li>Naturverjüngung statt teurer Pflanzung und Einzelschutz</li><li>Regulation artenreicher Wildbestände (Gesunderhaltung &amp; Ersatz ausgerotteter großer Beutegreifer)</li></ul>" },
+        { id: 45, topic: "jagd", q: "Gehen Sie bitte auf folgende Aussage ein: \"Der Hirsch ist der Mann vom Reh.\"", a: "<p>Falsch! Der Hirsch gehört zur Unterfamilie des Rotwilds, das Reh zur Unterfamilie der Trughirsche.</p>" },
+        { id: 46, topic: "jagd", q: "Worum handelt es sich bei einem \"Überläufer\"?", a: "<p>Ein Stück Schwarzwild (Wildschwein), das zwischen 12 und 24 Monate alt ist.</p>" },
+        { id: 47, topic: "jagd", q: "Was unterscheidet den Schrotschuss vom Kugelschuss?", a: "<ul><li><strong>Kugelschuss:</strong> Ein Geschossteil in der Hülse; tötet durch Zerstörung lebenswichtiger Organe; Reichweite bis 5.000 m; jagdlich oft auf mehrere hundert Meter nutzbar.</li><li><strong>Schrotschuss:</strong> Mehrere Schrotkörner in der Hülse; tötet durch Schockwirkung; Reichweite ca. 400 m; jagdlich nutzbar bis ca. 35 m.</li></ul>" },
+        { id: 48, topic: "jagd", q: "Welche Tiere werden mit Schrot, welche mit Kugel gejagt?", a: "<p><strong>Mit Kugel:</strong> Schalenwild.<br><strong>Mit Schrot:</strong> alles andere jagdbare Wild.</p>" },
+        { id: 49, topic: "jagd", q: "Nennen Sie drei streng oder besonders geschützte Tierarten.", a: "<p>Z. B. Wolf, Bär, Luchs, Bekassine, Mopsfledermaus, Fischotter, Biber, Waldohreule, Eisvogel</p>" },
+        { id: 50, topic: "jagd", q: "Darf man den Wolf jagen?", a: "<p>Nein. Der Wolf ist durch das Washingtoner Artenschutzabkommen, die Berner Konvention und in Deutschland durch das Bundesnaturschutzgesetz geschützt. Grundsätzlich sind nur Wildarten jagdbar, die dem Jagdrecht unterliegen.</p>" },
+        { id: 51, topic: "jagd", q: "Welchen Gesetzen unterliegt der Wolf momentan?", a: "<p>Washingtoner Artenschutzabkommen, Berner Konvention und Bundesnaturschutzgesetz (siehe Frage 50).</p>" },
+        { id: 52, topic: "jagd", q: "Welche Wildschäden können im Wald auftreten?", a: "<ul><li>Verbissschäden</li><li>Fegeschäden</li><li>Schälschäden</li></ul>" },
+        { id: 53, topic: "jagd", q: "Erläutern Sie Verbissschäden.", a: "<p>Vor allem Rot- und Rehwild (sowie Hasen) beißen Triebe und Knospen junger Pflanzen ab. Dadurch kann es zum Absterben oder zu Fehlwuchs kommen. Entsteht hauptsächlich durch wiederkäuendes Schalenwild.</p>" },
+        { id: 54, topic: "jagd", q: "Erläutern Sie Fegeschäden.", a: "<p>Entstehen beim Abrieb des abgestorbenen Geweihbasts durch Reh- und Rotwild. Der Rothirsch reibt den juckenden Bast an größeren Stämmchen ab, der Rehbock sucht kleinere Bäumchen auf.</p>" },
+        { id: 55, topic: "jagd", q: "Erläutern Sie Schälschäden.", a: "<p>Durch das Abreißen bzw. Abnagen der Rinde von Bäumen durch Rotwild entstehen Schälschäden.</p>" },
+        { id: 56, topic: "jagd", q: "Was bedeutet der Begriff \"Schonzeit\"?", a: "<p>Zeitraum eines Jahres, in dem das Fangen und Töten von jagdbarem Wild verboten ist (festgelegt in Bundes- bzw. Landesjagdzetenverordnungen).</p>" },
+        { id: 57, topic: "jagd", q: "Erläutern Sie, welche Folgen zu hohe Wildbestände für den Lebensraum Wald haben.", a: "<p>Gefahr höherer Verbissschäden und Vegetationsverarmung: Baumarten wie Tanne, Buche, Ahorn oder Eiche werden so stark verbissen, dass sie eingehen. Ziel ist ein ausgewogenes Verhältnis zwischen Wilddichte und Waldfläche.</p>" },
+        { id: 58, topic: "jagd", q: "Welche Auswirkungen hat die Rückkehr von Luchs und Wolf für den Wald?", a: "<p>Als Nahrungsgeneralisten reduzieren sie zu hohe Wildbestände (Luchs v.a. Rehwild/Kleinsäuger, Wolf Schalenwild aller Art). Verbissschäden nehmen ab, der Wald kann sich natürlich verjüngen („Wo der Wolf Beute macht, wächst der Wald“). Allerdings kommt es durch den Wolf auch zu Nutztierrissen.</p>" },
+        { id: 59, topic: "jagd", q: "Was ist ein \"Abschussplan\" und für welche Wildarten gibt es ihn?", a: "<p>Ein Plan, der festlegt, wie viel Wild (nach Alter &amp; Geschlecht) im Jagdrevier erlegt werden muss. Gilt für <strong>Schalenwild außer Schwarzwild</strong>: Rot-, Dam-, Muffel- und Gamswild für 1 Jagdjahr; Rehwild für 3 Jagdjahre (§ 14 Abs. 1 AVBayJG).</p>" },
+        { id: 60, topic: "jagd", q: "Auf welcher Grundlage wird der Abschussplan für Rehwild erstellt?", a: "<p>Vom Revierinhaber im Einvernehmen mit dem Jagdvorstand bzw. Inhaber des verpachteten Eigenjagdreviers unter vorrangiger Berücksichtigung des <strong>Zustands der Vegetation</strong>. Als Grundlage dienen die hegegemeinschaftsweise erstellten forstlichen Gutachten.</p>" },
+        { id: 61, topic: "jagd", q: "Woran kann man im Wald die Wilddichte erkennen?", a: "<ul><li>Am Zustand der Vegetation (Verbiss-, Fege-, Schälschäden)</li><li>An der körperlichen Verfassung des Wildes (Körpergewicht, Parasitenbefall)</li><li>(Wildzählungen sind i. d. R. eher ungeeignet.)</li></ul>" },
+        { id: 62, topic: "jagd", q: "Warum ist die Dichte des Rehwilds bei uns heute größer als in unberührten Wäldern?", a: "<p>Rehwild bevorzugt strauchreiche Mischwälder im Gemenge mit Feld-/Offenflächen. Wirtschaftswälder bieten durch Hiebe immer wieder lichte Flächen mit nahrhaften Kräutern und Knospen. Unberührte Wälder sind großflächiger und dunkler – weniger geeignet für den Konzentratselektierer Reh.</p>" },
+        { id: 63, topic: "jagd", q: "Was ist ein \"Vegetationsgutachten\"?", a: "<p>Die Forstbehörden erstellen alle 3 Jahre (Art. 32 BayJG) mittels Stichproben ein Gutachten zur Waldverjüngung sowie zu Verbiss- und Fegeschäden pro Hegegemeinschaft. Es bewertet die Wilddichte (z. B. „tragbar“, „überhöht“) und gibt eine allgemeine Abschussempfehlung als wichtige Grundlage für die Abschussplanung.</p>" },
+        { id: 64, topic: "jagd", q: "Nennen Sie natürliche Feinde des Schalenwildes und deren derzeitige Situation in Deutschland.", a: "<p><strong>Feinde:</strong> Wolf, Luchs, Bär, Schwarzwild und Steinadler (Kitze).</p><p><strong>Situation:</strong> Wolf, Luchs und Bär spielen wegen geringer Zahlen kaum eine Rolle für die natürliche Regulation. Einzig der Wolf ist in Teilen Ostdeutschlands häufiger; in Bayern meist einzelne junge Tiere auf Partner-/Reviersuche.</p>" },
+        { id: 65, topic: "jagd", q: "Nennen Sie drei Möglichkeiten zur Wildschadensverhütung!", a: "<ul><li>Reduzierung von Wildbeständen (ausgewogenes Verhältnis Wilddichte/Wald)</li><li>Wildschutzzäune</li><li>Chemische Verbissschutzmittel</li><li>Mechanische Verfahren (z. B. Manschetten für Leittriebe)</li></ul>" },
+        { id: 66, topic: "waldgeschichte", q: "Im Mittelalter wurde der Wald durch verschiedene Faktoren stark beeinträchtigt. Nennen Sie drei Faktoren.", a: "<ul><li>Niederwaldbewirtschaftung</li><li>Hutewaldbewirtschaftung / Waldweide</li><li>Massive Rodungen für Schiffbau und Landgewinnung</li><li>Industrie basierte auf Holz als Rohstofflieferant</li></ul>" },
+        { id: 67, topic: "waldgeschichte", q: "Welche Baumart wäre in Bayern normalerweise (ohne Eingriffe des Menschen) die Hauptbaumart?", a: "<p><strong>Buche</strong></p>" },
+        { id: 68, topic: "waldgeschichte", q: "Nennen Sie drei Waldbesitzarten, die in Bayern vorkommen!", a: "<p>Privatwald, Kommunalwald, Staatswald, Bundeswald</p>" },
+        { id: 69, topic: "waldgeschichte", q: "Welche Institution ist in den Wäldern Bayerns mit den hoheitlichen Aufgaben betraut, welche mit der Bewirtschaftung des Staatswaldes?", a: "<ul><li><strong>Hoheitliche Aufgaben:</strong> Bayerische Forstverwaltung</li><li><strong>Bewirtschaftung des Staatswaldes:</strong> Bayerische Staatsforsten AöR</li></ul>" },
+        { id: 70, topic: "waldgeschichte", q: "Der Mensch hat im Laufe seiner kulturellen Geschichte Tiere und Pflanzen aus dem Wald domestiziert und veredelt. Nennen Sie drei Beispiele.", a: "<p>Erdbeere, Himbeere, Heidelbeere, Brombeere, Wolf, Eurasischer Auerochse</p>" },
+        { id: 71, topic: "waldgeschichte", q: "Welche Waldbesitzarten/-zusammensetzung haben wir in Bayern?", a: "<ul><li><strong>Privatwald:</strong> 57%</li><li><strong>Staatswald:</strong> 30%</li><li><strong>Kommunalwald:</strong> 11%</li><li><strong>Bundeswald:</strong> 2%</li></ul>" },
+        { id: 72, topic: "boden", q: "Welchen Einfluss haben die Bäume auf den Boden und umgekehrt?", a: "<p><strong>Bäume → Boden:</strong> Über Laub-/Nadelstreu beeinflussen sie den pH-Wert des Oberbodens, die Humuszersetzbarkeit und das Bodenleben; unterschiedliche Wurzelintensitäten beeinflussen die Bodenstabilität.</p><p><strong>Boden → Bäume:</strong> Bestimmt durch Standortansprüche die Baumartenzusammensetzung (z. B. haben Fichten auf staunassen Böden keine Zukunft).</p>" },
+        { id: 73, topic: "boden", q: "Nennen Sie drei Lebewesen, die an der Zersetzung von Herbstlaub und anderem toten organischen Material beteiligt sind.", a: "<p>Regenwurm, Kellerassel, Felsenspringer, Schnecken, Springschwänze, Mikroorganismen</p>" },
+        { id: 74, topic: "boden", q: "Wie ist ein Bodenprofil aufgebaut?", a: "<p>Ein Boden besteht aus mehreren Horizonten (von oben nach unten abnehmende Entwicklung bis zum Ausgangsgestein). Humusauflage zählt nicht zum eigentlichen Mineralboden.</p><ul><li><strong>Braunerde:</strong> Ah, Bv, Cv, C</li><li><strong>Parabraunerde:</strong> Ah, Al, Bt, Cv, C</li><li><strong>Pseudogley:</strong> Ah, Sw, Sd, Cv, C</li></ul>" },
+        { id: 75, topic: "boden", q: "Was bewirken Bodenlebewesen? Warum sind sie wichtig?", a: "<p>Sie zerkleinern und verdauen totes organisches Material zu Humus, lockern den Boden auf und verbessern Bodenstruktur, Belüftung und Wasserspeicherung. Dadurch sichern sie Nährstoff-, Sauerstoff- und Wasserversorgung der Pflanzen.</p>" },
+        { id: 76, topic: "boden", q: "Wie wird Boden gebildet?", a: "<p>Ausgangsgestein → Physikalische &amp; chemische Verwitterung → Zerkleinerung &amp; Verlehmung → Pionierpflanzen → Humusaufbau → Bodenlebewesen → Nährstoffe aus Humusaufbau → bessere Bodenstruktur &amp; höhere Fruchtbarkeit.</p>" },
+        { id: 77, topic: "boden", q: "Nennen Sie Unterschiede im Aufbau der Humusschicht zwischen Laub- und Nadelwald.", a: "<p><strong>Nadelstreu</strong> ist schwerer zersetzbar und bildet dickere Humuspakete (Moder oder Rohhumus). <strong>Laubstreu</strong> ist leichter zersetzbar und bildet dünnere Schichten (Mull oder mullartiger Moder). Abhängig auch von Klima und Bodenreaktion (saure Böden = weniger Bodenleben).</p>" },
+        { id: 78, topic: "boden", q: "Nennen Sie zwei Bodentypen, die in Bayern vertreten sind.", a: "<p>Braunerde, Rendzina, Parabraunerde, Pseudogley, Gley, Terra fusca</p>" },
+        { id: 79, topic: "boden", q: "Was für Auswirkungen hat eine Befahrung des Bodens mit schwerem Gerät?", a: "<p>Bodenverdichtung → Wurzelzerreißungen, mangelnde Durchlüftung → weniger Bodenleben → weniger Nährstoffe. Wasser kann nicht mehr einsickern → Erosion und schlechtere Wasserversorgung.</p>" },
+        { id: 80, topic: "wasser", q: "Nennen Sie einen Waldtyp, der sich an ein hohes Wasserangebot angepasst hat, und darin vorkommende Baumarten.", a: "<ul><li><strong>Erlenbruchwald (Extrem):</strong> Schwarzerle (Moorbirke, Stieleiche, Esche)</li><li><strong>Edellaubholzwald:</strong> Ulme, Esche, Bergahorn</li><li><strong>Schluchtwald:</strong> Ulme, Esche, Bergahorn</li></ul>" },
+        { id: 81, topic: "wasser", q: "Welche Baumarten sind auf trockenen Standorten zu finden?", a: "<p>Waldkiefer, Mehlbeere, Traubeneiche, Robinie, Esskastanie, Lärche</p>" },
+        { id: 82, topic: "wasser", q: "Welche Unterschiede hinsichtlich des Wasserhaushaltes gibt es zwischen sandigen und tonigen Böden?", a: "<ul><li><strong>Sandig:</strong> nimmt schnell viel Wasser auf, sickert aber schnell durch und trocknet rasch aus.</li><li><strong>Lehmig:</strong> nimmt nicht ganz so schnell auf, hält Wasser aber lange pflanzenverfügbar.</li><li><strong>Tonig:</strong> sehr feine Poren; Wasser fließt bei Starkregen oberflächlich ab und das gebundene Wasser ist wegen starker Adhäsionskräfte oft nicht pflanzenverfügbar.</li></ul>" },
+        { id: 83, topic: "wasser", q: "Beschreiben Sie den Weg des Wassers durch den Baum, welche Kräfte wirken hierbei?", a: "<p>Transport erfolgt durch <strong>Wurzeldruck</strong> (osmotische Aufnahme, bis ca. 10 m), <strong>Kapillarkräfte</strong> und <strong>Transpirationssog</strong> (Verdunstung über Spaltöffnungen erzeugt Unterdruck im Xylem). Der Wasserfaden wird durch <strong>Kohäsion</strong> (Wasserstoffbrückenbindungen) zusammengehalten.</p>" },
+        { id: 84, topic: "tiere", q: "Nennen Sie drei im Wald vorkommende Spechtarten.", a: "<p>Buntspecht, Kleinspecht, Mittelspecht, Dreizehenspecht, Grünspecht, Schwarzspecht, Weißrückenspecht, Grauspecht, Wendehals</p>" },
+        { id: 85, topic: "tiere", q: "Nennen Sie drei Unterschiede in der Lebensweise von Reh- und Rotwild.", a: "<ul><li><strong>Nahrung:</strong> Reh = Konzentratselektierer; Rotwild = Raufutterverwerter.</li><li><strong>Sozialverhalten:</strong> Reh = Einzelgänger (im Winter Sprünge); Rotwild = Rudeltier (außer Brunft getrenntgeschlechtlich).</li><li><strong>Lebensraum:</strong> Reh = auch Agrarlandschaften; Rotwild = große, zusammenhängende Waldgebiete.</li><li><strong>Flucht:</strong> Reh = Kurzstrecke, dann verstecken; Rotwild = ausdauernder Läufer.</li></ul>" },
+        { id: 86, topic: "tiere", q: "Warum sind Spechte im Wald so wichtig?", a: "<p>Der Specht ist eine <strong>Schlüsselart</strong>: Als Holzbau-Pionier schafft er Brut-, Aufzucht- und Schutzräume für andere Arten. Er beugt Massenvermehrungen baumschädlicher Insekten vor. Durch das Durchlöchern von Totholz können Pilze eindringen und es zu Humus zersetzen.</p>" },
+        { id: 87, topic: "tiere", q: "Nennen Sie drei Tierarten, auf die der Specht positiven Einfluss ausübt.", a: "<p>Schlupfwespen, Kohl- &amp; Tannenmeise, Hohltaube, Eulen (Sperlings-, Rauhfuß-, Waldkauz), Waldmaus, Siebenschläfer, Baummarder, Fledermäuse, Eichhörnchen, Wildbienen, Hornissen</p>" },
+        { id: 88, topic: "tiere", q: "Welche Strukturen sind im Wald zum Schutz/Erhalt von Fledermäusen wichtig?", a: "<ul><li><strong>Lichtschächte / Bestandeslücken:</strong> warmes, insektenreiches Jagdgebiet</li><li><strong>Forstwege:</strong> Verbindungsschneisen &amp; Jagdhabitate</li><li><strong>Gestufte Waldränder:</strong> blüten- &amp; insektenreich</li><li><strong>Gewässer:</strong> Tümpel und Waldbäche</li><li><strong>Höhlen-/Spaltenquartiere &amp; stehendes Totholz</strong> sowie ein hoher Laubbaumanteil</li></ul>" },
+        { id: 89, topic: "tiere", q: "Nennen Sie drei unterschiedliche Überwinterungsstrategien von Waldtieren mit je einer Beispieltierart.", a: "<ul><li><strong>Winteraktiv:</strong> Winterfell, weniger Bewegung, Nahrungssuche (Fuchs, Reh).</li><li><strong>Zugvögel:</strong> in wärmere Regionen ziehen (Kranich, Star; Langstrecke: Kuckuck, Storch).</li><li><strong>Winterruhe:</strong> Vorräte anlegen, zeitweise schlafen &amp; fressen (Eichhörnchen, Dachs).</li><li><strong>Winterschlaf:</strong> Speck anfressen, starke Reduktion der Körperfunktionen (Bilche, Igel).</li><li><strong>Winterstarre:</strong> alle Körperfunktionen herunterfahren (Eidechsen, Schlangen, Lurche).</li></ul>" },
+        { id: 90, topic: "tiere", q: "Nennen Sie zwei Tierarten, die in Deutschland ausgerottet waren und nun wieder heimisch sind, mit je einem Vor- und Nachteil.", a: "<ul><li><strong>Luchs:</strong> Vorteil: Artenvielfalt, Ökosystemstabilität. Nachteil: Rehe schwieriger zu bejagen, da heimlicher.</li><li><strong>Wolf:</strong> Vorteil: wie Luchs. Nachteil: Schäden in der Landwirtschaft, Konflikte, hohe gesellschaftliche Kosten.</li></ul>" },
+        { id: 91, topic: "tiere", q: "Nennen Sie zwei Tierarten, die unterirdische Bauten bewohnen.", a: "<p>Waldmaus, Fuchs, Dachs, Iltis, Fischotter (Steinmarder, Mauswiesel, Hermelin nur in fremden Höhlen; Baummarder nicht!).</p>" },
+        { id: 92, topic: "tiere", q: "Nennen Sie drei Arten, die auf der Roten Liste bedrohter Tiere stehen.", a: "<p>Fischotter, Große Hufeisennase, Wildkatze</p>" },
+        { id: 93, topic: "tiere", q: "Zeigen Sie ein Beziehungsgefüge von min. fünf Tieren auf, eines davon ist die Waldmaus.", a: "<p>Schnurfüßer → wird gefressen von → Lederlaufkäfer → Waldmaus → Mauswiesel → Fuchs</p>" },
+        { id: 94, topic: "tiere", q: "Aus welchen Gründen sind Ameisen im Ökosystem Wald wichtig?", a: "<ul><li>Fressen Schädlinge und verwerten Aas.</li><li>Tragen zur Humusbildung bei.</li><li>Verbreiten Pflanzensamen.</li><li>Dienen selbst als Nahrung (Vögel, Spinnen, Reptilien).</li><li>Durchmischen den Boden und belüften Pflanzenwurzeln.</li></ul>" },
+        { id: 95, topic: "tiere", q: "Welche Gefährdung stellt Müll im Wald für die Tiere dar?", a: "<p>Tiere können sich vergiften, ihren Magen mit unverdaulichem Müll füllen und verenden, sich verletzen oder im Müll verheddern.</p>" },
+        { id: 96, topic: "baum", q: "Erklären Sie in eigenen Worten den Ablauf der Photosynthese.", a: "<p>Wasser wird über die Wurzeln zu den Blättern geleitet, CO₂ über die Spaltöffnungen aufgenommen. Mit Hilfe des Chlorophylls (in den Chloroplasten) und der Energie des Sonnenlichts werden Zucker und Sauerstoff hergestellt:</p><p><strong>6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</strong></p>" },
+        { id: 97, topic: "baum", q: "Welcher Teil des Baumstammes leitet das Wasser wohin?", a: "<ul><li><strong>Splintholz:</strong> leitet Wasser von den Wurzeln in die Krone (Nadelholz ca. 1,5 m/h über Tracheiden; Laubholz bis 40 m/h über Gefäße &amp; Tracheiden).</li><li><strong>Bast:</strong> leitet Assimilate (Zucker) von den Blättern nach unten.</li><li><strong>Markstrahlen:</strong> verteilen und speichern die Stoffe im Baum.</li></ul>" },
+        { id: 98, topic: "baum", q: "Skizzieren Sie den Stammquerschnitt eines Baumes unter Benennung der Schichten.", a: "<p>Von außen nach innen:</p><ul><li><strong>Rinde</strong> (bestehend aus <strong>Borke</strong> außen und <strong>Bast</strong> innen)</li><li><strong>Kambium</strong> (Wachstumsschicht)</li><li><strong>Splintholz</strong> (aktive Wasserleitung, mit <strong>Jahresringen</strong> aus hellem <strong>Frühholz</strong> und dunklem <strong>Spätholz</strong>)</li><li><strong>Kernholz</strong> (totes Festigungsgewebe im Zentrum)</li></ul>", svg: "trunk" },
+        { id: 99, topic: "baum", q: "Was können Sie an einer Stammscheibe alles ablesen?", a: "<ul><li>Alter des Baumes</li><li>Wuchsbedingungen (Klima, Licht, Konkurrenz, Hanglage/Reaktionsholz)</li><li>Verletzungen</li></ul>" },
+        { id: 100, topic: "baum", q: "Wie unterscheiden sich Fichten- von Tannenzapfen?", a: "<ul><li><strong>Fichtenzapfen:</strong> hängen nach unten und fallen als ganze Zapfen vom Baum.</li><li><strong>Tannenzapfen:</strong> stehen aufrecht auf den Zweigen und zerfallen am Baum (die Mittelachse/Spindel bleibt stehen).</li></ul>" },
+        { id: 101, topic: "baum", q: "In welche zwei Gruppen kann man unsere Waldbäume einteilen? Nennen Sie drei Baumarten je Gruppe.", a: "<ul><li><strong>Laubbäume:</strong> Buche, Bergahorn, Esche</li><li><strong>Nadelbäume:</strong> Fichte, Tanne, Lärche, Waldkiefer</li></ul>" },
+        { id: 102, topic: "baum", q: "Was sind Nackt-, was Bedecktsamer?", a: "<ul><li><strong>Bedecktsamer:</strong> Blütenpflanzen, deren Samenanlagen im Fruchtknoten des Fruchtblatts eingeschlossen sind.</li><li><strong>Nacktsamer:</strong> Samenanlagen liegen frei auf den einzelnen Fruchtblättern (getrennte männliche und weibliche Blütenstände, z. B. Nadelbäume).</li></ul>" },
+        { id: 103, topic: "baum", q: "Worin besteht der konstruktive Vorteil von Bäumen im Vergleich zu anderen Pflanzenarten?", a: "<p>Gut verwurzelt, baut jedes Jahr weiter auf (statt neu zu beginnen), bessere Samenverbreitung durch Höhe, eigenes Ökosystem mit tierischen Verbreitern, Stamm als Nährstoffspeicher, schützt den Boden durch die Krone vor Austrocknung, düngt sich durch Blattabfall selbst.</p>" },
+        { id: 104, topic: "baum", q: "Wie kann man das Alter von Bäumen bestimmen?", a: "<p>Durch <strong>Jahrringanalysen</strong>.</p>" },
+        { id: 105, topic: "baum", q: "Welche Funktionen nehmen die Wurzeln eines Baumes wahr?", a: "<ul><li>Aufnahme von Wasser und Nährsalzen</li><li>Symbiose mit Mykorrhiza</li><li>Verankerung des Baumes im Boden</li><li>Befestigung des Bodens</li></ul>" },
+        { id: 106, topic: "baum", q: "Welche Wurzelsysteme gibt es? Nennen Sie zu jedem System eine Baumart.", a: "<ul><li><strong>Herzwurzelsystem:</strong> Buche</li><li><strong>Flachwurzelsystem mit Senkern:</strong> Fichte</li><li><strong>Pfahlwurzelsystem:</strong> Eiche</li></ul>" },
+        { id: 107, topic: "baum", q: "Welche nicht heimischen Baumarten sind inzwischen in unseren Wäldern vertreten?", a: "<p>Esskastanie, Robinie, Douglasie, Schwarzkiefer sowie Versuche mit Flaumeiche, Mannaesche, Baumhasel, Platane, Küstentanne, Mammutbaum, Sitkafichte.</p>" },
+        { id: 108, topic: "baum", q: "Was können Vor- und Nachteile beim Anbau nicht heimischer Baumarten sein?", a: "<ul><li><strong>Vorteile:</strong> kommen oft besser mit Trockenperioden und Hitze zurecht.</li><li><strong>Nachteile:</strong> können invasiv werden (z. B. Robinie), neue Krankheiten einschleppen; langfristige Folgen für das Ökosystem sind noch nicht ausreichend erforscht.</li></ul>" },
+        { id: 109, topic: "baum", q: "Wie unterscheiden sich die Wurzelsysteme von Fichte, Buche und Eiche?", a: "<ul><li><strong>Fichte:</strong> Flachwurzelsystem mit Senkern</li><li><strong>Buche:</strong> Herzwurzelsystem</li><li><strong>Eiche:</strong> Pfahlwurzelsystem</li></ul>" },
+        { id: 110, topic: "holz", q: "Erläutern Sie zwei Vorteile von Holz als Baustoff.", a: "<p>CO₂-neutral, thermisch wiederverwertbar, giftfrei, einfache Produktion, heimische Forstwirtschaft, reparierbar, isolierend.</p>" },
+        { id: 111, topic: "holz", q: "Was ist ein Festmeter, was ein Raummeter?", a: "<ul><li><strong>Festmeter (fm):</strong> Vollholzwürfel mit 1 m Kantenlänge.</li><li><strong>Raummeter (rm):</strong> aufgesetztes Holz in einem Würfel von 1 m Kantenlänge (inkl. Luftzwischenräumen).</li><li><strong>Umrechnung:</strong> 1 rm ≈ 0,7 fm | 1 fm ≈ 1,4 rm.</li></ul>" },
+        { id: 112, topic: "holz", q: "Welche verschiedenen Maßeinheiten für Holz zur energetischen Nutzung gibt es?", a: "<p>kg, t, rm (Raummeter), fm (Festmeter), srm (Schüttraummeter)</p>" },
+        { id: 113, topic: "holz", q: "Weshalb ist die Verwendung von Holz als Baustoff und Energieträger hinsichtlich des Klimaschutzes von Vorteil?", a: "<p>Holz ist CO₂-neutral: Es bindet beim Wachsen so viel CO₂, wie bei Verrottung oder Verbrennung frei wird. Als Baustoff bleibt es dauerhaft konserviert. Regional beziehbar und in der Herstellung weit energieärmer als Zement oder Ziegel.</p>" },
+        { id: 114, topic: "holz", q: "Welche heimischen Holzarten eignen sich für Konstruktionen/Möbel im Außenbereich?", a: "<p>Lärche, Esskastanie, Eiche, Robinie, Douglasie</p>" },
+        { id: 115, topic: "holz", q: "Nennen Sie drei Unterschiede im Aufbau von Nadel- und Laubholz.", a: "<ul><li><strong>Nadelholz:</strong> einfacher Aufbau (ca. 90% Tracheiden), wenig Parenchymzellen; Tracheiden übernehmen Wasserleitung &amp; Festigung.</li><li><strong>Laubholz:</strong> komplexer Aufbau mit vielen Zellarten, höherer Anteil Parenchymzellen; Festigung durch Libriformfasern, Wasserleitung durch Tracheen.</li></ul>" },
+        { id: 116, topic: "holz", q: "Wie ist die Definition von Hart- bzw. Weichlaubholz? Nennen Sie je zwei Baumarten!", a: "<p>Bestimmend für die Festigkeit ist der Anteil an <strong>Libriformfasern</strong> (je mehr, desto fester).</p><ul><li><strong>Weichlaubholz:</strong> Weide, Pappel, Linde, Erle, Kirsche, Eberesche</li><li><strong>Hartlaubholz:</strong> Buche, Eiche, Kastanie, Birke, Esche</li></ul>" },
+        { id: 117, topic: "holz", q: "Wie hoch ist der durchschnittliche Holzverbrauch pro Kopf und Jahr in Deutschland?", a: "<p><strong>1,6 m³ pro Kopf</strong> (126 Mio. m³ gesamt, Stand 2020).</p>" },
+        { id: 118, topic: "holz", q: "Wie viel davon wird auch in Deutschland produziert?", a: "<p><strong>69 Mio. m³</strong> (2019) bzw. <strong>80 Mio. m³</strong> (2020 wegen Schadholz).</p>" },
+        { id: 119, topic: "holz", q: "Welche drei wichtigsten Produktgruppen, die aus Holz in Deutschland erzeugt werden, kennen Sie?", a: "<p>Energieholz, Konstruktionsholz, Möbelholz, Papierholz</p>" },
+        { id: 120, topic: "holz", q: "Nennen Sie drei Unterschiede zwischen dem Holz von Eiche und Fichte!", a: "<ul><li><strong>Fichte:</strong> Weichholz, keine Tracheen und Libriformfasern, mit Harzgängen.</li><li><strong>Eiche:</strong> Hartholz, mit Tracheen und Libriformfasern, keine Harzgänge.</li></ul>" },
+        { id: 121, topic: "holz", q: "Das Holz welcher Baumart wird in Deutschland momentan am häufigsten im Hausbau verwendet?", a: "<p><strong>Fichte</strong></p>" },
+        { id: 122, topic: "waldschutz", q: "Nennen Sie die wichtigsten zwei rindenbrütenden Insekten an Nadelbäumen!", a: "<p><strong>Buchdrucker</strong> und <strong>Kupferstecher</strong></p>" },
+        { id: 123, topic: "waldschutz", q: "Inwiefern kann Wind für den Wald gefährlich werden?", a: "<p>Durch Windwurf und Windbruch – besonders gefährdet sind Fichtenreinbestände.</p>" },
+        { id: 124, topic: "waldschutz", q: "Welche Gefahren gehen vom Eichenprozessionsspinner aus und wie schützt man sich?", a: "<p><strong>Gefahren:</strong> Brennhaare mit dem Nesselgift <em>Thaumetoporin</em> verursachen Raupendermatitis, Bindehautentzündung, Atemwegsreizungen, Fieber oder allergische Reaktionen (auch alte Nester bleiben gefährlich).</p><p><strong>Schutz:</strong> Befallene Gebiete meiden, Raupen/Nester niemals berühren. Nach Kontakt sofort duschen, Kleidung wechseln und bei mindestens 60°C waschen.</p>" },
+        { id: 125, topic: "waldschutz", q: "Auf welche Weise verursacht der Buchdrucker das Absterben einer Fichte?", a: "<p>Borkenkäfer und Bruten fressen ein Gangsystem im <strong>Bast</strong> unter der Rinde. Dadurch gelangen keine Nährstoffe mehr zu den Wurzeln; diese verhungern, nehmen weniger Wasser auf und der Baum verdurstet.</p>" },
+        { id: 126, topic: "waldschutz", q: "Nennen Sie je zwei Schadinsekten an der Fichte und an der Eiche!", a: "<ul><li><strong>Fichte:</strong> Buchdrucker, Kupferstecher</li><li><strong>Eiche:</strong> Eichenprozessionsspinner, Frostspanner, Schwammspinner, Grüner Eichenwickler</li></ul>" },
+        { id: 127, topic: "waldschutz", q: "Wodurch sind Fichtenwälder gefährdet und warum gilt dies für Reinbestände besonders?", a: "<p><strong>Sturm und Borkenkäfer.</strong> Fichten sind Flachwurzler; fällt die erste Reihe im Reinbestand, reißt sie die nächste mit (keine stabilisierenden Mischbaumarten). Borkenkäfer finden im Reinbestand sofort Nachbarbäume → große Kalamitäten.</p>" },
+        { id: 128, topic: "waldschutz", q: "Was bezeichnet man als Kalamität?", a: "<p>Eine Massenerkrankung von Waldbeständen mit großflächigen Ausfällen und wirtschaftlichen Folgen (v.a. in Monokulturen/Altersklassenwäldern). Auslöser sind oft Insektenmassenvermehrungen (Borkenkäfer, Nonne, Schwammspinner) oder abiotische Schäden (Sturm, Schneebruch).</p>" },
+        { id: 129, topic: "waldschutz", q: "Was ist ein FFH-Gebiet? Hat dies Auswirkungen auf den Waldbesucher?", a: "<p>Europäische Schutzgebiete (Fauna-Flora-Habitat) zum Schutz ausgewählter Tier- und Pflanzenarten sowie ihrer Lebensräume. Für normale Waldbesucher hat ein FFH-Gebiet keine Auswirkungen.</p>" },
+        { id: 130, topic: "rechtliches", q: "Was ist beim Sammeln von Waldfrüchten zu beachten? Wo ist dies geregelt?", a: "<p>Geregelt in <strong>§ 39 BNatSchG</strong> (Aneignungsrecht): Jeder darf wild lebende Blumen, Gräser, Früchte, Pilze, Heilkräuter etc. an Stellen ohne Betretungsverbot <strong>pfleglich und in geringen Mengen für den persönlichen Bedarf</strong> entnehmen.</p>" },
+        { id: 131, topic: "rechtliches", q: "Was ist nur mit Erlaubnis des Grundeigentümers im Wald erlaubt? Nennen Sie Beispiele.", a: "<ul><li>Gewerbliche Veranstaltungen / Führungen</li><li>Aufstellen und Bewohnen von Zelten oder Wohnwagen</li><li>Offenes Feuer (Kochstelle / Lagerfeuer, gesetzliche Vorschriften beachten, Art. 17 BayWaldG)</li><li>Betreten umfriedeter Bereiche</li></ul>" },
+        { id: 132, topic: "rechtliches", q: "Wie ist das Betretungsrecht im Wald geregelt?", a: "<p>Rechtsgrundlagen: § 14 BWaldG, Art. 13 BayWaldG, § 59 BNatSchG, Art. 26 &amp; 32 BayNatSchG.</p><ul><li>Jedermann darf den Wald unentgeltlich zum Naturgenuss und zur Erholung betreten (nicht umzäunte Flächen).</li><li>Wald darf nicht beschädigt, Bewirtschaftung nicht gestört werden.</li><li>Radfahren, Krankenfahrstühle &amp; Reiten sind auf geeigneten Wegen erlaubt (Fußgänger haben Vorrang).</li></ul>" },
+        { id: 133, topic: "rechtliches", q: "Welche besonderen Verbote müssen Sie in Naturschutzgebieten i. d. R. beachten?", a: "<p>Nach <strong>§ 23 BNatSchG</strong> sind alle Handlungen verboten, die zu Zerstörung, Beschädigung, Veränderung oder nachhaltiger Störung führen können. Meist gilt ein <strong>Wegegebot</strong> (Wege nicht verlassen) laut jeweiliger Naturschutzgebietsverordnung.</p>" },
+        { id: 134, topic: "rechtliches", q: "In welcher Zeit besteht im Wald Rauchverbot? Wer darf dies ahnden?", a: "<p>In Bayern gilt das Rauchverbot während der Waldbrandsaison vom <strong>1. März bis 31. Oktober</strong> (Ausnahmen für Waldbesitzer/Waldarbeiter bis etwa Waldbrandstufe 4).</p><p><strong>Ahnden dürfen:</strong> Polizei sowie Beamte/Angestellte der Forst- und Jagdverwaltung (und ggf. Naturschutzwacht nach Art. 49 BayNatSchG). Ausweis verlangen darf nur die Polizei; vorläufiges Festhalten nach § 127 StPO (Jedermannsrecht) ist theoretisch möglich.</p>" },
+        { id: 135, topic: "rechtliches", q: "Was ist ein Naturschutzgebiet?", a: "<p>Nach <strong>§ 23 BNatSchG</strong> ein rechtsverbindlich festgesetztes Gebiet zum besonderen Schutz von Natur und Landschaft in ihrer Ganzheit oder Teilen (Erhalt von Arten/Biotopen, aus wissenschaftlichen/landeskundlichen Gründen oder wegen Seltenheit/Schönheit). Zerstörung/Veränderung ist verboten.</p>" },
+        { id: 136, topic: "rechtliches", q: "Wem obliegt die \"Verkehrssicherungspflicht\" und was ist damit verbunden?", a: "<p>Sie obliegt dem Waldeigentümer an öffentlichen Straßen, Bahnlinien, Bebauung sowie bei Erholungseinrichtungen (regelmäßige Kontrolle und Beseitigung von Gefahrenbäumen). Abseits davon gilt das Betreten auf eigene Gefahr; es muss nicht vor waldtypischen Gefahren gewarnt werden, wohl aber vor atypischen.</p>" },
+        { id: 137, topic: "rechtliches", q: "Was sind typische, was atypische Gefahren nach der Verkehrssicherungspflicht? Nennen Sie je ein Beispiel!", a: "<ul><li><strong>Typische Waldgefahren (keine Haftung):</strong> herabfallende Äste, Wurzeln, Wegschäden, Tot-/Altholz, Gefahren aus ordnungsgemäßer Bewirtschaftung.</li><li><strong>Atypische Gefahren (Verkehrssicherungspflicht!):</strong> künstliche Bauwerke, Holzpolter, Brücken, Stege, Geländer, Wegschranken.</li></ul>" },
+        { id: 138, topic: "rechtliches", q: "Was ist ein Bannwald?", a: "<p>Nach <strong>Art. 11 BayWaldG</strong> ein Wald, der wegen seiner Lage und Ausdehnung (v. a. in Verdichtungsräumen) unersetzlich ist und in seiner Flächensubstanz erhalten werden muss (außergewöhnliche Bedeutung für Klima, Wasserhaushalt, Luftreinigung oder Immissionsschutz). Rodung nur bei gleichwertiger direkter Neubegründung.</p>" },
+        { id: 139, topic: "pilze", q: "Was ist ein Pilzmyzel?", a: "<p>Der eigentliche Pilzorganismus: ein haardünnes, spinnwebartiges Fadengeflecht (einzelner Faden = <strong>Hyphe</strong>) im Boden, in der Streu oder im Holz. Es bildet bei günstigen Bedingungen oberirdische Fruchtkörper (die wir als „Pilz“ wahrnehmen).</p>" },
+        { id: 140, topic: "pilze", q: "Was verursacht der Hallimasch?", a: "<p>Er infiziert geschwächte Bäume über schnurförmige <strong>Rhizomorphen</strong> im Boden und wächst als Rindenparasit (<strong>„Kambiumkiller“</strong>) mit weißen Myzelmatten unter der Rinde sowie als Kernfäuleerreger (Weißfäuleerreger, der Lignin und Zellulose abbaut).</p>" },
+        { id: 141, topic: "pilze", q: "Was für Haupternährungstypen gibt es bei Pilzen? Nennen Sie je einen Vertreter.", a: "<ul><li><strong>Saprophyten</strong> (totes organisches Material): Champignon, Parasol, Birkenporling</li><li><strong>Parasiten</strong> (lebende Organismen): Hallimasch, Zunderschwamm, Austernseitling</li><li><strong>Symbionten</strong> (gegenseitiger Nutzen): Steinpilz, Maronenröhrling, Pfifferling</li></ul>" },
+        { id: 142, topic: "pilze", q: "Beschreiben Sie das Zusammenspiel von Mykorrhiza und Baum.", a: "<p><strong>Mykorrhiza</strong> („Pilzwurzel“): Das Pilzgeflecht verbindet sich mit den Feinwurzeln der Bäume. Der Pilz liefert Wasser und gelöste Nährstoffe aus dem Boden; der Baum liefert dem Pilz im Gegenzug <strong>Zucker</strong> (Photosyntheseprodukt).</p>" },
+        { id: 143, topic: "pilze", q: "Nennen Sie drei Arten von Baumpilzen.", a: "<p>Hallimasch, Stockschwämmchen, Zunderschwamm (holzbesiedelnde/lignicole Pilze)</p>" },
+        { id: 144, topic: "pilze", q: "Wofür sind Baumpilze in der Regel ein Zeichen?", a: "<p>Dass der Baum geschwächt und von Zerstörung bedroht oder bereits tot ist.</p>" },
+        { id: 145, topic: "pilze", q: "Welche unterschiedlichen Pilzformen gibt es?", a: "<p>Porlinge, Röhrlinge, Blätterpilze, Schlauchpilze, Leistenpilze, Gallertpilze, Bauchpilze, Korallenpilze, Becherpilze, Keulenpilze</p>" },
+        { id: 146, topic: "gefahren", q: "Wie können Sie die Rettungskette im Wald sicherstellen?", a: "<p>Bei einer Drei-Mann-Rotte: 1. Erstversorgung, einer bleibt beim Verletzten und beruhigt ihn. 2. Der zweite markiert den Rettungsweg und setzt den Notruf (112) ab. 3. Der dritte wartet am <strong>Rettungstreffpunkt</strong> (ca. 12.000 in Bayern) und lotst den Rettungsdienst (Notarzt steigt ggf. in Allradfahrzeug um) zur Unfallstelle. App: <em>Hilfe im Wald</em>.</p>" },
+        { id: 147, topic: "gefahren", q: "Was ist ein Rettungspunkt?", a: "<p>Eine definierte Anfahrtsstelle für Rettungsfahrzeuge, gekennzeichnet mit einem Schild samt Referenzcode (z. B. AB-L-1026), Notrufnummer 112 und oft Koordinaten/Ortsname.</p>" },
+        { id: 148, topic: "gefahren", q: "Nennen Sie drei Gefahren, auf die Sie beim Aufenthalt im Wald achten sollten.", a: "<ul><li>Herabfallende Äste</li><li>Ausrutschen auf nassem Holz</li><li>Umstürzende Bäume (v. a. bei Sturm)</li><li>Blitzschlag bei Gewitter</li></ul>" },
+        { id: 149, topic: "gefahren", q: "Beschreiben Sie den Entwicklungszyklus des Fuchsbandwurms (typisch und atypisch), Infektionswege und Vorbeugung.", a: "<p><strong>Typisch:</strong> Endwirt (Fuchs, selten Hund/Katze) scheidet Eier mit dem Kot aus → Zwischenwirte (Kleinnager/Mäuse) nehmen Eier auf → Finnen in der Leber → Fuchs frisst Nager → Zyklus geschlossen.</p><p><strong>Atypisch (Mensch):</strong> Mensch ist <strong>Fehl-/Blindwirt</strong>; Infektion endet im Menschen (keine Übertragung von Mensch zu Mensch).</p><p><strong>Vorbeugung:</strong> Hunde/Katzen entwurmen, keine Beeren nahe Fuchsmarkierungsstellen ernten, Obst/Salat gut waschen, nach Kontakt mit toten Mäusen/Erde Hände waschen.</p>" },
+        { id: 150, topic: "gefahren", q: "Welche Krankheiten werden durch Zecken übertragen? Wie können Sie sich davor schützen?", a: "<ul><li><strong>FSME:</strong> Virusinfektion (Hirn-/Hirnhautentzündung); <strong>Impfung möglich</strong>.</li><li><strong>Borreliose:</strong> bakterielle Infektion (Haut, Gelenke, Organe, Nervensystem); keine Impfung, mit Antibiotika behandelbar.</li></ul><p><strong>Schutz:</strong> geschlossene Kleidung, abends absuchen, Zecke sofort entfernen (wenn der Kopf stecken bleibt, ist das nicht infektiös).</p>" },
+        { id: 151, topic: "gefahren", q: "Wie gehen Sie vor, wenn ein Kind bei einer Ihrer Veranstaltungen einen Zeckenstich aufweist?", a: "<p>Zecke <strong>sofort entfernen!</strong> Vorher mit der Lehrkraft absprechen, wer es durchführt.</p>" },
+        { id: 152, topic: "gefahren", q: "Was für Gefahren können bei einem aufkommenden Gewitter entstehen? Was können Sie dagegen tun?", a: "<p><strong>Gefahren:</strong> starke Windböen (fallende Äste/umstürzende Bäume) und Blitzschlag.</p><p><strong>Maßnahmen:</strong> Wald rechtzeitig verlassen. Wenn nicht mehr möglich: sicheren Platz abseits von Totholz suchen, Füße eng zusammenstellen, in die Hocke gehen und abwarten. <strong>Keine Panik verbreiten!</strong></p>" },
+        { id: 153, topic: "oekologie", q: "Beschreiben Sie kurz die Bedeutung der Begriffe Produzenten, Konsumenten und Destruenten.", a: "<ul><li><strong>Produzenten (Erzeuger):</strong> Pflanzen/Bäume – produzieren durch Photosynthese organische Substanz.</li><li><strong>Konsumenten (Verbraucher):</strong> Pflanzen- und Fleischfresser – ernähren sich von Biomasse.</li><li><strong>Destruenten (Zersetzer):</strong> bauen organische Stoffe ab und wandeln sie wieder in Mineralstoffe/CO₂ für die Produzenten um.</li></ul>" },
+        { id: 154, topic: "oekologie", q: "Was ist unter dem Begriff \"ökologisches Gleichgewicht\" zu verstehen? Nennen Sie ein Beispiel.", a: "<p>Ein ausgewogenes, selbstreguliertes Verhältnis zwischen Tier- und Pflanzenarten in einem Lebensraum (je artenreicher, desto stabiler). Beispiel: Artenreiche Pflanzen → viele Insekten → ausreichend Nahrung für Vögel/Igel → Nahrung für Greifvögel und Marder.</p>" },
+        { id: 155, topic: "oekologie", q: "Warum ist Wald im Vergleich zu anderen Lebensräumen so artenreich und vielfältig?", a: "<p>Durch seine <strong>vertikale Struktur</strong> (Boden, Stamm/Rinde, Krone), helle und dunkle Bereiche (Waldrand vs. Bestandesinneres), das vielfältige Nahrungs-/Brutangebot und ein extrem artenreiches Bodenleben.</p>" },
+        { id: 156, topic: "oekologie", q: "Skizzieren Sie den Stockwerkaufbau eines Waldes.", a: "<ul><li><strong>Baumschicht:</strong> Kronendach (steuert den Lichteinfall)</li><li><strong>Strauchschicht</strong> (bis ca. 3 m): Sträucher und Jungbäume</li><li><strong>Krautschicht</strong> (bis ca. 1 m): Gräser, Farne, Blütenpflanzen</li><li><strong>Moos-/Bodenschicht:</strong> Moose, Pilze, niedere Blütenpflanzen</li><li><strong>Wurzelschicht:</strong> unterirdische Wurzeln, Rhizome, Knollen</li></ul>", svg: "layers" }
+      ];
+
+      var SVG_MAP = {
+        triangle: '<svg width="260" height="210" viewBox="0 0 260 210" xmlns="http://www.w3.org/2000/svg"><polygon points="130,22 28,178 232,178" fill="#e3ede6" stroke="#1f4d36" stroke-width="3" stroke-linejoin="round"/><circle cx="130" cy="122" r="24" fill="#1f4d36"/><text x="130" y="120" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Nach-</text><text x="130" y="131" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">haltigkeit</text><text x="130" y="14" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Ökologie</text><text x="36" y="198" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Ökonomie</text><text x="224" y="198" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Soziales</text></svg>',
+        trunk: '<svg width="320" height="190" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><circle cx="95" cy="95" r="80" fill="#6d4c3d"/><circle cx="95" cy="95" r="70" fill="#c2936b"/><circle cx="95" cy="95" r="65" fill="#7cb342"/><circle cx="95" cy="95" r="61" fill="#e6cfa3" stroke="#b0895a" stroke-width="1.5"/><circle cx="95" cy="95" r="46" fill="none" stroke="#b0895a" stroke-width="1.5"/><circle cx="95" cy="95" r="32" fill="#b58350" stroke="#8a5a32" stroke-width="1.5"/><circle cx="95" cy="95" r="14" fill="#8a5a32"/><line x1="172" y1="70" x2="210" y2="30" stroke="#1f4d36" stroke-width="1.2"/><text x="215" y="34" fill="#1f4d36" font-size="11" font-weight="600">Borke (außen)</text><line x1="164" y1="84" x2="210" y2="56" stroke="#1f4d36" stroke-width="1.2"/><text x="215" y="60" fill="#1f4d36" font-size="11" font-weight="600">Bast</text><line x1="158" y1="98" x2="210" y2="82" stroke="#1f4d36" stroke-width="1.2"/><text x="215" y="86" fill="#1f4d36" font-size="11" font-weight="600">Kambium</text><line x1="145" y1="112" x2="210" y2="112" stroke="#1f4d36" stroke-width="1.2"/><text x="215" y="116" fill="#1f4d36" font-size="11" font-weight="600">Splintholz</text><line x1="112" y1="120" x2="210" y2="140" stroke="#1f4d36" stroke-width="1.2"/><text x="215" y="144" fill="#1f4d36" font-size="11" font-weight="600">Kernholz</text><text x="215" y="168" fill="#556356" font-size="10">Jahresring = Früh- &amp; Spätholz</text></svg>',
+        layers: '<svg width="310" height="200" viewBox="0 0 310 200" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="160" height="52" rx="8" fill="#1f4d36"/><text x="184" y="40" fill="#1f4d36" font-size="12" font-weight="700">Baumschicht</text><rect x="10" y="66" width="160" height="34" rx="8" fill="#3d7a58"/><text x="184" y="87" fill="#1f4d36" font-size="12" font-weight="700">Strauchschicht (bis 3 m)</text><rect x="10" y="104" width="160" height="28" rx="8" fill="#6fa36b"/><text x="184" y="122" fill="#1f4d36" font-size="12" font-weight="700">Krautschicht (bis 1 m)</text><rect x="10" y="136" width="160" height="22" rx="6" fill="#a7c47a"/><text x="184" y="151" fill="#1f4d36" font-size="12" font-weight="700">Moos- / Bodenschicht</text><rect x="10" y="162" width="160" height="28" rx="8" fill="#6d4c3d"/><text x="184" y="180" fill="#6d4c3d" font-size="12" font-weight="700">Wurzelschicht</text></svg>'
+      };
+
+      var state = {
+        progress: {},
+        deck: [],
+        deckTitle: "",
+        currentIndex: 0,
+        isFlipped: false
+      };
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function safeGetStorage(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // ignore storage errors in restricted contexts
+        }
+      }
+
+      function showToast(msg) {
+        var t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        window.clearTimeout(t._timer);
+        t._timer = window.setTimeout(function () {
+          t.classList.remove("show");
+        }, 2000);
+      }
+
+      function getTopicName(topicId) {
+        for (var i = 0; i < TOPICS.length; i++) {
+          if (TOPICS[i].id === topicId) return TOPICS[i].name;
+        }
+        return topicId;
+      }
+
+      function getStatus(cardId) {
+        return state.progress[String(cardId)] || "open";
+      }
+
+      function statusLabel(st) {
+        if (st === "known") return "Gewusst";
+        if (st === "unsure") return "Unsicher";
+        if (st === "again") return "Nochmal";
+        return "Offen";
+      }
+
+      function applyTheme(dark) {
+        if (dark) {
+          document.documentElement.classList.add("dark");
+          el("themeIcon").textContent = "☀️";
+        } else {
+          document.documentElement.classList.remove("dark");
+          el("themeIcon").textContent = "🌙";
+        }
+      }
+
+      function updateGlobalProgress() {
+        var known = 0;
+        var unsure = 0;
+        var again = 0;
+        var total = CARDS.length;
+        for (var i = 0; i < total; i++) {
+          var st = getStatus(CARDS[i].id);
+          if (st === "known") known++;
+          else if (st === "unsure") unsure++;
+          else if (st === "again") again++;
+        }
+        var open = total - known - unsure - again;
+        var pct = total > 0 ? Math.round((known / total) * 100) : 0;
+        el("globalProgressText").textContent = "Lernstand: " + known + " / " + total + " gewusst (" + pct + "%)";
+        el("globalProgressDetail").textContent = unsure + " unsicher · " + again + " nochmal · " + open + " offen";
+        el("barKnown").style.width = ((known / total) * 100) + "%";
+        el("barUnsure").style.width = ((unsure / total) * 100) + "%";
+        el("barAgain").style.width = ((again / total) * 100) + "%";
+      }
+
+      function renderTopics() {
+        var grid = el("topicsGrid");
+        grid.innerHTML = "";
+        for (var i = 0; i < TOPICS.length; i++) {
+          (function (topic) {
+            var cards = CARDS.filter(function (c) { return c.topic === topic.id; });
+            var known = 0;
+            var unsure = 0;
+            var again = 0;
+            for (var j = 0; j < cards.length; j++) {
+              var st = getStatus(cards[j].id);
+              if (st === "known") known++;
+              else if (st === "unsure") unsure++;
+              else if (st === "again") again++;
+            }
+            var total = cards.length;
+            var pct = total > 0 ? Math.round((known / total) * 100) : 0;
+
+            var tile = document.createElement("button");
+            tile.className = "topic-card";
+            tile.innerHTML =
+              '<div class="topic-header">' +
+                '<div class="topic-name">' + topic.name + '</div>' +
+                '<div class="topic-count">' + total + ' Karten</div>' +
+              '</div>' +
+              '<div class="progress-bar">' +
+                '<div class="progress-seg seg-known" style="width:' + ((known / total) * 100) + '%"></div>' +
+                '<div class="progress-seg seg-unsure" style="width:' + ((unsure / total) * 100) + '%"></div>' +
+                '<div class="progress-seg seg-again" style="width:' + ((again / total) * 100) + '%"></div>' +
+              '</div>' +
+              '<div class="topic-stats">' +
+                '<span>Fragen ' + topic.range + '</span>' +
+                '<span>' + known + '/' + total + ' (' + pct + '%)</span>' +
+              '</div>';
+            tile.addEventListener("click", function () {
+              startDeck(cards, topic.name);
+            });
+            grid.appendChild(tile);
+          })(TOPICS[i]);
+        }
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function showDashboard() {
+        el("studyView").classList.add("hidden");
+        el("dashboardView").classList.remove("hidden");
+        updateGlobalProgress();
+        renderTopics();
+      }
+
+      function startDeck(cards, title, startIndex) {
+        if (!cards || cards.length === 0) {
+          showToast("Keine Karten in dieser Auswahl.");
+          return;
+        }
+        state.deck = cards.slice();
+        state.deckTitle = title;
+        state.currentIndex = typeof startIndex === "number" ? startIndex : 0;
+        state.isFlipped = false;
+        el("dashboardView").classList.add("hidden");
+        el("studyView").classList.remove("hidden");
+        renderCurrentCard();
+      }
+
+      function renderCurrentCard() {
+        var card = state.deck[state.currentIndex];
+        if (!card) return;
+        var topicName = getTopicName(card.topic);
+        var st = getStatus(card.id);
+
+        el("studyDeckTitle").textContent = state.deckTitle;
+        el("cardNumberBadge").textContent = "Frage " + card.id;
+        el("cardBackNumberBadge").textContent = "Frage " + card.id;
+        el("cardTopicBadge").textContent = topicName;
+        el("cardBackTopicBadge").textContent = topicName;
+
+        var stBadge = el("cardStatusBadge");
+        stBadge.textContent = statusLabel(st);
+        stBadge.className = "badge" + (st !== "open" ? " badge-" + st : "");
+
+        el("cardQuestion").textContent = card.q;
+        el("cardAnswer").innerHTML = card.a;
+
+        var svgBox = el("cardSvgBox");
+        if (card.svg && SVG_MAP[card.svg]) {
+          svgBox.innerHTML = SVG_MAP[card.svg];
+          svgBox.classList.remove("hidden");
+        } else {
+          svgBox.innerHTML = "";
+          svgBox.classList.add("hidden");
+        }
+
+        el("cardCounter").textContent = "Karte " + (state.currentIndex + 1) + " von " + state.deck.length;
+        el("btnPrevCard").disabled = state.currentIndex === 0;
+        el("btnNextCard").disabled = state.currentIndex >= state.deck.length - 1;
+
+        setFlipped(false);
+      }
+
+      function setFlipped(flipped) {
+        state.isFlipped = flipped;
+        var inner = el("cardInner");
+        var flipBtn = el("btnFlipCard");
+        var ratingRow = el("ratingRow");
+        if (flipped) {
+          inner.classList.add("is-flipped");
+          flipBtn.textContent = "Frage zeigen";
+          ratingRow.classList.remove("hidden");
+        } else {
+          inner.classList.remove("is-flipped");
+          flipBtn.textContent = "Antwort zeigen";
+          ratingRow.classList.add("hidden");
+        }
+      }
+
+      function rateCurrentCard(status) {
+        var card = state.deck[state.currentIndex];
+        if (!card) return;
+        state.progress[String(card.id)] = status;
+        safeSetStorage(STORAGE_KEY, state.progress);
+        updateGlobalProgress();
+        if (state.currentIndex < state.deck.length - 1) {
+          state.currentIndex++;
+          renderCurrentCard();
+        } else {
+          renderCurrentCard();
+          showToast("Deck abgeschlossen! Du kannst es neu mischen.");
+        }
+      }
+
+      function populateTopicFilter() {
+        var sel = el("filterTopic");
+        sel.innerHTML = '<option value="all">Alle Themen</option>';
+        for (var i = 0; i < TOPICS.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = TOPICS[i].id;
+          opt.textContent = TOPICS[i].name;
+          sel.appendChild(opt);
+        }
+      }
+
+      function renderSearchList() {
+        var query = el("searchInput").value.trim().toLowerCase();
+        var topicFilter = el("filterTopic").value;
+        var statusFilter = el("filterStatus").value;
+
+        var results = CARDS.filter(function (c) {
+          if (topicFilter !== "all" && c.topic !== topicFilter) return false;
+          if (statusFilter !== "all" && getStatus(c.id) !== statusFilter) return false;
+          if (query) {
+            var haystack = (c.id + " " + c.q + " " + c.a.replace(/<[^>]+>/g, " ")).toLowerCase();
+            return haystack.indexOf(query) !== -1;
+          }
+          return true;
+        });
+
+        el("searchCount").textContent = results.length + " Karte(n) gefunden";
+        var list = el("searchList");
+        list.innerHTML = "";
+        for (var i = 0; i < results.length; i++) {
+          (function (card, idx) {
+            var st = getStatus(card.id);
+            var item = document.createElement("div");
+            item.className = "search-item";
+            item.innerHTML =
+              '<div class="search-item-top">' +
+                '<span>Frage ' + card.id + ' · ' + getTopicName(card.topic) + '</span>' +
+                '<span class="badge' + (st !== "open" ? " badge-" + st : "") + '">' + statusLabel(st) + '</span>' +
+              '</div>' +
+              '<div class="search-item-q">' + card.q + '</div>';
+            item.addEventListener("click", function () {
+              el("searchModal").classList.add("hidden");
+              startDeck(results, "Suchergebnisse", idx);
+            });
+            list.appendChild(item);
+          })(results[i], i);
+        }
+      }
+
+      function exportProgress() {
+        var data = JSON.stringify(state.progress, null, 2);
+        var blob = new Blob([data], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "waldpaedagogik-lernstand.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Lernstand exportiert.");
+      }
+
+      function applyImportedJson(raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") throw new Error("Ungültig");
+          state.progress = parsed;
+          safeSetStorage(STORAGE_KEY, state.progress);
+          updateGlobalProgress();
+          renderTopics();
+          el("dataModal").classList.add("hidden");
+          showToast("Lernstand erfolgreich importiert.");
+        } catch (e) {
+          showToast("Fehler: Ungültiges JSON-Format.");
+        }
+      }
+
+      function init() {
+        state.progress = safeGetStorage(STORAGE_KEY, {});
+        var savedDark = safeGetStorage(THEME_KEY, false);
+        applyTheme(!!savedDark);
+
+        populateTopicFilter();
+        updateGlobalProgress();
+        renderTopics();
+
+        // Navigation & Header
+        el("btnHomeLogo").addEventListener("click", showDashboard);
+        el("btnBackDashboard").addEventListener("click", showDashboard);
+        el("btnTheme").addEventListener("click", function () {
+          var isDark = document.documentElement.classList.contains("dark");
+          applyTheme(!isDark);
+          safeSetStorage(THEME_KEY, !isDark);
+        });
+
+        // Quick start buttons
+        el("btnStartAll").addEventListener("click", function () {
+          startDeck(shuffleArray(CARDS), "Alle 156 Karten (gemischt)");
+        });
+        el("btnStartOpen").addEventListener("click", function () {
+          var filtered = CARDS.filter(function (c) {
+            var st = getStatus(c.id);
+            return st === "open" || st === "unsure" || st === "again";
+          });
+          startDeck(shuffleArray(filtered), "Offene & unsichere Karten");
+        });
+        el("btnStartAgain").addEventListener("click", function () {
+          var filtered = CARDS.filter(function (c) {
+            return getStatus(c.id) === "again";
+          });
+          startDeck(shuffleArray(filtered), "„Nochmal“-Karten");
+        });
+
+        // Card controls
+        el("cardInner").addEventListener("click", function (ev) {
+          if (state.isFlipped && ev.target.closest(".card-back")) return;
+          setFlipped(!state.isFlipped);
+        });
+        el("btnFlipCard").addEventListener("click", function () {
+          setFlipped(!state.isFlipped);
+        });
+        el("btnRateAgain").addEventListener("click", function () { rateCurrentCard("again"); });
+        el("btnRateUnsure").addEventListener("click", function () { rateCurrentCard("unsure"); });
+        el("btnRateKnown").addEventListener("click", function () { rateCurrentCard("known"); });
+        el("btnPrevCard").addEventListener("click", function () {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderCurrentCard();
+          }
+        });
+        el("btnNextCard").addEventListener("click", function () {
+          if (state.currentIndex < state.deck.length - 1) {
+            state.currentIndex++;
+            renderCurrentCard();
+          }
+        });
+        el("btnShuffle").addEventListener("click", function () {
+          state.deck = shuffleArray(state.deck);
+          state.currentIndex = 0;
+          renderCurrentCard();
+          showToast("Deck neu gemischt.");
+        });
+
+        // Search modal
+        el("btnOpenSearch").addEventListener("click", function () {
+          renderSearchList();
+          el("searchModal").classList.remove("hidden");
+          el("searchInput").focus();
+        });
+        el("btnCloseSearch").addEventListener("click", function () {
+          el("searchModal").classList.add("hidden");
+        });
+        el("searchInput").addEventListener("input", renderSearchList);
+        el("filterTopic").addEventListener("change", renderSearchList);
+        el("filterStatus").addEventListener("change", renderSearchList);
+
+        // Data modal
+        el("btnOpenData").addEventListener("click", function () {
+          el("dataModal").classList.remove("hidden");
+        });
+        el("btnCloseData").addEventListener("click", function () {
+          el("dataModal").classList.add("hidden");
+        });
+        el("btnExportJson").addEventListener("click", exportProgress);
+        el("importFile").addEventListener("change", function (ev) {
+          var file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            el("importText").value = String(e.target.result || "");
+          };
+          reader.readAsText(file);
+        });
+        el("btnImportJson").addEventListener("click", function () {
+          applyImportedJson(el("importText").value.trim());
+        });
+        el("btnResetProgress").addEventListener("click", function () {
+          state.progress = {};
+          safeSetStorage(STORAGE_KEY, state.progress);
+          updateGlobalProgress();
+          renderTopics();
+          el("dataModal").classList.add("hidden");
+          showToast("Lernstand zurückgesetzt.");
+        });
+
+        // Close modals on backdrop click
+        el("searchModal").addEventListener("click", function (ev) {
+          if (ev.target === el("searchModal")) el("searchModal").classList.add("hidden");
+        });
+        el("dataModal").addEventListener("click", function (ev) {
+          if (ev.target === el("dataModal")) el("dataModal").classList.add("hidden");
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", function (ev) {
+          var inInput = ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA" || ev.target.tagName === "SELECT");
+          if (inInput) return;
+          if (!el("searchModal").classList.contains("hidden") || !el("dataModal").classList.contains("hidden")) {
+            if (ev.key === "Escape") {
+              el("searchModal").classList.add("hidden");
+              el("dataModal").classList.add("hidden");
+            }
+            return;
+          }
+          if (el("studyView").classList.contains("hidden")) return;
+
+          if (ev.code === "Space") {
+            ev.preventDefault();
+            setFlipped(!state.isFlipped);
+          } else if (ev.key === "ArrowRight") {
+            if (state.currentIndex < state.deck.length - 1) {
+              state.currentIndex++;
+              renderCurrentCard();
+            }
+          } else if (ev.key === "ArrowLeft") {
+            if (state.currentIndex > 0) {
+              state.currentIndex--;
+              renderCurrentCard();
+            }
+          } else if (state.isFlipped && ev.key === "1") {
+            rateCurrentCard("again");
+          } else if (state.isFlipped && ev.key === "2") {
+            rateCurrentCard("unsure");
+          } else if (state.isFlipped && ev.key === "3") {
+            rateCurrentCard("known");
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
