@@ -1,4 +1,4 @@
-const CACHE_NAME = "waldpaedagogik-v4"; // Bei jedem Update hochzählen!
+const CACHE_NAME = "waldpaedagogik-v5"; // Bei jedem Update hochzählen!
 const ASSETS = [
   "./",
   "./index.html",
