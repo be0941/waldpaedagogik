@@ -1,4 +1,4 @@
-const CACHE_NAME = "waldpaedagogik-v3";
+const CACHE_NAME = "waldpaedagogik-v4"; // Bei jedem Update hochzählen!
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
-  self.skipWaiting();
+  // Wichtig: self.skipWaiting() hier NICHT mehr automatisch aufrufen
 });
 
 self.addEventListener("activate", (event) => {
@@ -25,9 +25,15 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Wartet auf den Klick des Nutzers auf den Update-Button
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-
   event.respondWith(
     fetch(event.request)
       .then((response) => {
