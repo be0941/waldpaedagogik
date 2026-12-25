@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Waldpädagogik – Karteikarten-Lernapp</title>
   <link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#1f4d36" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#1f4d36" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="description" content="Karteikarten-Lernapp für die theoretische Prüfung: Staatliches Zertifikat Waldpädagogik (Stand November 2023) mit allen 156 Fragen." />
   <style>
     :root {
@@ -73,7 +73,6 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -175,7 +174,6 @@
     .seg-unsure { background-color: var(--unsure); }
     .seg-again { background-color: var(--again); }
 
-    /* Buttons */
     button, .btn {
       font-family: inherit;
       font-size: 0.875rem;
@@ -194,13 +192,8 @@
       min-height: 38px;
     }
 
-    button:hover {
-      background-color: var(--surface-alt);
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
+    button:hover { background-color: var(--surface-alt); }
+    button:active { transform: scale(0.98); }
 
     .btn-primary {
       background-color: var(--accent);
@@ -219,27 +212,17 @@
       height: 38px;
     }
 
-    .btn-label {
-      display: inline;
-    }
-
     @media (max-width: 600px) {
-      .btn-label-hide-sm {
-        display: none;
-      }
+      .btn-label-hide-sm { display: none; }
     }
 
-    /* Main */
     main {
       flex: 1;
       padding: 20px 0 40px;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Quick Start Bar */
     .quick-actions {
       display: flex;
       flex-wrap: wrap;
@@ -261,7 +244,6 @@
       margin-bottom: 12px;
     }
 
-    /* Topics Grid */
     .topics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -311,9 +293,7 @@
       white-space: nowrap;
     }
 
-    html.dark .topic-count {
-      color: #a7f3c8;
-    }
+    html.dark .topic-count { color: #a7f3c8; }
 
     .topic-stats {
       font-size: 0.75rem;
@@ -322,7 +302,6 @@
       justify-content: space-between;
     }
 
-    /* Study View */
     .study-topbar {
       display: flex;
       align-items: center;
@@ -336,11 +315,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text);
-    }
-
-    .study-info span {
-      color: var(--text-muted);
-      font-weight: 400;
     }
 
     .card-scene {
@@ -357,9 +331,7 @@
       cursor: pointer;
     }
 
-    .card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
+    .card-inner.is-flipped { transform: rotateY(180deg); }
 
     .card-face {
       position: absolute;
@@ -407,9 +379,7 @@
       color: var(--accent);
     }
 
-    html.dark .badge-topic {
-      color: #a7f3c8;
-    }
+    html.dark .badge-topic { color: #a7f3c8; }
 
     .badge-known { background-color: var(--known-bg); color: var(--known); border: 1px solid var(--known-border); }
     .badge-unsure { background-color: var(--unsure-bg); color: var(--unsure); border: 1px solid var(--unsure-border); }
@@ -445,21 +415,21 @@
 
     .answer-body ul {
       padding-left: 20px;
-      margin: 6px 0;
+      margin: 4px 0 8px;
     }
 
-    .answer-body li {
+    .answer-body ul ul {
+      margin-top: 4px;
       margin-bottom: 4px;
     }
 
-    .answer-body p {
-      margin-bottom: 8px;
-    }
+    .answer-body li { margin-bottom: 6px; }
+    .answer-body p { margin-bottom: 6px; font-weight: 600; }
 
     .answer-body table {
       width: 100%;
       border-collapse: collapse;
-      margin: 8px 0;
+      margin: 10px 0 4px;
       font-size: 0.85rem;
     }
 
@@ -485,7 +455,6 @@
       justify-content: center;
     }
 
-    /* Rating & Navigation */
     .study-controls {
       display: flex;
       flex-direction: column;
@@ -542,7 +511,6 @@
       font-size: 0.72rem;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -567,9 +535,7 @@
       overflow: hidden;
     }
 
-    .modal-sm {
-      max-width: 500px;
-    }
+    .modal-sm { max-width: 500px; }
 
     .modal-header {
       padding: 16px 20px;
@@ -580,10 +546,7 @@
       gap: 12px;
     }
 
-    .modal-header h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .modal-header h2 { font-size: 1.05rem; font-weight: 700; }
 
     .modal-body {
       padding: 16px 20px;
@@ -598,9 +561,7 @@
       margin-bottom: 14px;
     }
 
-    input[type="text"],
-    select,
-    textarea {
+    input[type="text"], select, textarea {
       font-family: inherit;
       font-size: 0.9rem;
       padding: 9px 12px;
@@ -610,9 +571,7 @@
       color: var(--text);
     }
 
-    .search-controls input {
-      flex: 1 1 220px;
-    }
+    .search-controls input { flex: 1 1 220px; }
 
     .search-list {
       display: flex;
@@ -632,9 +591,7 @@
       transition: border-color 0.15s ease;
     }
 
-    .search-item:hover {
-      border-color: var(--accent);
-    }
+    .search-item:hover { border-color: var(--accent); }
 
     .search-item-top {
       display: flex;
@@ -645,31 +602,16 @@
       color: var(--text-muted);
     }
 
-    .search-item-q {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    .search-item-q { font-size: 0.9rem; font-weight: 600; }
 
     .data-section {
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .data-section:last-child {
-      border-bottom: none;
-    }
-
-    .data-section h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .data-section p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
+    .data-section:last-child { border-bottom: none; }
+    .data-section h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .data-section p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; }
 
     .toast {
       position: fixed;
@@ -689,9 +631,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
     footer {
       text-align: center;
@@ -705,7 +645,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="container">
       <div class="header-top">
@@ -749,9 +688,7 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
-    <!-- Dashboard View -->
     <section id="dashboardView">
       <div class="quick-actions">
         <button class="btn-primary" id="btnStartAll">Alle 156 gemischt starten</button>
@@ -762,7 +699,6 @@
       <div class="topics-grid" id="topicsGrid"></div>
     </section>
 
-    <!-- Study View -->
     <section id="studyView" class="hidden">
       <div class="study-topbar">
         <button id="btnBackDashboard">← Übersicht</button>
@@ -825,7 +761,6 @@
     Waldpädagogik-Lernapp · Staatliches Zertifikat (Stand November 2023) · Alle Daten werden lokal im Browser gespeichert.
   </footer>
 
-  <!-- Search & Overview Modal -->
   <div class="modal-backdrop hidden" id="searchModal">
     <div class="modal">
       <div class="modal-header">
@@ -850,7 +785,6 @@
     </div>
   </div>
 
-  <!-- Data Management Modal -->
   <div class="modal-backdrop hidden" id="dataModal">
     <div class="modal modal-sm">
       <div class="modal-header">
@@ -908,163 +842,946 @@
       ];
 
       var CARDS = [
-        { id: 1, topic: "nachhaltigkeit", q: "Was bedeutet der Begriff \"Forstliche Nachhaltigkeit\"?", a: "<p>Vielfältige Überlegungen, praktische Erfahrungen und hoheitliche Regelungen befassten sich mit der Aufgabe, wie auf Dauer die nötige Versorgung mit Holz gesichert werden könnte.</p><p><strong>Carl von Carlowitz</strong> formulierte 1713 als Erster ein Konzept der Nachhaltigkeit. Der Forstwissenschaftler <strong>Georg Ludwig Hartig</strong> fasste es 100 Jahre später so zusammen: „Aus den Waldungen des Staates soll jährlich nicht mehr und nicht weniger Holz genommen werden, als bei guter Bewirtschaftung mit immerwährender Nachhaltigkeit daraus zu beziehen möglich ist.“</p><p>Damit sorgt Nachhaltigkeit für einen gerechten Ausgleich der Ansprüche der lebenden Generation mit denen ihrer Nachkommen – <strong>Nachhaltigkeit als Generationenvertrag</strong>.</p>" },
-        { id: 2, topic: "nachhaltigkeit", q: "Skizzieren Sie das sogenannte Nachhaltigkeitsdreieck!", a: "<p>Das Nachhaltigkeitsdreieck zeigt, dass Nachhaltigkeit mehr als den Aspekt des Umweltschutzes beinhaltet. Es bringt wirtschaftlich-gesellschaftliche Entwicklungen mit der Umwelt und sozialen Interessen in Einklang, sodass die Bedürfnisse aller lebenden Menschen und gleichzeitig auch die der kommenden Generationen befriedigt werden.</p><p>Das Dreieck ist <strong>gleichseitig</strong> konzipiert, um zu verdeutlichen, dass allen drei Aspekten (Ökologie, Ökonomie, Soziales) die gleiche Bedeutung zukommt. Ein ähnliches Prinzip ist das Drei-Säulen-Modell.</p>", svg: "triangle" },
-        { id: 3, topic: "nachhaltigkeit", q: "Mit welchem Instrumentarium wird sichergestellt, dass nicht mehr Holz entnommen wird als nachwächst?", a: "<ul><li>Forsteinrichtung</li><li>Waldinventur</li></ul>" },
-        { id: 4, topic: "nachhaltigkeit", q: "Holz als Energiequelle: Nennen Sie je zwei Vor- und zwei Nachteile.", a: "<p><strong>Vorteile:</strong></p><ul><li>CO₂-neutral</li><li>nachwachsender Rohstoff</li><li>kurze Wege</li><li>wenig Energie für die Bereitstellung des Rohstoffes im Vergleich zu Öl</li></ul><p><strong>Nachteile:</strong></p><ul><li>Es bleibt nichts mehr im Wald, daher Nährstoffentzug</li><li>aufgrund der Nachfrage wird teilweise hochwertiges Holz verheizt</li><li>Feinstaub</li></ul>" },
-        { id: 5, topic: "nachhaltigkeit", q: "Welche Zertifizierungen gibt es, die eine nachhaltige Nutzung gewährleisten?", a: "<ul><li><strong>FSC®:</strong> Forest Stewardship Council</li><li><strong>PEFC:</strong> Programme for Endorsement of Forest Certification Schemes</li><li><strong>DFSZ:</strong> Zertifizierungssystem für Forstunternehmer (basiert auf PEFC &amp; FSC, bundesweit anerkannt)</li></ul><table><tr><th>Kriterium</th><th>FSC</th><th>PEFC</th></tr><tr><td><strong>Akkreditierung</strong></td><td>Durch internationalen FSC-Vorstand nach Gebührenzahlung (Zweifel an Unabhängigkeit).</td><td>Durch unabhängige Zertifizierer nach ISO-Vorschriften (nationale Akkreditierungsstelle).</td></tr><tr><td><strong>Referenzflächen</strong></td><td>Staats-/Kommunalwald &gt; 1.000 ha: 5% Stilllegung als Referenzfläche.</td><td>Keine Stilllegung gefordert (integrativer Naturschutz).</td></tr><tr><td><strong>Baumartenwahl</strong></td><td>Langfristig standortheimische Bestockung; Fremdländer (z.B. Douglasie) nur in Mischung.</td><td>Mischbestände mit standortgerechten Baumarten angepasster Herkünfte.</td></tr><tr><td><strong>Totholz</strong></td><td>Totholzmanagementstrategie zur Steigerung des Totholzanteils.</td><td>Erhalt von Totholz und Höhlenbäumen in angemessenem Umfang.</td></tr><tr><td><strong>Biozideinsatz</strong></td><td>Nur auf behördliche Anordnung; Lineatus-begiftetes Holz erst nach 6 Monaten verkaufbar.</td><td>Flächig nur als letztes Mittel nach fachkundiger Begutachtung; Polterbegiftung nicht reglementiert.</td></tr></table>" },
-        { id: 6, topic: "nachhaltigkeit", q: "Nennen Sie Vorteile eines Holzproduktes von der Entstehung bis zum Ende der Lebensdauer.", a: "<ul><li>Bei der Produktion wird CO₂ gebunden, Artenvielfalt gefördert, Hochwasserschutz (alle Vorteile nachhaltiger Wälder).</li><li>Verarbeitung ist weniger energieaufwendig als bei Metall, Zement oder Plastik.</li><li>In Möbeln bleibt das CO₂ langfristig gespeichert.</li><li>Am Ende kann es thermisch genutzt werden und ist CO₂-neutral.</li><li>Nachwachsender Rohstoff.</li></ul>" },
-        { id: 7, topic: "nachhaltigkeit", q: "Wie wird der Begriff Nachhaltigkeit heute definiert?", a: "<p>Nachhaltigkeit ist ein Handlungsprinzip zur Ressourcennutzung, bei dem eine dauerhafte Bedürfnisbefriedigung durch die Bewahrung der natürlichen Regenerationsfähigkeit der beteiligten Systeme (vor allem von Lebewesen und Ökosystemen) gewährleistet werden soll.</p><p>Vom englischen Wort <em>sustainable</em> (<em>to sustain</em> = aushalten bzw. ertragen): Die beteiligten Systeme können ein bestimmtes Maß an Ressourcennutzung dauerhaft aushalten, ohne Schaden zu nehmen.</p>" },
-        { id: 8, topic: "nachhaltigkeit", q: "Nennen Sie Vorteile der energetischen Nutzung von Holz gegenüber fossilen Brennstoffen.", a: "<ul><li>CO₂-neutral</li><li>kurze Wege</li><li>wenig Herstellungsenergie nötig</li><li>nachwachsende Ressource</li></ul>" },
-        { id: 9, topic: "nachhaltigkeit", q: "Welche Holzprodukte zur energetischen Nutzung gibt es? Nennen Sie drei Beispiele mit kurzer Beschreibung.", a: "<ul><li><strong>Pellets:</strong> gepresstes Sägemehl</li><li><strong>Hackschnitzel:</strong> grob gehäckseltes Restholz</li><li><strong>Stückgut:</strong> Holzscheite</li></ul>" },
-        { id: 10, topic: "wald-allgemein", q: "Welche Gesetze gibt es, die die Belange für den Wald in Deutschland und Bayern regeln?", a: "<ul><li>Bundeswaldgesetz (BWaldG)</li><li>Bayerisches Waldgesetz (BayWaldG)</li><li>Bayerisches Agrarwirtschaftsgesetz (BayAgrarWiG)</li><li>Forstschäden-Ausgleichsgesetz (ForstSchAusglG)</li><li>Bayerisches Jagdgesetz (BayJG) &amp; Ausführungsverordnung (AVBayJG)</li><li>PuKWFV &amp; ABestPuKWFV (Förderung privater/körperschaftlicher Waldwirtschaft)</li><li>Körperschaftswaldverordnung (KWaldV)</li><li>Bayerisches Naturschutzgesetz (BayNatSchG)</li><li>Bundesnaturschutzgesetz (BNatSchG)</li></ul>" },
-        { id: 11, topic: "wald-allgemein", q: "Nennen Sie drei Vorteile eines Mischwaldes gegenüber einem Reinbestand.", a: "<ul><li>Schädlingsbefall ist geringer, dadurch sterben weniger Bäume ab.</li><li>Höhere Stabilität gegenüber abiotischen Schäden (z. B. Sturm).</li><li>Höhere Artenvielfalt (Tier- und Pflanzenwelt), stabileres Ökosystem.</li><li>Durch sich ergänzende Kronen- und Wurzelsysteme werden Nährstoffe, Wasser und Licht besser aufgenommen und verwertet (robuster gegen Klimawandel).</li></ul>" },
-        { id: 12, topic: "wald-allgemein", q: "Weshalb ist Totholz im Ökosystem Wald wichtig?", a: "<ul><li>Gibt dem Boden wertvolle Nährstoffe zurück (Mineralisierung durch Pilze &amp; Insekten).</li><li>Fördert Mikroorganismen, die den Boden lockern, durchlüften und die Wasserspeicherung verbessern.</li><li>Bietet vielen spezialisierten Tier- und Pflanzenarten einen Lebensraum und steigert die Artenvielfalt.</li><li>Zerfällt sehr langsam (Jahrzehnte), sodass CO₂ nur sehr langsam wieder an die Atmosphäre abgegeben wird.</li></ul>" },
-        { id: 13, topic: "wald-allgemein", q: "Wie hoch ist der Waldanteil in Bayern / bundesweit?", a: "<ul><li><strong>Bayern:</strong> 2.492.326 ha Wald von 7.054.157 ha Gesamtfläche = <strong>35,3%</strong> (Stand 2019).</li><li><strong>Deutschland:</strong> 10.658.779 ha Wald von 35.758.065 ha Gesamtfläche = <strong>29,8%</strong> (Stand 2019).</li></ul>" },
-        { id: 14, topic: "wald-allgemein", q: "Nennen Sie die Hauptbaumarten in Bayern, getrennt nach Nadel- und Laubholz.", a: "<ul><li><strong>Nadelbaumarten:</strong> Fichte, (Wald-)Kiefer, Weißtanne, Lärche</li><li><strong>Laubbaumarten:</strong> (Rot-)Buche, Eiche, Bergahorn, Esche, Linde, Ulme</li></ul>" },
-        { id: 15, topic: "wald-allgemein", q: "Welche Faktoren sind für die Wüchsigkeit und Konkurrenzkraft der Baumarten im Wald entscheidend?", a: "<ul><li>Nährstoffversorgung, Durchlüftung und Reaktion (sauer/alkalisch) des Bodens</li><li>Bodenfeuchtigkeit &amp; Wasserversorgung</li><li>Höhenlage</li><li>Wärmeangebot &amp; Klima</li><li>Lichtangebot</li></ul>" },
-        { id: 16, topic: "wald-allgemein", q: "Welche fremdländischen Baumarten werden in Bayern momentan forstlich genutzt?", a: "<p>Mit ca. <strong>1,7% Anteil</strong> an der Waldfläche u.a.:</p><ul><li>Douglasie, Weymouthskiefer, Roteiche, Robinie</li><li>Außerdem nicht ursprünglich heimisch: Walnuss, Ross- und Edelkastanie</li></ul>" },
-        { id: 17, topic: "wald-allgemein", q: "Welche Funktionen hat ein Waldrand und wie ist er idealerweise aufgebaut?", a: "<p><strong>Funktionen:</strong></p><ul><li>Wertvoller Lebensraum (Deckung für Wild → weniger Verbiss im Inneren; Insekten, Vögel, Amphibien, Reptilien, Kleinsäuger → hoher Artenreichtum).</li><li>Schutz vor äußeren Einflüssen (Erosionsschutz, Windbremsung über das Kronendach, Erhalt der Feuchtigkeit / Innenklima).</li></ul><p><strong>Idealer Aufbau (von außen nach innen):</strong></p><ul><li><strong>Saum:</strong> Stauden und Kräuter</li><li><strong>Strauchgürtel:</strong> Sträucher (fließende Übergänge)</li><li><strong>Mantel:</strong> Sträucher, locker umgeben von Halbbäumen (Eberesche, Mehlbeere)</li><li><strong>Übergangszone:</strong> gelockerter Übergang zum Hauptbestand</li></ul>" },
-        { id: 18, topic: "wald-allgemein", q: "Aus welchen Gründen findet momentan ein verstärkter Umbau von Nadelreinbeständen in Mischwälder statt?", a: "<ul><li>Gleichaltrige Monokulturen (Fichte/Kiefer) sind im Klimawandel instabil und anfällig für Stürme, Waldbrände und spezialisierte Schadinsekten.</li><li>Mischwälder haben mehr Struktur im Boden und Kronenraum.</li><li>Höhere Artenvielfalt, bessere Licht-/Wasser-/Nährstoffversorgung und mehr Handlungsoptionen für die Zukunft.</li><li>Widerstandsfähiger gegen extreme Wetterereignisse.</li></ul>" },
-        { id: 19, topic: "funktionen", q: "Nennen Sie drei Funktionen des Waldes mit je zwei Beispielen.", a: "<ul><li><strong>Nutzfunktion:</strong> Holz, Wild, Beeren, Pilze</li><li><strong>Schutzfunktion:</strong> Lawinen-, Steinschlag-, Muren-, Hochwasser-, Lärm-, Staub-, Wasser-, Boden-, Klima- und Immissionsschutz</li><li><strong>Erholungsfunktion:</strong> Radfahren, Wandern, Waldbaden</li><li><strong>Bildungsfunktion:</strong> Waldführungen, Schule im Wald, Waldkindergarten</li></ul>" },
-        { id: 20, topic: "funktionen", q: "Wie wird Erosion durch Wald verhindert?", a: "<ul><li>Aufbau von Humus verhindert Erosion durch hohe Wassersaugfähigkeit.</li><li>Starke Durchwurzelung hält den Boden fest.</li><li>Viel Wasser wird durch den Wald aufgenommen.</li></ul>" },
-        { id: 21, topic: "funktionen", q: "Nennen Sie Gründe, warum Wasserschutzgebiete häufig im Wald liegen.", a: "<ul><li>Waldboden speichert und filtert das Wasser hervorragend.</li><li>Kein Einsatz von chemischen Mitteln im Vergleich zur Landwirtschaft.</li></ul>" },
-        { id: 22, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Auszeichnen\"?", a: "<p>Der Förster markiert die Bäume, die bei der nächsten Hiebsmaßnahme gefällt werden sollen.</p>" },
-        { id: 23, topic: "forstwirtschaft", q: "Nach welchen Entscheidungskriterien können zu fällende Bäume ausgewählt werden? Nennen Sie drei.", a: "<ul><li>Negative Auslese</li><li>Positive Auslese</li><li>Mischungsregulierung</li><li>Standraumregulierung</li><li>Verkaufssortiment</li></ul>" },
-        { id: 24, topic: "forstwirtschaft", q: "Welche zwei wichtigsten Systeme werden momentan zur Holzernte angewandt? Nennen Sie je einen Vor- und einen Nachteil.", a: "<ul><li><strong>Motormanuell:</strong> Vorteil: bestandsschonend, nährstoffreiches Kronenmaterial bleibt im Bestand. Nachteil: gefährlich, teuer.</li><li><strong>Vollmechanisiert:</strong> Vorteil: sicher, günstiger. Nachteil: viele Rückegassen, schwere Maschinen (Bodenverdichtung).</li></ul>" },
-        { id: 25, topic: "forstwirtschaft", q: "Was bedeutet \"standortgerechte Baumartenwahl\"?", a: "<p>Es werden nur Bäume verwendet, die an das Klima, den Standort, die Meereshöhe sowie die geografische Breite und Höhe angepasst sind (autochthone Baumarten).</p>" },
-        { id: 26, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Durchforstung\"?", a: "<p>Im Laufe eines Bestandslebens erfolgen mehrere Durchforstungen (ca. alle 10–15 Jahre). Der Fokus liegt darauf, einen gemischten, stabilen, gesunden, ertragreichen und wertvollen Bestand zu fördern.</p>" },
-        { id: 27, topic: "forstwirtschaft", q: "Wie ist bei der Holzernte die Befahrung des Waldes mit schweren Fahrzeugen geregelt und wie wird diese realisiert?", a: "<p><strong>Kein flächiges Befahren!</strong> Die Befahrung wird auf dauerhaft angelegte Rückewege und Rückegassen konzentriert.</p>" },
-        { id: 28, topic: "forstwirtschaft", q: "Was ist eine Rückegasse, was ist ein Rückeweg?", a: "<ul><li><strong>Rückeweg:</strong> Herstellung mit Erdarbeiten (dauerhaft angelegt).</li><li><strong>Rückegasse:</strong> Herstellung ohne Erdarbeiten, nur aufschneiden (dauerhaft angelegt).</li></ul>" },
-        { id: 29, topic: "forstwirtschaft", q: "Was sind die Vorteile der Naturverjüngung gegenüber einer Pflanzung?", a: "<ul><li>Ökologischer und ökonomischer</li><li>Bessere Wurzelentwicklung</li><li>Kein Pflanzschock</li><li>Stabiler</li></ul>" },
-        { id: 30, topic: "forstwirtschaft", q: "Was sind autochthone Pflanzen?", a: "<p>Standortangepasste, einheimische Pflanzen, die den besten Anwuchserfolg versprechen.</p>" },
-        { id: 31, topic: "forstwirtschaft", q: "Was ist ein Harvester, was ein Forwarder?", a: "<ul><li><strong>Harvester:</strong> Vollernter (fällt, entastet und schneidet Sortimente ein).</li><li><strong>Forwarder:</strong> Vorlieferfahrzeug (transportiert das Holz bis zur Waldstraße).</li></ul>" },
-        { id: 32, topic: "forstwirtschaft", q: "Skizzieren Sie die hochmechanisierte Holzernte.", a: "<p>Der <strong>Harvester</strong> schneidet Bäume ab, entastet sie, schneidet die Sortimente ein und legt sie beidseitig der Rückegasse ab. Danach sammelt der <strong>Forwarder</strong> das Holz ein und fährt es an die Forststraße, um es dort nach Sortimenten sortiert zu poltern. Zuletzt holt es der <strong>LKW</strong> ab.</p>" },
-        { id: 33, topic: "forstwirtschaft", q: "Skizzieren Sie die motormanuelle Holzernte.", a: "<p>Die <strong>Waldarbeiter</strong> fällen die Bäume mit der Motorsäge, entasten sie und schneiden die Sortimente ein. Anschließend bleibt der <strong>Holzrücker</strong> mit seinem Rückefahrzeug auf der Rückegasse stehen, seilt die Stämme heran und fährt sie zur Forststraße, wo er sie nach Sortimenten sortiert poltert.</p>" },
-        { id: 34, topic: "forstwirtschaft", q: "Mit welchen Methoden kann man Wälder verjüngen?", a: "<ul><li>Naturverjüngung (NVJ)</li><li>Saat</li><li>Pflanzung</li></ul>" },
-        { id: 35, topic: "forstwirtschaft", q: "Was verstehen Sie unter dem Begriff \"Bestandspflege\" in jungen Waldbeständen?", a: "<ul><li>Mischungsregulierung</li><li>Stabilisierung</li><li>Negative Auslese</li></ul>" },
-        { id: 36, topic: "forstwirtschaft", q: "Was bedeutet der Begriff \"Zielstärkennutzung\"?", a: "<p>Es werden gezielt die Bäume entnommen, die die gewünschte Stärke für das Verkaufssortiment erreicht haben.</p>" },
-        { id: 37, topic: "forstwirtschaft", q: "Was ist ein naturnaher Wirtschaftswald? Nennen Sie drei Erkennungsmerkmale für Naturnähe oder -ferne.", a: "<ul><li><strong>Naturnähe:</strong> autochthone Baumarten, vitale Bäume, Mischung, gestufter Aufbau</li><li><strong>Naturferne:</strong> Monokultur, Altersklassenwald, kranke Bäume</li></ul>" },
-        { id: 38, topic: "jagd", q: "Wie heißt die männliche, die weibliche und die juvenile Gämse?", a: "<p>Gamsbock, Gamsgeiß, Gamskitz</p>" },
-        { id: 39, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Reh?", a: "<p>Rehbock, Rehgeiß (Ricke), Rehkitz</p>" },
-        { id: 40, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Rotwild?", a: "<p>Hirsch, Hirschkuh (Alttier, Tier), Hirschkalb</p>" },
-        { id: 41, topic: "jagd", q: "Wie heißt das männliche, das weibliche und das juvenile Wildschwein?", a: "<p>Keiler, Bache, Frischling (Überläufer zwischen 12 und 24 Monaten)</p>" },
-        { id: 42, topic: "jagd", q: "Nennen Sie fünf Wildarten, die ein natürliches Vorkommen in Bayern haben.", a: "<p>Rotwild, Rehwild, Gamswild, Schwarzwild, Fuchs, Auerwild, Feldhase, Dachs u. a.</p>" },
-        { id: 43, topic: "jagd", q: "Welche zwei Jagdarten kennen Sie?", a: "<p>Z. B. Ansitzjagd, Pirschjagd, Baujagd, Beizjagd, Fallenjagd, Stöberjagd, Suche, Buschieren</p>" },
-        { id: 44, topic: "jagd", q: "Welche Legitimation gibt es für die Jagd in heutiger Zeit noch?", a: "<ul><li>Erzeugung von natürlichen, gesunden Lebensmitteln (Wildfleisch)</li><li>Wildschadensverhütung</li><li>Aufbau naturgemäßer Mischbestände ermöglichen</li><li>Naturverjüngung statt teurer Pflanzung und Einzelschutz</li><li>Regulation artenreicher Wildbestände (Gesunderhaltung &amp; Ersatz ausgerotteter großer Beutegreifer)</li></ul>" },
-        { id: 45, topic: "jagd", q: "Gehen Sie bitte auf folgende Aussage ein: \"Der Hirsch ist der Mann vom Reh.\"", a: "<p>Falsch! Der Hirsch gehört zur Unterfamilie des Rotwilds, das Reh zur Unterfamilie der Trughirsche.</p>" },
-        { id: 46, topic: "jagd", q: "Worum handelt es sich bei einem \"Überläufer\"?", a: "<p>Ein Stück Schwarzwild (Wildschwein), das zwischen 12 und 24 Monate alt ist.</p>" },
-        { id: 47, topic: "jagd", q: "Was unterscheidet den Schrotschuss vom Kugelschuss?", a: "<ul><li><strong>Kugelschuss:</strong> Ein Geschossteil in der Hülse; tötet durch Zerstörung lebenswichtiger Organe; Reichweite bis 5.000 m; jagdlich oft auf mehrere hundert Meter nutzbar.</li><li><strong>Schrotschuss:</strong> Mehrere Schrotkörner in der Hülse; tötet durch Schockwirkung; Reichweite ca. 400 m; jagdlich nutzbar bis ca. 35 m.</li></ul>" },
-        { id: 48, topic: "jagd", q: "Welche Tiere werden mit Schrot, welche mit Kugel gejagt?", a: "<p><strong>Mit Kugel:</strong> Schalenwild.<br><strong>Mit Schrot:</strong> alles andere jagdbare Wild.</p>" },
-        { id: 49, topic: "jagd", q: "Nennen Sie drei streng oder besonders geschützte Tierarten.", a: "<p>Z. B. Wolf, Bär, Luchs, Bekassine, Mopsfledermaus, Fischotter, Biber, Waldohreule, Eisvogel</p>" },
-        { id: 50, topic: "jagd", q: "Darf man den Wolf jagen?", a: "<p>Nein. Der Wolf ist durch das Washingtoner Artenschutzabkommen, die Berner Konvention und in Deutschland durch das Bundesnaturschutzgesetz geschützt. Grundsätzlich sind nur Wildarten jagdbar, die dem Jagdrecht unterliegen.</p>" },
-        { id: 51, topic: "jagd", q: "Welchen Gesetzen unterliegt der Wolf momentan?", a: "<p>Washingtoner Artenschutzabkommen, Berner Konvention und Bundesnaturschutzgesetz (siehe Frage 50).</p>" },
-        { id: 52, topic: "jagd", q: "Welche Wildschäden können im Wald auftreten?", a: "<ul><li>Verbissschäden</li><li>Fegeschäden</li><li>Schälschäden</li></ul>" },
-        { id: 53, topic: "jagd", q: "Erläutern Sie Verbissschäden.", a: "<p>Vor allem Rot- und Rehwild (sowie Hasen) beißen Triebe und Knospen junger Pflanzen ab. Dadurch kann es zum Absterben oder zu Fehlwuchs kommen. Entsteht hauptsächlich durch wiederkäuendes Schalenwild.</p>" },
-        { id: 54, topic: "jagd", q: "Erläutern Sie Fegeschäden.", a: "<p>Entstehen beim Abrieb des abgestorbenen Geweihbasts durch Reh- und Rotwild. Der Rothirsch reibt den juckenden Bast an größeren Stämmchen ab, der Rehbock sucht kleinere Bäumchen auf.</p>" },
-        { id: 55, topic: "jagd", q: "Erläutern Sie Schälschäden.", a: "<p>Durch das Abreißen bzw. Abnagen der Rinde von Bäumen durch Rotwild entstehen Schälschäden.</p>" },
-        { id: 56, topic: "jagd", q: "Was bedeutet der Begriff \"Schonzeit\"?", a: "<p>Zeitraum eines Jahres, in dem das Fangen und Töten von jagdbarem Wild verboten ist (festgelegt in Bundes- bzw. Landesjagdzetenverordnungen).</p>" },
-        { id: 57, topic: "jagd", q: "Erläutern Sie, welche Folgen zu hohe Wildbestände für den Lebensraum Wald haben.", a: "<p>Gefahr höherer Verbissschäden und Vegetationsverarmung: Baumarten wie Tanne, Buche, Ahorn oder Eiche werden so stark verbissen, dass sie eingehen. Ziel ist ein ausgewogenes Verhältnis zwischen Wilddichte und Waldfläche.</p>" },
-        { id: 58, topic: "jagd", q: "Welche Auswirkungen hat die Rückkehr von Luchs und Wolf für den Wald?", a: "<p>Als Nahrungsgeneralisten reduzieren sie zu hohe Wildbestände (Luchs v.a. Rehwild/Kleinsäuger, Wolf Schalenwild aller Art). Verbissschäden nehmen ab, der Wald kann sich natürlich verjüngen („Wo der Wolf Beute macht, wächst der Wald“). Allerdings kommt es durch den Wolf auch zu Nutztierrissen.</p>" },
-        { id: 59, topic: "jagd", q: "Was ist ein \"Abschussplan\" und für welche Wildarten gibt es ihn?", a: "<p>Ein Plan, der festlegt, wie viel Wild (nach Alter &amp; Geschlecht) im Jagdrevier erlegt werden muss. Gilt für <strong>Schalenwild außer Schwarzwild</strong>: Rot-, Dam-, Muffel- und Gamswild für 1 Jagdjahr; Rehwild für 3 Jagdjahre (§ 14 Abs. 1 AVBayJG).</p>" },
-        { id: 60, topic: "jagd", q: "Auf welcher Grundlage wird der Abschussplan für Rehwild erstellt?", a: "<p>Vom Revierinhaber im Einvernehmen mit dem Jagdvorstand bzw. Inhaber des verpachteten Eigenjagdreviers unter vorrangiger Berücksichtigung des <strong>Zustands der Vegetation</strong>. Als Grundlage dienen die hegegemeinschaftsweise erstellten forstlichen Gutachten.</p>" },
-        { id: 61, topic: "jagd", q: "Woran kann man im Wald die Wilddichte erkennen?", a: "<ul><li>Am Zustand der Vegetation (Verbiss-, Fege-, Schälschäden)</li><li>An der körperlichen Verfassung des Wildes (Körpergewicht, Parasitenbefall)</li><li>(Wildzählungen sind i. d. R. eher ungeeignet.)</li></ul>" },
-        { id: 62, topic: "jagd", q: "Warum ist die Dichte des Rehwilds bei uns heute größer als in unberührten Wäldern?", a: "<p>Rehwild bevorzugt strauchreiche Mischwälder im Gemenge mit Feld-/Offenflächen. Wirtschaftswälder bieten durch Hiebe immer wieder lichte Flächen mit nahrhaften Kräutern und Knospen. Unberührte Wälder sind großflächiger und dunkler – weniger geeignet für den Konzentratselektierer Reh.</p>" },
-        { id: 63, topic: "jagd", q: "Was ist ein \"Vegetationsgutachten\"?", a: "<p>Die Forstbehörden erstellen alle 3 Jahre (Art. 32 BayJG) mittels Stichproben ein Gutachten zur Waldverjüngung sowie zu Verbiss- und Fegeschäden pro Hegegemeinschaft. Es bewertet die Wilddichte (z. B. „tragbar“, „überhöht“) und gibt eine allgemeine Abschussempfehlung als wichtige Grundlage für die Abschussplanung.</p>" },
-        { id: 64, topic: "jagd", q: "Nennen Sie natürliche Feinde des Schalenwildes und deren derzeitige Situation in Deutschland.", a: "<p><strong>Feinde:</strong> Wolf, Luchs, Bär, Schwarzwild und Steinadler (Kitze).</p><p><strong>Situation:</strong> Wolf, Luchs und Bär spielen wegen geringer Zahlen kaum eine Rolle für die natürliche Regulation. Einzig der Wolf ist in Teilen Ostdeutschlands häufiger; in Bayern meist einzelne junge Tiere auf Partner-/Reviersuche.</p>" },
-        { id: 65, topic: "jagd", q: "Nennen Sie drei Möglichkeiten zur Wildschadensverhütung!", a: "<ul><li>Reduzierung von Wildbeständen (ausgewogenes Verhältnis Wilddichte/Wald)</li><li>Wildschutzzäune</li><li>Chemische Verbissschutzmittel</li><li>Mechanische Verfahren (z. B. Manschetten für Leittriebe)</li></ul>" },
-        { id: 66, topic: "waldgeschichte", q: "Im Mittelalter wurde der Wald durch verschiedene Faktoren stark beeinträchtigt. Nennen Sie drei Faktoren.", a: "<ul><li>Niederwaldbewirtschaftung</li><li>Hutewaldbewirtschaftung / Waldweide</li><li>Massive Rodungen für Schiffbau und Landgewinnung</li><li>Industrie basierte auf Holz als Rohstofflieferant</li></ul>" },
-        { id: 67, topic: "waldgeschichte", q: "Welche Baumart wäre in Bayern normalerweise (ohne Eingriffe des Menschen) die Hauptbaumart?", a: "<p><strong>Buche</strong></p>" },
-        { id: 68, topic: "waldgeschichte", q: "Nennen Sie drei Waldbesitzarten, die in Bayern vorkommen!", a: "<p>Privatwald, Kommunalwald, Staatswald, Bundeswald</p>" },
-        { id: 69, topic: "waldgeschichte", q: "Welche Institution ist in den Wäldern Bayerns mit den hoheitlichen Aufgaben betraut, welche mit der Bewirtschaftung des Staatswaldes?", a: "<ul><li><strong>Hoheitliche Aufgaben:</strong> Bayerische Forstverwaltung</li><li><strong>Bewirtschaftung des Staatswaldes:</strong> Bayerische Staatsforsten AöR</li></ul>" },
-        { id: 70, topic: "waldgeschichte", q: "Der Mensch hat im Laufe seiner kulturellen Geschichte Tiere und Pflanzen aus dem Wald domestiziert und veredelt. Nennen Sie drei Beispiele.", a: "<p>Erdbeere, Himbeere, Heidelbeere, Brombeere, Wolf, Eurasischer Auerochse</p>" },
-        { id: 71, topic: "waldgeschichte", q: "Welche Waldbesitzarten/-zusammensetzung haben wir in Bayern?", a: "<ul><li><strong>Privatwald:</strong> 57%</li><li><strong>Staatswald:</strong> 30%</li><li><strong>Kommunalwald:</strong> 11%</li><li><strong>Bundeswald:</strong> 2%</li></ul>" },
-        { id: 72, topic: "boden", q: "Welchen Einfluss haben die Bäume auf den Boden und umgekehrt?", a: "<p><strong>Bäume → Boden:</strong> Über Laub-/Nadelstreu beeinflussen sie den pH-Wert des Oberbodens, die Humuszersetzbarkeit und das Bodenleben; unterschiedliche Wurzelintensitäten beeinflussen die Bodenstabilität.</p><p><strong>Boden → Bäume:</strong> Bestimmt durch Standortansprüche die Baumartenzusammensetzung (z. B. haben Fichten auf staunassen Böden keine Zukunft).</p>" },
-        { id: 73, topic: "boden", q: "Nennen Sie drei Lebewesen, die an der Zersetzung von Herbstlaub und anderem toten organischen Material beteiligt sind.", a: "<p>Regenwurm, Kellerassel, Felsenspringer, Schnecken, Springschwänze, Mikroorganismen</p>" },
-        { id: 74, topic: "boden", q: "Wie ist ein Bodenprofil aufgebaut?", a: "<p>Ein Boden besteht aus mehreren Horizonten (von oben nach unten abnehmende Entwicklung bis zum Ausgangsgestein). Humusauflage zählt nicht zum eigentlichen Mineralboden.</p><ul><li><strong>Braunerde:</strong> Ah, Bv, Cv, C</li><li><strong>Parabraunerde:</strong> Ah, Al, Bt, Cv, C</li><li><strong>Pseudogley:</strong> Ah, Sw, Sd, Cv, C</li></ul>" },
-        { id: 75, topic: "boden", q: "Was bewirken Bodenlebewesen? Warum sind sie wichtig?", a: "<p>Sie zerkleinern und verdauen totes organisches Material zu Humus, lockern den Boden auf und verbessern Bodenstruktur, Belüftung und Wasserspeicherung. Dadurch sichern sie Nährstoff-, Sauerstoff- und Wasserversorgung der Pflanzen.</p>" },
-        { id: 76, topic: "boden", q: "Wie wird Boden gebildet?", a: "<p>Ausgangsgestein → Physikalische &amp; chemische Verwitterung → Zerkleinerung &amp; Verlehmung → Pionierpflanzen → Humusaufbau → Bodenlebewesen → Nährstoffe aus Humusaufbau → bessere Bodenstruktur &amp; höhere Fruchtbarkeit.</p>" },
-        { id: 77, topic: "boden", q: "Nennen Sie Unterschiede im Aufbau der Humusschicht zwischen Laub- und Nadelwald.", a: "<p><strong>Nadelstreu</strong> ist schwerer zersetzbar und bildet dickere Humuspakete (Moder oder Rohhumus). <strong>Laubstreu</strong> ist leichter zersetzbar und bildet dünnere Schichten (Mull oder mullartiger Moder). Abhängig auch von Klima und Bodenreaktion (saure Böden = weniger Bodenleben).</p>" },
-        { id: 78, topic: "boden", q: "Nennen Sie zwei Bodentypen, die in Bayern vertreten sind.", a: "<p>Braunerde, Rendzina, Parabraunerde, Pseudogley, Gley, Terra fusca</p>" },
-        { id: 79, topic: "boden", q: "Was für Auswirkungen hat eine Befahrung des Bodens mit schwerem Gerät?", a: "<p>Bodenverdichtung → Wurzelzerreißungen, mangelnde Durchlüftung → weniger Bodenleben → weniger Nährstoffe. Wasser kann nicht mehr einsickern → Erosion und schlechtere Wasserversorgung.</p>" },
-        { id: 80, topic: "wasser", q: "Nennen Sie einen Waldtyp, der sich an ein hohes Wasserangebot angepasst hat, und darin vorkommende Baumarten.", a: "<ul><li><strong>Erlenbruchwald (Extrem):</strong> Schwarzerle (Moorbirke, Stieleiche, Esche)</li><li><strong>Edellaubholzwald:</strong> Ulme, Esche, Bergahorn</li><li><strong>Schluchtwald:</strong> Ulme, Esche, Bergahorn</li></ul>" },
-        { id: 81, topic: "wasser", q: "Welche Baumarten sind auf trockenen Standorten zu finden?", a: "<p>Waldkiefer, Mehlbeere, Traubeneiche, Robinie, Esskastanie, Lärche</p>" },
-        { id: 82, topic: "wasser", q: "Welche Unterschiede hinsichtlich des Wasserhaushaltes gibt es zwischen sandigen und tonigen Böden?", a: "<ul><li><strong>Sandig:</strong> nimmt schnell viel Wasser auf, sickert aber schnell durch und trocknet rasch aus.</li><li><strong>Lehmig:</strong> nimmt nicht ganz so schnell auf, hält Wasser aber lange pflanzenverfügbar.</li><li><strong>Tonig:</strong> sehr feine Poren; Wasser fließt bei Starkregen oberflächlich ab und das gebundene Wasser ist wegen starker Adhäsionskräfte oft nicht pflanzenverfügbar.</li></ul>" },
-        { id: 83, topic: "wasser", q: "Beschreiben Sie den Weg des Wassers durch den Baum, welche Kräfte wirken hierbei?", a: "<p>Transport erfolgt durch <strong>Wurzeldruck</strong> (osmotische Aufnahme, bis ca. 10 m), <strong>Kapillarkräfte</strong> und <strong>Transpirationssog</strong> (Verdunstung über Spaltöffnungen erzeugt Unterdruck im Xylem). Der Wasserfaden wird durch <strong>Kohäsion</strong> (Wasserstoffbrückenbindungen) zusammengehalten.</p>" },
-        { id: 84, topic: "tiere", q: "Nennen Sie drei im Wald vorkommende Spechtarten.", a: "<p>Buntspecht, Kleinspecht, Mittelspecht, Dreizehenspecht, Grünspecht, Schwarzspecht, Weißrückenspecht, Grauspecht, Wendehals</p>" },
-        { id: 85, topic: "tiere", q: "Nennen Sie drei Unterschiede in der Lebensweise von Reh- und Rotwild.", a: "<ul><li><strong>Nahrung:</strong> Reh = Konzentratselektierer; Rotwild = Raufutterverwerter.</li><li><strong>Sozialverhalten:</strong> Reh = Einzelgänger (im Winter Sprünge); Rotwild = Rudeltier (außer Brunft getrenntgeschlechtlich).</li><li><strong>Lebensraum:</strong> Reh = auch Agrarlandschaften; Rotwild = große, zusammenhängende Waldgebiete.</li><li><strong>Flucht:</strong> Reh = Kurzstrecke, dann verstecken; Rotwild = ausdauernder Läufer.</li></ul>" },
-        { id: 86, topic: "tiere", q: "Warum sind Spechte im Wald so wichtig?", a: "<p>Der Specht ist eine <strong>Schlüsselart</strong>: Als Holzbau-Pionier schafft er Brut-, Aufzucht- und Schutzräume für andere Arten. Er beugt Massenvermehrungen baumschädlicher Insekten vor. Durch das Durchlöchern von Totholz können Pilze eindringen und es zu Humus zersetzen.</p>" },
-        { id: 87, topic: "tiere", q: "Nennen Sie drei Tierarten, auf die der Specht positiven Einfluss ausübt.", a: "<p>Schlupfwespen, Kohl- &amp; Tannenmeise, Hohltaube, Eulen (Sperlings-, Rauhfuß-, Waldkauz), Waldmaus, Siebenschläfer, Baummarder, Fledermäuse, Eichhörnchen, Wildbienen, Hornissen</p>" },
-        { id: 88, topic: "tiere", q: "Welche Strukturen sind im Wald zum Schutz/Erhalt von Fledermäusen wichtig?", a: "<ul><li><strong>Lichtschächte / Bestandeslücken:</strong> warmes, insektenreiches Jagdgebiet</li><li><strong>Forstwege:</strong> Verbindungsschneisen &amp; Jagdhabitate</li><li><strong>Gestufte Waldränder:</strong> blüten- &amp; insektenreich</li><li><strong>Gewässer:</strong> Tümpel und Waldbäche</li><li><strong>Höhlen-/Spaltenquartiere &amp; stehendes Totholz</strong> sowie ein hoher Laubbaumanteil</li></ul>" },
-        { id: 89, topic: "tiere", q: "Nennen Sie drei unterschiedliche Überwinterungsstrategien von Waldtieren mit je einer Beispieltierart.", a: "<ul><li><strong>Winteraktiv:</strong> Winterfell, weniger Bewegung, Nahrungssuche (Fuchs, Reh).</li><li><strong>Zugvögel:</strong> in wärmere Regionen ziehen (Kranich, Star; Langstrecke: Kuckuck, Storch).</li><li><strong>Winterruhe:</strong> Vorräte anlegen, zeitweise schlafen &amp; fressen (Eichhörnchen, Dachs).</li><li><strong>Winterschlaf:</strong> Speck anfressen, starke Reduktion der Körperfunktionen (Bilche, Igel).</li><li><strong>Winterstarre:</strong> alle Körperfunktionen herunterfahren (Eidechsen, Schlangen, Lurche).</li></ul>" },
-        { id: 90, topic: "tiere", q: "Nennen Sie zwei Tierarten, die in Deutschland ausgerottet waren und nun wieder heimisch sind, mit je einem Vor- und Nachteil.", a: "<ul><li><strong>Luchs:</strong> Vorteil: Artenvielfalt, Ökosystemstabilität. Nachteil: Rehe schwieriger zu bejagen, da heimlicher.</li><li><strong>Wolf:</strong> Vorteil: wie Luchs. Nachteil: Schäden in der Landwirtschaft, Konflikte, hohe gesellschaftliche Kosten.</li></ul>" },
-        { id: 91, topic: "tiere", q: "Nennen Sie zwei Tierarten, die unterirdische Bauten bewohnen.", a: "<p>Waldmaus, Fuchs, Dachs, Iltis, Fischotter (Steinmarder, Mauswiesel, Hermelin nur in fremden Höhlen; Baummarder nicht!).</p>" },
-        { id: 92, topic: "tiere", q: "Nennen Sie drei Arten, die auf der Roten Liste bedrohter Tiere stehen.", a: "<p>Fischotter, Große Hufeisennase, Wildkatze</p>" },
-        { id: 93, topic: "tiere", q: "Zeigen Sie ein Beziehungsgefüge von min. fünf Tieren auf, eines davon ist die Waldmaus.", a: "<p>Schnurfüßer → wird gefressen von → Lederlaufkäfer → Waldmaus → Mauswiesel → Fuchs</p>" },
-        { id: 94, topic: "tiere", q: "Aus welchen Gründen sind Ameisen im Ökosystem Wald wichtig?", a: "<ul><li>Fressen Schädlinge und verwerten Aas.</li><li>Tragen zur Humusbildung bei.</li><li>Verbreiten Pflanzensamen.</li><li>Dienen selbst als Nahrung (Vögel, Spinnen, Reptilien).</li><li>Durchmischen den Boden und belüften Pflanzenwurzeln.</li></ul>" },
-        { id: 95, topic: "tiere", q: "Welche Gefährdung stellt Müll im Wald für die Tiere dar?", a: "<p>Tiere können sich vergiften, ihren Magen mit unverdaulichem Müll füllen und verenden, sich verletzen oder im Müll verheddern.</p>" },
-        { id: 96, topic: "baum", q: "Erklären Sie in eigenen Worten den Ablauf der Photosynthese.", a: "<p>Wasser wird über die Wurzeln zu den Blättern geleitet, CO₂ über die Spaltöffnungen aufgenommen. Mit Hilfe des Chlorophylls (in den Chloroplasten) und der Energie des Sonnenlichts werden Zucker und Sauerstoff hergestellt:</p><p><strong>6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</strong></p>" },
-        { id: 97, topic: "baum", q: "Welcher Teil des Baumstammes leitet das Wasser wohin?", a: "<ul><li><strong>Splintholz:</strong> leitet Wasser von den Wurzeln in die Krone (Nadelholz ca. 1,5 m/h über Tracheiden; Laubholz bis 40 m/h über Gefäße &amp; Tracheiden).</li><li><strong>Bast:</strong> leitet Assimilate (Zucker) von den Blättern nach unten.</li><li><strong>Markstrahlen:</strong> verteilen und speichern die Stoffe im Baum.</li></ul>" },
-        { id: 98, topic: "baum", q: "Skizzieren Sie den Stammquerschnitt eines Baumes unter Benennung der Schichten.", a: "<p>Von außen nach innen:</p><ul><li><strong>Rinde</strong> (bestehend aus <strong>Borke</strong> außen und <strong>Bast</strong> innen)</li><li><strong>Kambium</strong> (Wachstumsschicht)</li><li><strong>Splintholz</strong> (aktive Wasserleitung, mit <strong>Jahresringen</strong> aus hellem <strong>Frühholz</strong> und dunklem <strong>Spätholz</strong>)</li><li><strong>Kernholz</strong> (totes Festigungsgewebe im Zentrum)</li></ul>", svg: "trunk" },
-        { id: 99, topic: "baum", q: "Was können Sie an einer Stammscheibe alles ablesen?", a: "<ul><li>Alter des Baumes</li><li>Wuchsbedingungen (Klima, Licht, Konkurrenz, Hanglage/Reaktionsholz)</li><li>Verletzungen</li></ul>" },
-        { id: 100, topic: "baum", q: "Wie unterscheiden sich Fichten- von Tannenzapfen?", a: "<ul><li><strong>Fichtenzapfen:</strong> hängen nach unten und fallen als ganze Zapfen vom Baum.</li><li><strong>Tannenzapfen:</strong> stehen aufrecht auf den Zweigen und zerfallen am Baum (die Mittelachse/Spindel bleibt stehen).</li></ul>" },
-        { id: 101, topic: "baum", q: "In welche zwei Gruppen kann man unsere Waldbäume einteilen? Nennen Sie drei Baumarten je Gruppe.", a: "<ul><li><strong>Laubbäume:</strong> Buche, Bergahorn, Esche</li><li><strong>Nadelbäume:</strong> Fichte, Tanne, Lärche, Waldkiefer</li></ul>" },
-        { id: 102, topic: "baum", q: "Was sind Nackt-, was Bedecktsamer?", a: "<ul><li><strong>Bedecktsamer:</strong> Blütenpflanzen, deren Samenanlagen im Fruchtknoten des Fruchtblatts eingeschlossen sind.</li><li><strong>Nacktsamer:</strong> Samenanlagen liegen frei auf den einzelnen Fruchtblättern (getrennte männliche und weibliche Blütenstände, z. B. Nadelbäume).</li></ul>" },
-        { id: 103, topic: "baum", q: "Worin besteht der konstruktive Vorteil von Bäumen im Vergleich zu anderen Pflanzenarten?", a: "<p>Gut verwurzelt, baut jedes Jahr weiter auf (statt neu zu beginnen), bessere Samenverbreitung durch Höhe, eigenes Ökosystem mit tierischen Verbreitern, Stamm als Nährstoffspeicher, schützt den Boden durch die Krone vor Austrocknung, düngt sich durch Blattabfall selbst.</p>" },
-        { id: 104, topic: "baum", q: "Wie kann man das Alter von Bäumen bestimmen?", a: "<p>Durch <strong>Jahrringanalysen</strong>.</p>" },
-        { id: 105, topic: "baum", q: "Welche Funktionen nehmen die Wurzeln eines Baumes wahr?", a: "<ul><li>Aufnahme von Wasser und Nährsalzen</li><li>Symbiose mit Mykorrhiza</li><li>Verankerung des Baumes im Boden</li><li>Befestigung des Bodens</li></ul>" },
-        { id: 106, topic: "baum", q: "Welche Wurzelsysteme gibt es? Nennen Sie zu jedem System eine Baumart.", a: "<ul><li><strong>Herzwurzelsystem:</strong> Buche</li><li><strong>Flachwurzelsystem mit Senkern:</strong> Fichte</li><li><strong>Pfahlwurzelsystem:</strong> Eiche</li></ul>" },
-        { id: 107, topic: "baum", q: "Welche nicht heimischen Baumarten sind inzwischen in unseren Wäldern vertreten?", a: "<p>Esskastanie, Robinie, Douglasie, Schwarzkiefer sowie Versuche mit Flaumeiche, Mannaesche, Baumhasel, Platane, Küstentanne, Mammutbaum, Sitkafichte.</p>" },
-        { id: 108, topic: "baum", q: "Was können Vor- und Nachteile beim Anbau nicht heimischer Baumarten sein?", a: "<ul><li><strong>Vorteile:</strong> kommen oft besser mit Trockenperioden und Hitze zurecht.</li><li><strong>Nachteile:</strong> können invasiv werden (z. B. Robinie), neue Krankheiten einschleppen; langfristige Folgen für das Ökosystem sind noch nicht ausreichend erforscht.</li></ul>" },
-        { id: 109, topic: "baum", q: "Wie unterscheiden sich die Wurzelsysteme von Fichte, Buche und Eiche?", a: "<ul><li><strong>Fichte:</strong> Flachwurzelsystem mit Senkern</li><li><strong>Buche:</strong> Herzwurzelsystem</li><li><strong>Eiche:</strong> Pfahlwurzelsystem</li></ul>" },
-        { id: 110, topic: "holz", q: "Erläutern Sie zwei Vorteile von Holz als Baustoff.", a: "<p>CO₂-neutral, thermisch wiederverwertbar, giftfrei, einfache Produktion, heimische Forstwirtschaft, reparierbar, isolierend.</p>" },
-        { id: 111, topic: "holz", q: "Was ist ein Festmeter, was ein Raummeter?", a: "<ul><li><strong>Festmeter (fm):</strong> Vollholzwürfel mit 1 m Kantenlänge.</li><li><strong>Raummeter (rm):</strong> aufgesetztes Holz in einem Würfel von 1 m Kantenlänge (inkl. Luftzwischenräumen).</li><li><strong>Umrechnung:</strong> 1 rm ≈ 0,7 fm | 1 fm ≈ 1,4 rm.</li></ul>" },
-        { id: 112, topic: "holz", q: "Welche verschiedenen Maßeinheiten für Holz zur energetischen Nutzung gibt es?", a: "<p>kg, t, rm (Raummeter), fm (Festmeter), srm (Schüttraummeter)</p>" },
-        { id: 113, topic: "holz", q: "Weshalb ist die Verwendung von Holz als Baustoff und Energieträger hinsichtlich des Klimaschutzes von Vorteil?", a: "<p>Holz ist CO₂-neutral: Es bindet beim Wachsen so viel CO₂, wie bei Verrottung oder Verbrennung frei wird. Als Baustoff bleibt es dauerhaft konserviert. Regional beziehbar und in der Herstellung weit energieärmer als Zement oder Ziegel.</p>" },
-        { id: 114, topic: "holz", q: "Welche heimischen Holzarten eignen sich für Konstruktionen/Möbel im Außenbereich?", a: "<p>Lärche, Esskastanie, Eiche, Robinie, Douglasie</p>" },
-        { id: 115, topic: "holz", q: "Nennen Sie drei Unterschiede im Aufbau von Nadel- und Laubholz.", a: "<ul><li><strong>Nadelholz:</strong> einfacher Aufbau (ca. 90% Tracheiden), wenig Parenchymzellen; Tracheiden übernehmen Wasserleitung &amp; Festigung.</li><li><strong>Laubholz:</strong> komplexer Aufbau mit vielen Zellarten, höherer Anteil Parenchymzellen; Festigung durch Libriformfasern, Wasserleitung durch Tracheen.</li></ul>" },
-        { id: 116, topic: "holz", q: "Wie ist die Definition von Hart- bzw. Weichlaubholz? Nennen Sie je zwei Baumarten!", a: "<p>Bestimmend für die Festigkeit ist der Anteil an <strong>Libriformfasern</strong> (je mehr, desto fester).</p><ul><li><strong>Weichlaubholz:</strong> Weide, Pappel, Linde, Erle, Kirsche, Eberesche</li><li><strong>Hartlaubholz:</strong> Buche, Eiche, Kastanie, Birke, Esche</li></ul>" },
-        { id: 117, topic: "holz", q: "Wie hoch ist der durchschnittliche Holzverbrauch pro Kopf und Jahr in Deutschland?", a: "<p><strong>1,6 m³ pro Kopf</strong> (126 Mio. m³ gesamt, Stand 2020).</p>" },
-        { id: 118, topic: "holz", q: "Wie viel davon wird auch in Deutschland produziert?", a: "<p><strong>69 Mio. m³</strong> (2019) bzw. <strong>80 Mio. m³</strong> (2020 wegen Schadholz).</p>" },
-        { id: 119, topic: "holz", q: "Welche drei wichtigsten Produktgruppen, die aus Holz in Deutschland erzeugt werden, kennen Sie?", a: "<p>Energieholz, Konstruktionsholz, Möbelholz, Papierholz</p>" },
-        { id: 120, topic: "holz", q: "Nennen Sie drei Unterschiede zwischen dem Holz von Eiche und Fichte!", a: "<ul><li><strong>Fichte:</strong> Weichholz, keine Tracheen und Libriformfasern, mit Harzgängen.</li><li><strong>Eiche:</strong> Hartholz, mit Tracheen und Libriformfasern, keine Harzgänge.</li></ul>" },
-        { id: 121, topic: "holz", q: "Das Holz welcher Baumart wird in Deutschland momentan am häufigsten im Hausbau verwendet?", a: "<p><strong>Fichte</strong></p>" },
-        { id: 122, topic: "waldschutz", q: "Nennen Sie die wichtigsten zwei rindenbrütenden Insekten an Nadelbäumen!", a: "<p><strong>Buchdrucker</strong> und <strong>Kupferstecher</strong></p>" },
-        { id: 123, topic: "waldschutz", q: "Inwiefern kann Wind für den Wald gefährlich werden?", a: "<p>Durch Windwurf und Windbruch – besonders gefährdet sind Fichtenreinbestände.</p>" },
-        { id: 124, topic: "waldschutz", q: "Welche Gefahren gehen vom Eichenprozessionsspinner aus und wie schützt man sich?", a: "<p><strong>Gefahren:</strong> Brennhaare mit dem Nesselgift <em>Thaumetoporin</em> verursachen Raupendermatitis, Bindehautentzündung, Atemwegsreizungen, Fieber oder allergische Reaktionen (auch alte Nester bleiben gefährlich).</p><p><strong>Schutz:</strong> Befallene Gebiete meiden, Raupen/Nester niemals berühren. Nach Kontakt sofort duschen, Kleidung wechseln und bei mindestens 60°C waschen.</p>" },
-        { id: 125, topic: "waldschutz", q: "Auf welche Weise verursacht der Buchdrucker das Absterben einer Fichte?", a: "<p>Borkenkäfer und Bruten fressen ein Gangsystem im <strong>Bast</strong> unter der Rinde. Dadurch gelangen keine Nährstoffe mehr zu den Wurzeln; diese verhungern, nehmen weniger Wasser auf und der Baum verdurstet.</p>" },
-        { id: 126, topic: "waldschutz", q: "Nennen Sie je zwei Schadinsekten an der Fichte und an der Eiche!", a: "<ul><li><strong>Fichte:</strong> Buchdrucker, Kupferstecher</li><li><strong>Eiche:</strong> Eichenprozessionsspinner, Frostspanner, Schwammspinner, Grüner Eichenwickler</li></ul>" },
-        { id: 127, topic: "waldschutz", q: "Wodurch sind Fichtenwälder gefährdet und warum gilt dies für Reinbestände besonders?", a: "<p><strong>Sturm und Borkenkäfer.</strong> Fichten sind Flachwurzler; fällt die erste Reihe im Reinbestand, reißt sie die nächste mit (keine stabilisierenden Mischbaumarten). Borkenkäfer finden im Reinbestand sofort Nachbarbäume → große Kalamitäten.</p>" },
-        { id: 128, topic: "waldschutz", q: "Was bezeichnet man als Kalamität?", a: "<p>Eine Massenerkrankung von Waldbeständen mit großflächigen Ausfällen und wirtschaftlichen Folgen (v.a. in Monokulturen/Altersklassenwäldern). Auslöser sind oft Insektenmassenvermehrungen (Borkenkäfer, Nonne, Schwammspinner) oder abiotische Schäden (Sturm, Schneebruch).</p>" },
-        { id: 129, topic: "waldschutz", q: "Was ist ein FFH-Gebiet? Hat dies Auswirkungen auf den Waldbesucher?", a: "<p>Europäische Schutzgebiete (Fauna-Flora-Habitat) zum Schutz ausgewählter Tier- und Pflanzenarten sowie ihrer Lebensräume. Für normale Waldbesucher hat ein FFH-Gebiet keine Auswirkungen.</p>" },
-        { id: 130, topic: "rechtliches", q: "Was ist beim Sammeln von Waldfrüchten zu beachten? Wo ist dies geregelt?", a: "<p>Geregelt in <strong>§ 39 BNatSchG</strong> (Aneignungsrecht): Jeder darf wild lebende Blumen, Gräser, Früchte, Pilze, Heilkräuter etc. an Stellen ohne Betretungsverbot <strong>pfleglich und in geringen Mengen für den persönlichen Bedarf</strong> entnehmen.</p>" },
-        { id: 131, topic: "rechtliches", q: "Was ist nur mit Erlaubnis des Grundeigentümers im Wald erlaubt? Nennen Sie Beispiele.", a: "<ul><li>Gewerbliche Veranstaltungen / Führungen</li><li>Aufstellen und Bewohnen von Zelten oder Wohnwagen</li><li>Offenes Feuer (Kochstelle / Lagerfeuer, gesetzliche Vorschriften beachten, Art. 17 BayWaldG)</li><li>Betreten umfriedeter Bereiche</li></ul>" },
-        { id: 132, topic: "rechtliches", q: "Wie ist das Betretungsrecht im Wald geregelt?", a: "<p>Rechtsgrundlagen: § 14 BWaldG, Art. 13 BayWaldG, § 59 BNatSchG, Art. 26 &amp; 32 BayNatSchG.</p><ul><li>Jedermann darf den Wald unentgeltlich zum Naturgenuss und zur Erholung betreten (nicht umzäunte Flächen).</li><li>Wald darf nicht beschädigt, Bewirtschaftung nicht gestört werden.</li><li>Radfahren, Krankenfahrstühle &amp; Reiten sind auf geeigneten Wegen erlaubt (Fußgänger haben Vorrang).</li></ul>" },
-        { id: 133, topic: "rechtliches", q: "Welche besonderen Verbote müssen Sie in Naturschutzgebieten i. d. R. beachten?", a: "<p>Nach <strong>§ 23 BNatSchG</strong> sind alle Handlungen verboten, die zu Zerstörung, Beschädigung, Veränderung oder nachhaltiger Störung führen können. Meist gilt ein <strong>Wegegebot</strong> (Wege nicht verlassen) laut jeweiliger Naturschutzgebietsverordnung.</p>" },
-        { id: 134, topic: "rechtliches", q: "In welcher Zeit besteht im Wald Rauchverbot? Wer darf dies ahnden?", a: "<p>In Bayern gilt das Rauchverbot während der Waldbrandsaison vom <strong>1. März bis 31. Oktober</strong> (Ausnahmen für Waldbesitzer/Waldarbeiter bis etwa Waldbrandstufe 4).</p><p><strong>Ahnden dürfen:</strong> Polizei sowie Beamte/Angestellte der Forst- und Jagdverwaltung (und ggf. Naturschutzwacht nach Art. 49 BayNatSchG). Ausweis verlangen darf nur die Polizei; vorläufiges Festhalten nach § 127 StPO (Jedermannsrecht) ist theoretisch möglich.</p>" },
-        { id: 135, topic: "rechtliches", q: "Was ist ein Naturschutzgebiet?", a: "<p>Nach <strong>§ 23 BNatSchG</strong> ein rechtsverbindlich festgesetztes Gebiet zum besonderen Schutz von Natur und Landschaft in ihrer Ganzheit oder Teilen (Erhalt von Arten/Biotopen, aus wissenschaftlichen/landeskundlichen Gründen oder wegen Seltenheit/Schönheit). Zerstörung/Veränderung ist verboten.</p>" },
-        { id: 136, topic: "rechtliches", q: "Wem obliegt die \"Verkehrssicherungspflicht\" und was ist damit verbunden?", a: "<p>Sie obliegt dem Waldeigentümer an öffentlichen Straßen, Bahnlinien, Bebauung sowie bei Erholungseinrichtungen (regelmäßige Kontrolle und Beseitigung von Gefahrenbäumen). Abseits davon gilt das Betreten auf eigene Gefahr; es muss nicht vor waldtypischen Gefahren gewarnt werden, wohl aber vor atypischen.</p>" },
-        { id: 137, topic: "rechtliches", q: "Was sind typische, was atypische Gefahren nach der Verkehrssicherungspflicht? Nennen Sie je ein Beispiel!", a: "<ul><li><strong>Typische Waldgefahren (keine Haftung):</strong> herabfallende Äste, Wurzeln, Wegschäden, Tot-/Altholz, Gefahren aus ordnungsgemäßer Bewirtschaftung.</li><li><strong>Atypische Gefahren (Verkehrssicherungspflicht!):</strong> künstliche Bauwerke, Holzpolter, Brücken, Stege, Geländer, Wegschranken.</li></ul>" },
-        { id: 138, topic: "rechtliches", q: "Was ist ein Bannwald?", a: "<p>Nach <strong>Art. 11 BayWaldG</strong> ein Wald, der wegen seiner Lage und Ausdehnung (v. a. in Verdichtungsräumen) unersetzlich ist und in seiner Flächensubstanz erhalten werden muss (außergewöhnliche Bedeutung für Klima, Wasserhaushalt, Luftreinigung oder Immissionsschutz). Rodung nur bei gleichwertiger direkter Neubegründung.</p>" },
-        { id: 139, topic: "pilze", q: "Was ist ein Pilzmyzel?", a: "<p>Der eigentliche Pilzorganismus: ein haardünnes, spinnwebartiges Fadengeflecht (einzelner Faden = <strong>Hyphe</strong>) im Boden, in der Streu oder im Holz. Es bildet bei günstigen Bedingungen oberirdische Fruchtkörper (die wir als „Pilz“ wahrnehmen).</p>" },
-        { id: 140, topic: "pilze", q: "Was verursacht der Hallimasch?", a: "<p>Er infiziert geschwächte Bäume über schnurförmige <strong>Rhizomorphen</strong> im Boden und wächst als Rindenparasit (<strong>„Kambiumkiller“</strong>) mit weißen Myzelmatten unter der Rinde sowie als Kernfäuleerreger (Weißfäuleerreger, der Lignin und Zellulose abbaut).</p>" },
-        { id: 141, topic: "pilze", q: "Was für Haupternährungstypen gibt es bei Pilzen? Nennen Sie je einen Vertreter.", a: "<ul><li><strong>Saprophyten</strong> (totes organisches Material): Champignon, Parasol, Birkenporling</li><li><strong>Parasiten</strong> (lebende Organismen): Hallimasch, Zunderschwamm, Austernseitling</li><li><strong>Symbionten</strong> (gegenseitiger Nutzen): Steinpilz, Maronenröhrling, Pfifferling</li></ul>" },
-        { id: 142, topic: "pilze", q: "Beschreiben Sie das Zusammenspiel von Mykorrhiza und Baum.", a: "<p><strong>Mykorrhiza</strong> („Pilzwurzel“): Das Pilzgeflecht verbindet sich mit den Feinwurzeln der Bäume. Der Pilz liefert Wasser und gelöste Nährstoffe aus dem Boden; der Baum liefert dem Pilz im Gegenzug <strong>Zucker</strong> (Photosyntheseprodukt).</p>" },
-        { id: 143, topic: "pilze", q: "Nennen Sie drei Arten von Baumpilzen.", a: "<p>Hallimasch, Stockschwämmchen, Zunderschwamm (holzbesiedelnde/lignicole Pilze)</p>" },
-        { id: 144, topic: "pilze", q: "Wofür sind Baumpilze in der Regel ein Zeichen?", a: "<p>Dass der Baum geschwächt und von Zerstörung bedroht oder bereits tot ist.</p>" },
-        { id: 145, topic: "pilze", q: "Welche unterschiedlichen Pilzformen gibt es?", a: "<p>Porlinge, Röhrlinge, Blätterpilze, Schlauchpilze, Leistenpilze, Gallertpilze, Bauchpilze, Korallenpilze, Becherpilze, Keulenpilze</p>" },
-        { id: 146, topic: "gefahren", q: "Wie können Sie die Rettungskette im Wald sicherstellen?", a: "<p>Bei einer Drei-Mann-Rotte: 1. Erstversorgung, einer bleibt beim Verletzten und beruhigt ihn. 2. Der zweite markiert den Rettungsweg und setzt den Notruf (112) ab. 3. Der dritte wartet am <strong>Rettungstreffpunkt</strong> (ca. 12.000 in Bayern) und lotst den Rettungsdienst (Notarzt steigt ggf. in Allradfahrzeug um) zur Unfallstelle. App: <em>Hilfe im Wald</em>.</p>" },
-        { id: 147, topic: "gefahren", q: "Was ist ein Rettungspunkt?", a: "<p>Eine definierte Anfahrtsstelle für Rettungsfahrzeuge, gekennzeichnet mit einem Schild samt Referenzcode (z. B. AB-L-1026), Notrufnummer 112 und oft Koordinaten/Ortsname.</p>" },
-        { id: 148, topic: "gefahren", q: "Nennen Sie drei Gefahren, auf die Sie beim Aufenthalt im Wald achten sollten.", a: "<ul><li>Herabfallende Äste</li><li>Ausrutschen auf nassem Holz</li><li>Umstürzende Bäume (v. a. bei Sturm)</li><li>Blitzschlag bei Gewitter</li></ul>" },
-        { id: 149, topic: "gefahren", q: "Beschreiben Sie den Entwicklungszyklus des Fuchsbandwurms (typisch und atypisch), Infektionswege und Vorbeugung.", a: "<p><strong>Typisch:</strong> Endwirt (Fuchs, selten Hund/Katze) scheidet Eier mit dem Kot aus → Zwischenwirte (Kleinnager/Mäuse) nehmen Eier auf → Finnen in der Leber → Fuchs frisst Nager → Zyklus geschlossen.</p><p><strong>Atypisch (Mensch):</strong> Mensch ist <strong>Fehl-/Blindwirt</strong>; Infektion endet im Menschen (keine Übertragung von Mensch zu Mensch).</p><p><strong>Vorbeugung:</strong> Hunde/Katzen entwurmen, keine Beeren nahe Fuchsmarkierungsstellen ernten, Obst/Salat gut waschen, nach Kontakt mit toten Mäusen/Erde Hände waschen.</p>" },
-        { id: 150, topic: "gefahren", q: "Welche Krankheiten werden durch Zecken übertragen? Wie können Sie sich davor schützen?", a: "<ul><li><strong>FSME:</strong> Virusinfektion (Hirn-/Hirnhautentzündung); <strong>Impfung möglich</strong>.</li><li><strong>Borreliose:</strong> bakterielle Infektion (Haut, Gelenke, Organe, Nervensystem); keine Impfung, mit Antibiotika behandelbar.</li></ul><p><strong>Schutz:</strong> geschlossene Kleidung, abends absuchen, Zecke sofort entfernen (wenn der Kopf stecken bleibt, ist das nicht infektiös).</p>" },
-        { id: 151, topic: "gefahren", q: "Wie gehen Sie vor, wenn ein Kind bei einer Ihrer Veranstaltungen einen Zeckenstich aufweist?", a: "<p>Zecke <strong>sofort entfernen!</strong> Vorher mit der Lehrkraft absprechen, wer es durchführt.</p>" },
-        { id: 152, topic: "gefahren", q: "Was für Gefahren können bei einem aufkommenden Gewitter entstehen? Was können Sie dagegen tun?", a: "<p><strong>Gefahren:</strong> starke Windböen (fallende Äste/umstürzende Bäume) und Blitzschlag.</p><p><strong>Maßnahmen:</strong> Wald rechtzeitig verlassen. Wenn nicht mehr möglich: sicheren Platz abseits von Totholz suchen, Füße eng zusammenstellen, in die Hocke gehen und abwarten. <strong>Keine Panik verbreiten!</strong></p>" },
-        { id: 153, topic: "oekologie", q: "Beschreiben Sie kurz die Bedeutung der Begriffe Produzenten, Konsumenten und Destruenten.", a: "<ul><li><strong>Produzenten (Erzeuger):</strong> Pflanzen/Bäume – produzieren durch Photosynthese organische Substanz.</li><li><strong>Konsumenten (Verbraucher):</strong> Pflanzen- und Fleischfresser – ernähren sich von Biomasse.</li><li><strong>Destruenten (Zersetzer):</strong> bauen organische Stoffe ab und wandeln sie wieder in Mineralstoffe/CO₂ für die Produzenten um.</li></ul>" },
-        { id: 154, topic: "oekologie", q: "Was ist unter dem Begriff \"ökologisches Gleichgewicht\" zu verstehen? Nennen Sie ein Beispiel.", a: "<p>Ein ausgewogenes, selbstreguliertes Verhältnis zwischen Tier- und Pflanzenarten in einem Lebensraum (je artenreicher, desto stabiler). Beispiel: Artenreiche Pflanzen → viele Insekten → ausreichend Nahrung für Vögel/Igel → Nahrung für Greifvögel und Marder.</p>" },
-        { id: 155, topic: "oekologie", q: "Warum ist Wald im Vergleich zu anderen Lebensräumen so artenreich und vielfältig?", a: "<p>Durch seine <strong>vertikale Struktur</strong> (Boden, Stamm/Rinde, Krone), helle und dunkle Bereiche (Waldrand vs. Bestandesinneres), das vielfältige Nahrungs-/Brutangebot und ein extrem artenreiches Bodenleben.</p>" },
-        { id: 156, topic: "oekologie", q: "Skizzieren Sie den Stockwerkaufbau eines Waldes.", a: "<ul><li><strong>Baumschicht:</strong> Kronendach (steuert den Lichteinfall)</li><li><strong>Strauchschicht</strong> (bis ca. 3 m): Sträucher und Jungbäume</li><li><strong>Krautschicht</strong> (bis ca. 1 m): Gräser, Farne, Blütenpflanzen</li><li><strong>Moos-/Bodenschicht:</strong> Moose, Pilze, niedere Blütenpflanzen</li><li><strong>Wurzelschicht:</strong> unterirdische Wurzeln, Rhizome, Knollen</li></ul>", svg: "layers" }
-      ];
+  {
+    "id": 1,
+    "topic": "nachhaltigkeit",
+    "q": "Was bedeutet der Begriff \"Forstliche Nachhaltigkeit\"?",
+    "a": "<ul><li><strong>Ziel:</strong> Dauerhafte Sicherung der Holzversorgung</li><li><strong>Carl von Carlowitz (1713):</strong> Formulierte erstmals das Konzept der Nachhaltigkeit</li><li><strong>Georg Ludwig Hartig (~1813):</strong> Jährlich nicht mehr und nicht weniger Holz entnehmen, als bei guter Bewirtschaftung immerwährend nachwächst</li><li><strong>Kernidee:</strong> Gerechter Ausgleich zwischen heutiger und kommenden Generationen (<strong>Generationenvertrag</strong>)</li></ul>"
+  },
+  {
+    "id": 2,
+    "topic": "nachhaltigkeit",
+    "q": "Skizzieren Sie das sogenannte Nachhaltigkeitsdreieck!",
+    "a": "<ul><li><strong>Prinzip:</strong> Mehr als nur Umweltschutz – bringt <strong>Ökologie</strong>, <strong>Ökonomie</strong> und <strong>Soziales</strong> in Einklang</li><li><strong>Ziel:</strong> Bedürfnisse heutiger und kommender Generationen befriedigen</li><li><strong>Gleichseitiges Dreieck:</strong> Alle drei Aspekte haben dieselbe Bedeutung</li><li><strong>Verwandtes Modell:</strong> Drei-Säulen-Modell (gegenseitige Beeinflussung &amp; Abhängigkeit)</li></ul>",
+    "svg": "triangle"
+  },
+  {
+    "id": 3,
+    "topic": "nachhaltigkeit",
+    "q": "Mit welchem Instrumentarium wird sichergestellt, dass nicht mehr Holz entnommen wird als nachwächst?",
+    "a": "<ul><li>Forsteinrichtung</li><li>Waldinventur</li></ul>"
+  },
+  {
+    "id": 4,
+    "topic": "nachhaltigkeit",
+    "q": "Holz als Energiequelle: Nennen Sie je zwei Vor- und zwei Nachteile.",
+    "a": "<ul><li><strong>Vorteile:</strong><ul><li>CO₂-neutral</li><li>Nachwachsender Rohstoff</li><li>Kurze Transportwege</li><li>Wenig Bereitstellungsenergie (vgl. Öl)</li></ul></li><li><strong>Nachteile:</strong><ul><li>Nährstoffentzug im Wald (es bleibt nichts liegen)</li><li>Teils wird hochwertiges Holz verheizt</li><li>Feinstaubbelastung</li></ul></li></ul>"
+  },
+  {
+    "id": 5,
+    "topic": "nachhaltigkeit",
+    "q": "Welche Zertifizierungen gibt es, die eine nachhaltige Nutzung gewährleisten?",
+    "a": "<ul><li><strong>FSC®:</strong> Forest Stewardship Council</li><li><strong>PEFC:</strong> Programme for Endorsement of Forest Certification Schemes</li><li><strong>DFSZ:</strong> Zertifizierung für Forstunternehmer (basiert auf PEFC &amp; FSC, bundesweit anerkannt)</li></ul><table><tr><th>Kriterium</th><th>FSC</th><th>PEFC</th></tr><tr><td><strong>Akkreditierung</strong></td><td>Durch internat. FSC-Vorstand nach Gebühr (Zweifel an Unabhängigkeit)</td><td>Unabhängige Zertifizierer nach ISO (nationale Akkreditierungsstelle)</td></tr><tr><td><strong>Referenzflächen</strong></td><td>Staats-/Kommunalwald &gt; 1.000 ha: 5% Stilllegung</td><td>Keine Stilllegung (integrativer Naturschutz)</td></tr><tr><td><strong>Baumartenwahl</strong></td><td>Langfristig standortheimisch; Fremdländer nur in Mischung</td><td>Mischbestände mit standortgerechten Arten angepasster Herkunft</td></tr><tr><td><strong>Totholz</strong></td><td>Strategie zur Steigerung des Totholzanteils</td><td>Erhalt von Totholz &amp; Höhlenbäumen in angemessenem Umfang</td></tr><tr><td><strong>Biozideinsatz</strong></td><td>Nur auf behördl. Anordnung; Lineatus-Holz: 6 Monate Verkaufsstopp</td><td>Flächig nur als letztes Mittel nach Gutachten; Polterbegiftung frei</td></tr></table>"
+  },
+  {
+    "id": 6,
+    "topic": "nachhaltigkeit",
+    "q": "Nennen Sie Vorteile eines Holzproduktes von der Entstehung bis zum Ende der Lebensdauer.",
+    "a": "<ul><li>CO₂-Bindung während des Wachstums</li><li>Artenvielfalt &amp; Hochwasserschutz durch nachhaltige Wälder</li><li>Geringerer Energieaufwand in der Verarbeitung (vs. Metall, Zement, Plastik)</li><li>Langfristige CO₂-Speicherung im Produkt (z. B. Möbel)</li><li>Am Ende CO₂-neutrale thermische Verwertung</li><li>Nachwachsender Rohstoff</li></ul>"
+  },
+  {
+    "id": 7,
+    "topic": "nachhaltigkeit",
+    "q": "Wie wird der Begriff Nachhaltigkeit heute definiert?",
+    "a": "<ul><li>Handlungsprinzip zur Ressourcennutzung</li><li>Dauerhafte Bedürfnisbefriedigung durch Bewahrung der natürlichen Regenerationsfähigkeit (Lebewesen &amp; Ökosysteme)</li><li>Englisch <em>sustainable</em> (<em>to sustain</em> = aushalten/ertragen): Systeme können ein bestimmtes Maß an Nutzung dauerhaft ohne Schaden aushalten</li></ul>"
+  },
+  {
+    "id": 8,
+    "topic": "nachhaltigkeit",
+    "q": "Nennen Sie Vorteile der energetischen Nutzung von Holz gegenüber fossilen Brennstoffen.",
+    "a": "<ul><li>CO₂-neutral</li><li>Kurze Wege</li><li>Wenig Herstellungsenergie nötig</li><li>Nachwachsende Ressource</li></ul>"
+  },
+  {
+    "id": 9,
+    "topic": "nachhaltigkeit",
+    "q": "Welche Holzprodukte zur energetischen Nutzung gibt es? Nennen Sie drei Beispiele mit kurzer Beschreibung.",
+    "a": "<ul><li><strong>Pellets:</strong> gepresstes Sägemehl</li><li><strong>Hackschnitzel:</strong> grob gehäckseltes Restholz</li><li><strong>Stückgut:</strong> Holzscheite</li></ul>"
+  },
+  {
+    "id": 10,
+    "topic": "wald-allgemein",
+    "q": "Welche Gesetze gibt es, die die Belange für den Wald in Deutschland und Bayern regeln?",
+    "a": "<ul><li><strong>Bundeswaldgesetz</strong> (BWaldG) &amp; <strong>Bayerisches Waldgesetz</strong> (BayWaldG)</li><li><strong>Agrarwirtschaft:</strong> BayAgrarWiG</li><li><strong>Schadensausgleich:</strong> ForstSchAusglG</li><li><strong>Jagd:</strong> BayJG &amp; AVBayJG</li><li><strong>Förderung &amp; Körperschaftswald:</strong> PuKWFV, ABestPuKWFV, KWaldV</li><li><strong>Naturschutz:</strong> BNatSchG &amp; BayNatSchG</li></ul>"
+  },
+  {
+    "id": 11,
+    "topic": "wald-allgemein",
+    "q": "Nennen Sie drei Vorteile eines Mischwaldes gegenüber einem Reinbestand.",
+    "a": "<ul><li>Geringerer Schädlingsbefall → weniger Baumsterben</li><li>Höhere Stabilität gegen abiotische Schäden (z. B. Sturm)</li><li>Höhere Artenvielfalt → stabileres Ökosystem</li><li>Sich ergänzende Kronen- &amp; Wurzelsysteme: bessere Nutzung von Licht, Wasser &amp; Nährstoffen (klimarobuster)</li></ul>"
+  },
+  {
+    "id": 12,
+    "topic": "wald-allgemein",
+    "q": "Weshalb ist Totholz im Ökosystem Wald wichtig?",
+    "a": "<ul><li><strong>Nährstoffrückgabe:</strong> Mineralisierung durch Pilze &amp; Insekten</li><li><strong>Bodenverbesserung:</strong> Mehr Mikroorganismen → Auflockerung, Belüftung, höhere Wasserspeicherung</li><li><strong>Lebensraum:</strong> Fördert spezialisierte Tier- &amp; Pflanzenarten (Artenvielfalt)</li><li><strong>CO₂-Speicher:</strong> Sehr langsamer Zerfall über Jahrzehnte</li></ul>"
+  },
+  {
+    "id": 13,
+    "topic": "wald-allgemein",
+    "q": "Wie hoch ist der Waldanteil in Bayern / bundesweit?",
+    "a": "<ul><li><strong>Bayern:</strong> <strong>35,3 %</strong> (2.492.326 ha von 7.054.157 ha; Stand 2019)</li><li><strong>Deutschland:</strong> <strong>29,8 %</strong> (10.658.779 ha von 35.758.065 ha; Stand 2019)</li></ul>"
+  },
+  {
+    "id": 14,
+    "topic": "wald-allgemein",
+    "q": "Nennen Sie die Hauptbaumarten in Bayern, getrennt nach Nadel- und Laubholz.",
+    "a": "<ul><li><strong>Nadelbaumarten:</strong> Fichte, (Wald-)Kiefer, Weißtanne, Lärche</li><li><strong>Laubbaumarten:</strong> (Rot-)Buche, Eiche, Bergahorn, Esche, Linde, Ulme</li></ul>"
+  },
+  {
+    "id": 15,
+    "topic": "wald-allgemein",
+    "q": "Welche Faktoren sind für die Wüchsigkeit und Konkurrenzkraft der Baumarten im Wald entscheidend?",
+    "a": "<ul><li>Nährstoffversorgung, Durchlüftung &amp; Bodenreaktion (sauer/alkalisch)</li><li>Bodenfeuchtigkeit &amp; Wasserversorgung</li><li>Höhenlage</li><li>Wärmeangebot &amp; Klima</li><li>Lichtangebot</li></ul>"
+  },
+  {
+    "id": 16,
+    "topic": "wald-allgemein",
+    "q": "Welche fremdländischen Baumarten werden in Bayern momentan forstlich genutzt?",
+    "a": "<ul><li><strong>Anteil:</strong> ca. <strong>1,7 %</strong> der Waldfläche</li><li><strong>Beispiele:</strong> Douglasie, Weymouthskiefer, Roteiche, Robinie</li><li><strong>Weitere nicht ursprünglich heimische Arten:</strong> Walnuss, Ross- und Edelkastanie</li></ul>"
+  },
+  {
+    "id": 17,
+    "topic": "wald-allgemein",
+    "q": "Welche Funktionen hat ein Waldrand und wie ist er idealerweise aufgebaut?",
+    "a": "<ul><li><strong>Funktionen:</strong><ul><li>Lebensraum &amp; Artenreichtum (Deckung fürs Wild → weniger Verbiss innen; Insekten, Vögel, Amphibien, Reptilien, Kleinsäuger)</li><li>Schutz: Erosionsschutz, Windbremsung über Krone, Erhalt des Waldinnenklimas/Feuchtigkeit</li></ul></li><li><strong>Aufbau (außen → innen):</strong><ul><li><strong>Saum:</strong> Stauden &amp; Kräuter</li><li><strong>Strauchgürtel:</strong> Sträucher (fließend)</li><li><strong>Mantel:</strong> Sträucher + Halbbäume (Eberesche, Mehlbeere)</li><li><strong>Übergangszone:</strong> gelockerter Übergang zum Hauptbestand</li></ul></li></ul>"
+  },
+  {
+    "id": 18,
+    "topic": "wald-allgemein",
+    "q": "Aus welchen Gründen findet momentan ein verstärkter Umbau von Nadelreinbeständen in Mischwälder statt?",
+    "a": "<ul><li><strong>Instabile Monokulturen:</strong> Fichten-/Kiefernreinbestände anfällig für Stürme, Waldbrände &amp; spezialisierte Insekten</li><li><strong>Mehr Struktur:</strong> Im Boden- und Kronenraum</li><li><strong>Klimaresilienz:</strong> Höhere Artenvielfalt, bessere Licht-/Wasser-/Nährstoffversorgung</li><li><strong>Zukunftssicherheit:</strong> Mehr forstliche Handlungsoptionen bei Extremwetter</li></ul>"
+  },
+  {
+    "id": 19,
+    "topic": "funktionen",
+    "q": "Nennen Sie drei Funktionen des Waldes mit je zwei Beispielen.",
+    "a": "<ul><li><strong>Nutzfunktion:</strong> Holz, Wild, Beeren, Pilze</li><li><strong>Schutzfunktion:</strong> Lawinen-, Steinschlag-, Muren-, Hochwasser-, Lärm-, Staub-, Wasser-, Boden-, Klima- &amp; Immissionsschutz</li><li><strong>Erholungsfunktion:</strong> Radfahren, Wandern, Waldbaden</li><li><strong>Bildungsfunktion:</strong> Waldführungen, Schule im Wald, Waldkindergarten</li></ul>"
+  },
+  {
+    "id": 20,
+    "topic": "funktionen",
+    "q": "Wie wird Erosion durch Wald verhindert?",
+    "a": "<ul><li>Humusaufbau → hohe Wassersaugfähigkeit</li><li>Starke Durchwurzelung → hält den Boden fest</li><li>Hohe Wasseraufnahme durch den Wald</li></ul>"
+  },
+  {
+    "id": 21,
+    "topic": "funktionen",
+    "q": "Nennen Sie Gründe, warum Wasserschutzgebiete häufig im Wald liegen.",
+    "a": "<ul><li>Waldboden speichert und filtert Wasser hervorragend</li><li>Kein Einsatz chemischer Mittel (im Vergleich zur Landwirtschaft)</li></ul>"
+  },
+  {
+    "id": 22,
+    "topic": "forstwirtschaft",
+    "q": "Was bedeutet der Begriff \"Auszeichnen\"?",
+    "a": "<ul><li>Förster markiert die Bäume, die bei der nächsten Hiebsmaßnahme gefällt werden sollen</li></ul>"
+  },
+  {
+    "id": 23,
+    "topic": "forstwirtschaft",
+    "q": "Nach welchen Entscheidungskriterien können zu fällende Bäume ausgewählt werden? Nennen Sie drei.",
+    "a": "<ul><li>Negative Auslese</li><li>Positive Auslese</li><li>Mischungsregulierung</li><li>Standraumregulierung</li><li>Verkaufssortiment</li></ul>"
+  },
+  {
+    "id": 24,
+    "topic": "forstwirtschaft",
+    "q": "Welche zwei wichtigsten Systeme werden momentan zur Holzernte angewandt? Nennen Sie je einen Vor- und einen Nachteil.",
+    "a": "<ul><li><strong>Motormanuell:</strong><ul><li>Vorteil: bestandsschonend, nährstoffreiches Kronenmaterial bleibt im Bestand</li><li>Nachteil: gefährlich, teuer</li></ul></li><li><strong>Vollmechanisiert:</strong><ul><li>Vorteil: sicher, günstiger</li><li>Nachteil: viele Rückegassen, schwere Maschinen</li></ul></li></ul>"
+  },
+  {
+    "id": 25,
+    "topic": "forstwirtschaft",
+    "q": "Was bedeutet \"standortgerechte Baumartenwahl\"?",
+    "a": "<ul><li>Nur Bäume verwenden, die an <strong>Klima, Standort, Meereshöhe und geografische Lage</strong> angepasst sind</li><li>Verwendung von <strong>autochthonen</strong> (einheimischen) Baumarten</li></ul>"
+  },
+  {
+    "id": 26,
+    "topic": "forstwirtschaft",
+    "q": "Was bedeutet der Begriff \"Durchforstung\"?",
+    "a": "<ul><li>Mehrfache Eingriffe im Laufe eines Bestandslebens (ca. alle <strong>10–15 Jahre</strong>)</li><li><strong>Ziel:</strong> Erhaltung eines gemischten, stabilen, gesunden, ertragreichen &amp; wertvollen Bestands</li></ul>"
+  },
+  {
+    "id": 27,
+    "topic": "forstwirtschaft",
+    "q": "Wie ist bei der Holzernte die Befahrung des Waldes mit schweren Fahrzeugen geregelt und wie wird diese realisiert?",
+    "a": "<ul><li><strong>Grundsatz:</strong> Kein flächiges Befahren!</li><li><strong>Umsetzung:</strong> Dauerhaft angelegte <strong>Rückewege</strong> (mit Erdarbeiten) und <strong>Rückegassen</strong> (ohne Erdarbeiten)</li></ul>"
+  },
+  {
+    "id": 28,
+    "topic": "forstwirtschaft",
+    "q": "Was ist eine Rückegasse, was ist ein Rückeweg?",
+    "a": "<ul><li><strong>Rückeweg:</strong> Herstellung mit Erdarbeiten (dauerhaft)</li><li><strong>Rückegasse:</strong> Herstellung ohne Erdarbeiten, nur aufschneiden (dauerhaft)</li></ul>"
+  },
+  {
+    "id": 29,
+    "topic": "forstwirtschaft",
+    "q": "Was sind die Vorteile der Naturverjüngung gegenüber einer Pflanzung?",
+    "a": "<ul><li>Ökologischer &amp; ökonomischer</li><li>Bessere Wurzelentwicklung</li><li>Kein Pflanzschock</li><li>Stabiler</li></ul>"
+  },
+  {
+    "id": 30,
+    "topic": "forstwirtschaft",
+    "q": "Was sind autochthone Pflanzen?",
+    "a": "<ul><li>Standortangepasste, einheimische Pflanzen</li><li>Versprechen den besten Anwuchserfolg</li></ul>"
+  },
+  {
+    "id": 31,
+    "topic": "forstwirtschaft",
+    "q": "Was ist ein Harvester, was ein Forwarder?",
+    "a": "<ul><li><strong>Harvester:</strong> Vollernter (fällt, entastet, schneidet Sortimente ein)</li><li><strong>Forwarder:</strong> Vorlieferfahrzeug (bringt Holz bis an die Waldstraße)</li></ul>"
+  },
+  {
+    "id": 32,
+    "topic": "forstwirtschaft",
+    "q": "Skizzieren Sie die hochmechanisierte Holzernte.",
+    "a": "<ul><li><strong>1. Harvester:</strong> Fällt, entastet, schneidet Sortimente ein &amp; legt sie beidseitig der Rückegasse ab</li><li><strong>2. Forwarder:</strong> Sammelt das Holz ein &amp; poltert es sortiert an der Forststraße</li><li><strong>3. LKW:</strong> Fährt das Holz ab</li></ul>"
+  },
+  {
+    "id": 33,
+    "topic": "forstwirtschaft",
+    "q": "Skizzieren Sie die motormanuelle Holzernte.",
+    "a": "<ul><li><strong>1. Waldarbeiter:</strong> Fällen mit Motorsäge, entasten &amp; schneiden in Sortimente ein</li><li><strong>2. Holzrücker:</strong> Bleibt mit Rückeschlepper auf Rückegasse/Rückeweg &amp; seilt Stämme heran</li><li><strong>3. Transport:</strong> Fährt Holz zur Forststraße &amp; poltert es sortiert</li></ul>"
+  },
+  {
+    "id": 34,
+    "topic": "forstwirtschaft",
+    "q": "Mit welchen Methoden kann man Wälder verjüngen?",
+    "a": "<ul><li>Naturverjüngung (NVJ)</li><li>Saat</li><li>Pflanzung</li></ul>"
+  },
+  {
+    "id": 35,
+    "topic": "forstwirtschaft",
+    "q": "Was verstehen Sie unter dem Begriff \"Bestandspflege\" in jungen Waldbeständen?",
+    "a": "<ul><li>Mischungsregulierung</li><li>Stabilisierung</li><li>Negative Auslese</li></ul>"
+  },
+  {
+    "id": 36,
+    "topic": "forstwirtschaft",
+    "q": "Was bedeutet der Begriff \"Zielstärkennutzung\"?",
+    "a": "<ul><li>Gezielte Entnahme der Bäume, die die gewünschte Stärke für das Verkaufssortiment erreicht haben</li></ul>"
+  },
+  {
+    "id": 37,
+    "topic": "forstwirtschaft",
+    "q": "Was ist ein naturnaher Wirtschaftswald? Nennen Sie drei Erkennungsmerkmale für Naturnähe oder -ferne.",
+    "a": "<ul><li><strong>Naturnähe:</strong> autochthone Baumarten, vitale Bäume, Mischung, gestufter Aufbau</li><li><strong>Naturferne:</strong> Monokultur, Altersklassenwald, kranke Bäume</li></ul>"
+  },
+  {
+    "id": 38,
+    "topic": "jagd",
+    "q": "Wie heißt die männliche, die weibliche und die juvenile Gämse?",
+    "a": "<ul><li><strong>Männlich:</strong> Gamsbock</li><li><strong>Weiblich:</strong> Gamsgeiß</li><li><strong>Juvenil:</strong> Gamskitz</li></ul>"
+  },
+  {
+    "id": 39,
+    "topic": "jagd",
+    "q": "Wie heißt das männliche, das weibliche und das juvenile Reh?",
+    "a": "<ul><li><strong>Männlich:</strong> Rehbock</li><li><strong>Weiblich:</strong> Rehgeiß (Ricke)</li><li><strong>Juvenil:</strong> Rehkitz</li></ul>"
+  },
+  {
+    "id": 40,
+    "topic": "jagd",
+    "q": "Wie heißt das männliche, das weibliche und das juvenile Rotwild?",
+    "a": "<ul><li><strong>Männlich:</strong> Hirsch</li><li><strong>Weiblich:</strong> Hirschkuh (Alttier, Tier)</li><li><strong>Juvenil:</strong> Hirschkalb</li></ul>"
+  },
+  {
+    "id": 41,
+    "topic": "jagd",
+    "q": "Wie heißt das männliche, das weibliche und das juvenile Wildschwein?",
+    "a": "<ul><li><strong>Männlich:</strong> Keiler</li><li><strong>Weiblich:</strong> Bache</li><li><strong>Juvenil:</strong> Frischling (<strong>Überläufer:</strong> 12–24 Monate)</li></ul>"
+  },
+  {
+    "id": 42,
+    "topic": "jagd",
+    "q": "Nennen Sie fünf Wildarten, die ein natürliches Vorkommen in Bayern haben.",
+    "a": "<ul><li>Rotwild, Rehwild, Gamswild, Schwarzwild</li><li>Fuchs, Auerwild, Feldhase, Dachs u. a.</li></ul>"
+  },
+  {
+    "id": 43,
+    "topic": "jagd",
+    "q": "Welche zwei Jagdarten kennen Sie?",
+    "a": "<ul><li>Ansitzjagd, Pirschjagd, Baujagd</li><li>Beizjagd, Fallenjagd, Stöberjagd, Suche, Buschieren</li></ul>"
+  },
+  {
+    "id": 44,
+    "topic": "jagd",
+    "q": "Welche Legitimation gibt es für die Jagd in heutiger Zeit noch?",
+    "a": "<ul><li>Erzeugung natürlicher, gesunder Lebensmittel (Wildfleisch)</li><li>Wildschadensverhütung</li><li>Aufbau naturgemäßer Mischbestände ermöglichen</li><li>Naturverjüngung statt teurer Pflanzung/Einzelschutz</li><li>Regulation &amp; Gesunderhaltung artenreicher Wildbestände (Ersatz fehlender Großräuber)</li></ul>"
+  },
+  {
+    "id": 45,
+    "topic": "jagd",
+    "q": "Gehen Sie bitte auf folgende Aussage ein: \"Der Hirsch ist der Mann vom Reh.\"",
+    "a": "<ul><li><strong>Falsch!</strong></li><li><strong>Hirsch:</strong> Unterfamilie Rotwild</li><li><strong>Reh:</strong> Unterfamilie Trughirsche</li></ul>"
+  },
+  {
+    "id": 46,
+    "topic": "jagd",
+    "q": "Worum handelt es sich bei einem \"Überläufer\"?",
+    "a": "<ul><li>Ein Stück Schwarzwild (Wildschwein) im Alter zwischen <strong>12 und 24 Monaten</strong></li></ul>"
+  },
+  {
+    "id": 47,
+    "topic": "jagd",
+    "q": "Was unterscheidet den Schrotschuss vom Kugelschuss?",
+    "a": "<ul><li><strong>Kugelschuss:</strong> 1 Geschossteil · tötet durch Zerstörung lebenswichtiger Organe · Reichweite bis <strong>5.000 m</strong> (jagdlich oft mehrere hundert Meter)</li><li><strong>Schrotschuss:</strong> mehrere Schrotkörner · tötet durch Schockwirkung · Reichweite ca. <strong>400 m</strong> (jagdlich nutzbar bis ca. <strong>35 m</strong>)</li></ul>"
+  },
+  {
+    "id": 48,
+    "topic": "jagd",
+    "q": "Welche Tiere werden mit Schrot, welche mit Kugel gejagt?",
+    "a": "<ul><li><strong>Kugel:</strong> Schalenwild</li><li><strong>Schrot:</strong> alles andere jagdbare Wild</li></ul>"
+  },
+  {
+    "id": 49,
+    "topic": "jagd",
+    "q": "Nennen Sie drei streng oder besonders geschützte Tierarten.",
+    "a": "<ul><li>Wolf, Bär, Luchs</li><li>Bekassine, Mopsfledermaus, Fischotter, Biber, Waldohreule, Eisvogel</li></ul>"
+  },
+  {
+    "id": 50,
+    "topic": "jagd",
+    "q": "Darf man den Wolf jagen?",
+    "a": "<ul><li><strong>Nein</strong> – unterliegt nicht dem Jagdrecht</li><li><strong>Schutz durch:</strong> Washingtoner Artenschutzabkommen, Berner Konvention, Bundesnaturschutzgesetz (BNatSchG)</li></ul>"
+  },
+  {
+    "id": 51,
+    "topic": "jagd",
+    "q": "Welchen Gesetzen unterliegt der Wolf momentan?",
+    "a": "<ul><li>Washingtoner Artenschutzabkommen</li><li>Berner Konvention</li><li>Bundesnaturschutzgesetz (BNatSchG)</li></ul>"
+  },
+  {
+    "id": 52,
+    "topic": "jagd",
+    "q": "Welche Wildschäden können im Wald auftreten?",
+    "a": "<ul><li>Verbissschäden</li><li>Fegeschäden</li><li>Schälschäden</li></ul>"
+  },
+  {
+    "id": 53,
+    "topic": "jagd",
+    "q": "Erläutern Sie Verbissschäden.",
+    "a": "<ul><li><strong>Verursacher:</strong> v. a. Rot- &amp; Rehwild (wiederkäuendes Schalenwild), auch Hasen</li><li><strong>Schadbild:</strong> Abbeißen von Trieben &amp; Knospen junger Pflanzen</li><li><strong>Folge:</strong> Fehlwuchs oder Absterben (bei zu hohen Wildbeständen)</li></ul>"
+  },
+  {
+    "id": 54,
+    "topic": "jagd",
+    "q": "Erläutern Sie Fegeschäden.",
+    "a": "<ul><li><strong>Ursache:</strong> Abrieb des abgestorbenen, juckenden Geweihbasts</li><li><strong>Rothirsch:</strong> reibt Bast an größeren Baumstämmchen ab</li><li><strong>Rehbock:</strong> sucht kleinere Bäumchen auf</li></ul>"
+  },
+  {
+    "id": 55,
+    "topic": "jagd",
+    "q": "Erläutern Sie Schälschäden.",
+    "a": "<ul><li><strong>Verursacher:</strong> Rotwild</li><li><strong>Schadbild:</strong> Abreißen/Abnagen der Baumrinde</li></ul>"
+  },
+  {
+    "id": 56,
+    "topic": "jagd",
+    "q": "Was bedeutet der Begriff \"Schonzeit\"?",
+    "a": "<ul><li>Zeitraum eines Jahres, in dem Fangen und Töten von jagdbarem Wild <strong>verboten</strong> ist</li><li><strong>Regelung:</strong> Bundesverordnung bzw. Jagdzeitenverordnungen der Länder</li></ul>"
+  },
+  {
+    "id": 57,
+    "topic": "jagd",
+    "q": "Erläutern Sie, welche Folgen zu hohe Wildbestände für den Lebensraum Wald haben.",
+    "a": "<ul><li>Überhöhte Verbissschäden → <strong>Vegetationsverarmung</strong></li><li>Baumarten wie Tanne, Buche, Ahorn, Eiche gehen ein</li><li><strong>Ziel:</strong> Ausgewogenes Verhältnis zwischen Wilddichte &amp; Waldfläche</li></ul>"
+  },
+  {
+    "id": 58,
+    "topic": "jagd",
+    "q": "Welche Auswirkungen hat die Rückkehr von Luchs und Wolf für den Wald?",
+    "a": "<ul><li><strong>Nahrungsgeneralisten:</strong> Luchs (Rehwild/Kleinsäuger) &amp; Wolf (Schalenwild aller Art) senken zu hohe Wildbestände</li><li><strong>Positiv:</strong> Weniger Verbissschäden → natürliche Verjüngung („Wo der Wolf Beute macht, wächst der Wald“)</li><li><strong>Negativ:</strong> Nutztierrisse durch den Wolf</li></ul>"
+  },
+  {
+    "id": 59,
+    "topic": "jagd",
+    "q": "Was ist ein \"Abschussplan\" und für welche Wildarten gibt es ihn?",
+    "a": "<ul><li><strong>Definition:</strong> Legt fest, wie viel Wild (nach Alter &amp; Geschlecht) im Revier erlegt werden muss</li><li><strong>Geltungsbereich:</strong> Schalenwild <strong>außer Schwarzwild</strong></li><li><strong>Dauer (§ 14 AVBayJG):</strong> Rot-, Dam-, Muffel-, Gamswild = <strong>1 Jagdjahr</strong> · Rehwild = <strong>3 Jagdjahre</strong></li></ul>"
+  },
+  {
+    "id": 60,
+    "topic": "jagd",
+    "q": "Auf welcher Grundlage wird der Abschussplan für Rehwild erstellt?",
+    "a": "<ul><li><strong>Ersteller:</strong> Revierinhaber im Einvernehmen mit Jagdvorstand / Eigenjagdbesitzer</li><li><strong>Vorrangiges Kriterium:</strong> Zustand der Vegetation</li><li><strong>Grundlage:</strong> Hegegemeinschaftsweise erstellte forstliche Gutachten</li></ul>"
+  },
+  {
+    "id": 61,
+    "topic": "jagd",
+    "q": "Woran kann man im Wald die Wilddichte erkennen?",
+    "a": "<ul><li>Zustand der Vegetation (Verbiss-, Fege-, Schälschäden)</li><li>Körperliche Verfassung des Wildes (Gewicht, Parasitenbefall)</li><li>(Wildzählungen sind i. d. R. eher ungeeignet)</li></ul>"
+  },
+  {
+    "id": 62,
+    "topic": "jagd",
+    "q": "Warum ist die Dichte des Rehwilds bei uns heute größer als in unberührten Wäldern?",
+    "a": "<ul><li><strong>Konzentratselektierer:</strong> Braucht nahrhafte Kräuter &amp; Knospen</li><li><strong>Wirtschaftswald:</strong> Lichte Flächen durch Hiebe + kleinräumiger Wechsel mit Feld/Offenland → ideal</li><li><strong>Unberührte Wälder:</strong> Großflächig &amp; dunkel → schlechterer Lebensraum</li></ul>"
+  },
+  {
+    "id": 63,
+    "topic": "jagd",
+    "q": "Was ist ein \"Vegetationsgutachten\"?",
+    "a": "<ul><li><strong>Rechtsgrundlage:</strong> Art. 32 BayJG (erstellt alle <strong>3 Jahre</strong> durch Forstbehörden)</li><li><strong>Methode:</strong> Stichprobenverfahren zu Waldverjüngung, Verbiss- &amp; Fegeschäden pro Hegegemeinschaft</li><li><strong>Ergebnis:</strong> Wertung der Wilddichte (z. B. „tragbar“, „überhöht“) &amp; allgemeine Abschussempfehlung (keine Einzelabschusspläne)</li></ul>"
+  },
+  {
+    "id": 64,
+    "topic": "jagd",
+    "q": "Nennen Sie natürliche Feinde des Schalenwildes und deren derzeitige Situation in Deutschland.",
+    "a": "<ul><li><strong>Feinde:</strong> Wolf, Luchs, Bär, Schwarzwild, Steinadler (Kitze)</li><li><strong>Situation:</strong> Wolf, Luchs, Bär zahlenmäßig zu gering für natürliche Regulation</li><li><strong>Wolf:</strong> Größere Stückzahlen v. a. in Ostdeutschland; in Bayern meist einzelne junge Wanderer</li></ul>"
+  },
+  {
+    "id": 65,
+    "topic": "jagd",
+    "q": "Nennen Sie drei Möglichkeiten zur Wildschadensverhütung!",
+    "a": "<ul><li>Reduzierung der Wildbestände (ausgewogenes Verhältnis)</li><li>Wildschutzzäune</li><li>Chemische Verbissschutzmittel</li><li>Mechanische Verfahren (z. B. Manschetten für Leittriebe)</li></ul>"
+  },
+  {
+    "id": 66,
+    "topic": "waldgeschichte",
+    "q": "Im Mittelalter wurde der Wald durch verschiedene Faktoren stark beeinträchtigt. Nennen Sie drei Faktoren.",
+    "a": "<ul><li>Niederwaldbewirtschaftung</li><li>Hutewaldbewirtschaftung / Waldweide</li><li>Massive Rodungen (Schiffbau &amp; Landgewinnung)</li><li>Industrie basierte auf Holz als Rohstofflieferant</li></ul>"
+  },
+  {
+    "id": 67,
+    "topic": "waldgeschichte",
+    "q": "Welche Baumart wäre in Bayern normalerweise (ohne Eingriffe des Menschen) die Hauptbaumart?",
+    "a": "<ul><li><strong>Buche</strong></li></ul>"
+  },
+  {
+    "id": 68,
+    "topic": "waldgeschichte",
+    "q": "Nennen Sie drei Waldbesitzarten, die in Bayern vorkommen!",
+    "a": "<ul><li>Privatwald</li><li>Kommunalwald</li><li>Staatswald</li><li>Bundeswald</li></ul>"
+  },
+  {
+    "id": 69,
+    "topic": "waldgeschichte",
+    "q": "Welche Institution ist in den Wäldern Bayerns mit den hoheitlichen Aufgaben betraut, welche mit der Bewirtschaftung des Staatswaldes?",
+    "a": "<ul><li><strong>Hoheitlich:</strong> Bayerische Forstverwaltung</li><li><strong>Bewirtschaftung Staatswald:</strong> Bayerische Staatsforsten AöR</li></ul>"
+  },
+  {
+    "id": 70,
+    "topic": "waldgeschichte",
+    "q": "Der Mensch hat im Laufe seiner kulturellen Geschichte Tiere und Pflanzen aus dem Wald domestiziert und veredelt. Nennen Sie drei Beispiele.",
+    "a": "<ul><li><strong>Pflanzen:</strong> Erdbeere, Himbeere, Heidelbeere, Brombeere</li><li><strong>Tiere:</strong> Wolf, Eurasischer Auerochse</li></ul>"
+  },
+  {
+    "id": 71,
+    "topic": "waldgeschichte",
+    "q": "Welche Waldbesitzarten/-zusammensetzung haben wir in Bayern?",
+    "a": "<ul><li><strong>Privatwald:</strong> 57 %</li><li><strong>Staatswald:</strong> 30 %</li><li><strong>Kommunalwald:</strong> 11 %</li><li><strong>Bundeswald:</strong> 2 %</li></ul>"
+  },
+  {
+    "id": 72,
+    "topic": "boden",
+    "q": "Welchen Einfluss haben die Bäume auf den Boden und umgekehrt?",
+    "a": "<ul><li><strong>Bäume → Boden:</strong> Laub-/Nadelstreu beeinflusst pH-Wert, Humuszersetzbarkeit &amp; Bodenleben; Wurzeln beeinflussen Bodenstabilität</li><li><strong>Boden → Bäume:</strong> Standortansprüche steuern Baumartenwahl (z. B. keine Fichten auf staunassen Böden)</li></ul>"
+  },
+  {
+    "id": 73,
+    "topic": "boden",
+    "q": "Nennen Sie drei Lebewesen, die an der Zersetzung von Herbstlaub und anderem toten organischen Material beteiligt sind.",
+    "a": "<ul><li>Regenwurm, Kellerassel, Felsenspringer</li><li>Schnecken, Springschwänze, Mikroorganismen</li></ul>"
+  },
+  {
+    "id": 74,
+    "topic": "boden",
+    "q": "Wie ist ein Bodenprofil aufgebaut?",
+    "a": "<ul><li>Mehrere Horizonte (von oben nach unten bis zum Ausgangsgestein; Humusauflage zählt nicht zum Mineralboden)</li><li><strong>Braunerde:</strong> Ah, Bv, Cv, C</li><li><strong>Parabraunerde:</strong> Ah, Al, Bt, Cv, C</li><li><strong>Pseudogley:</strong> Ah, Sw, Sd, Cv, C</li></ul>"
+  },
+  {
+    "id": 75,
+    "topic": "boden",
+    "q": "Was bewirken Bodenlebewesen? Warum sind sie wichtig?",
+    "a": "<ul><li>Zerkleinern &amp; verdauen totes organisches Material → <strong>Humus</strong></li><li>Verbessern Bodenstruktur, Belüftung &amp; Lockerung</li><li>Sichern Nährstoff-, Sauerstoff- &amp; Wasserversorgung der Pflanzen</li></ul>"
+  },
+  {
+    "id": 76,
+    "topic": "boden",
+    "q": "Wie wird Boden gebildet?",
+    "a": "<ul><li>1. Ausgangsgestein → physikalische &amp; chemische Verwitterung</li><li>2. Zerkleinerung &amp; Verlehmung</li><li>3. Pionierpflanzen &amp; Humusaufbau</li><li>4. Bodenlebewesen → Nährstoffe, bessere Struktur &amp; Fruchtbarkeit</li></ul>"
+  },
+  {
+    "id": 77,
+    "topic": "boden",
+    "q": "Nennen Sie Unterschiede im Aufbau der Humusschicht zwischen Laub- und Nadelwald.",
+    "a": "<ul><li><strong>Nadelstreu:</strong> schwer zersetzbar → dickere Pakete (<strong>Moder / Rohhumus</strong>)</li><li><strong>Laubstreu:</strong> leicht zersetzbar → dünnere Pakete (<strong>Mull / mullartiger Moder</strong>)</li><li><strong>Einflussfaktoren:</strong> Klima &amp; Bodenreaktion (saure Böden = weniger Bodenleben)</li></ul>"
+  },
+  {
+    "id": 78,
+    "topic": "boden",
+    "q": "Nennen Sie zwei Bodentypen, die in Bayern vertreten sind.",
+    "a": "<ul><li>Braunerde, Rendzina, Parabraunerde</li><li>Pseudogley, Gley, Terra fusca</li></ul>"
+  },
+  {
+    "id": 79,
+    "topic": "boden",
+    "q": "Was für Auswirkungen hat eine Befahrung des Bodens mit schwerem Gerät?",
+    "a": "<ul><li><strong>Bodenverdichtung</strong> → Wurzelzerreißungen</li><li>Mangelnde Durchlüftung → weniger Bodenleben &amp; weniger Nährstoffe</li><li>Wasser versickert nicht → Erosion &amp; schlechtere Wasserversorgung</li></ul>"
+  },
+  {
+    "id": 80,
+    "topic": "wasser",
+    "q": "Nennen Sie einen Waldtyp, der sich an ein hohes Wasserangebot angepasst hat, und darin vorkommende Baumarten.",
+    "a": "<ul><li><strong>Erlenbruchwald (Extrem):</strong> Schwarzerle (Moorbirke, Stieleiche, Esche)</li><li><strong>Edellaubholzwald:</strong> Ulme, Esche, Bergahorn</li><li><strong>Schluchtwald:</strong> Ulme, Esche, Bergahorn</li></ul>"
+  },
+  {
+    "id": 81,
+    "topic": "wasser",
+    "q": "Welche Baumarten sind auf trockenen Standorten zu finden?",
+    "a": "<ul><li>Waldkiefer, Mehlbeere, Traubeneiche</li><li>Robinie, Esskastanie, Lärche</li></ul>"
+  },
+  {
+    "id": 82,
+    "topic": "wasser",
+    "q": "Welche Unterschiede hinsichtlich des Wasserhaushaltes gibt es zwischen sandigen und tonigen Böden?",
+    "a": "<ul><li><strong>Sandig:</strong> schnelle Aufnahme, sickert rasch durch, trocknet schnell aus</li><li><strong>Lehmig:</strong> mittelschnelle Aufnahme, hält Wasser lange pflanzenverfügbar</li><li><strong>Tonig:</strong> sehr feine Poren → Oberflächenabfluss; gebundenes Wasser oft nicht pflanzenverfügbar (hohe Adhäsionskräfte)</li></ul>"
+  },
+  {
+    "id": 83,
+    "topic": "wasser",
+    "q": "Beschreiben Sie den Weg des Wassers durch den Baum, welche Kräfte wirken hierbei?",
+    "a": "<ul><li><strong>Wurzeldruck:</strong> osmotische Aufnahme (drückt bis ca. 10 m)</li><li><strong>Kapillarkräfte:</strong> in den feinen Leitungsbahnen</li><li><strong>Transpirationssog:</strong> Verdunstung über Spaltöffnungen erzeugt Unterdruck im Xylem</li><li><strong>Kohäsion:</strong> Wasserstoffbrückenbindungen halten den Wasserfaden zusammen</li></ul>"
+  },
+  {
+    "id": 84,
+    "topic": "tiere",
+    "q": "Nennen Sie drei im Wald vorkommende Spechtarten.",
+    "a": "<ul><li>Buntspecht, Kleinspecht, Mittelspecht, Dreizehenspecht</li><li>Grünspecht, Schwarzspecht, Weißrückenspecht, Grauspecht, Wendehals</li></ul>"
+  },
+  {
+    "id": 85,
+    "topic": "tiere",
+    "q": "Nennen Sie drei Unterschiede in der Lebensweise von Reh- und Rotwild.",
+    "a": "<ul><li><strong>Nahrung:</strong> Reh = Konzentratselektierer · Rotwild = Raufutterverwerter</li><li><strong>Sozialverhalten:</strong> Reh = Einzelgänger (Winter: Sprünge) · Rotwild = Rudeltier</li><li><strong>Lebensraum:</strong> Reh = auch Agrarlandschaft · Rotwild = große, zusammenhängende Wälder</li><li><strong>Flucht:</strong> Reh = Kurzstrecke &amp; verstecken · Rotwild = ausdauernder Läufer</li></ul>"
+  },
+  {
+    "id": 86,
+    "topic": "tiere",
+    "q": "Warum sind Spechte im Wald so wichtig?",
+    "a": "<ul><li><strong>Schlüsselart:</strong> Schafft Brut-, Aufzucht- &amp; Schutzräume für andere Arten</li><li>Beugt Massenvermehrungen baumschädlicher Insekten vor</li><li>Durchlöchert Totholz → Pilze dringen ein &amp; zersetzen es zu Humus</li></ul>"
+  },
+  {
+    "id": 87,
+    "topic": "tiere",
+    "q": "Nennen Sie drei Tierarten, auf die der Specht positiven Einfluss ausübt.",
+    "a": "<ul><li><strong>Vögel:</strong> Kohl-/Tannenmeise, Hohltaube, Eulen (Sperlings-, Rauhfuß-, Waldkauz)</li><li><strong>Säuger:</strong> Waldmaus, Siebenschläfer, Baummarder, Fledermäuse, Eichhörnchen</li><li><strong>Insekten:</strong> Schlupfwespen, Wildbienen, Hornissen</li></ul>"
+  },
+  {
+    "id": 88,
+    "topic": "tiere",
+    "q": "Welche Strukturen sind im Wald zum Schutz/Erhalt von Fledermäusen wichtig?",
+    "a": "<ul><li><strong>Lichtschächte / Bestandeslücken:</strong> warm &amp; insektenreich</li><li><strong>Forstwege:</strong> Verbindungsschneisen &amp; Jagdhabitate</li><li><strong>Gestufte Waldränder:</strong> blüten- &amp; insektenreich</li><li><strong>Gewässer:</strong> Tümpel &amp; Waldbäche</li><li><strong>Quartiere &amp; Laubbäume:</strong> Höhlen-/Spaltenbäume, stehendes Totholz, hoher Laubbaumanteil</li></ul>"
+  },
+  {
+    "id": 89,
+    "topic": "tiere",
+    "q": "Nennen Sie drei unterschiedliche Überwinterungsstrategien von Waldtieren mit je einer Beispieltierart.",
+    "a": "<ul><li><strong>Winteraktiv:</strong> Winterfell, weniger Bewegung, Nahrungssuche (Fuchs, Reh)</li><li><strong>Zugvögel:</strong> ziehen in wärmere Regionen (Kurz: Kranich, Star · Lang: Kuckuck, Storch)</li><li><strong>Winterruhe:</strong> Vorräte, zeitweise schlafen &amp; fressen (Eichhörnchen, Dachs)</li><li><strong>Winterschlaf:</strong> Speck anfressen, starke Reduktion der Körperfunktionen (Bilche, Igel)</li><li><strong>Winterstarre:</strong> alle Körperfunktionen herunterfahren (Eidechsen, Schlangen, Lurche)</li></ul>"
+  },
+  {
+    "id": 90,
+    "topic": "tiere",
+    "q": "Nennen Sie zwei Tierarten, die in Deutschland ausgerottet waren und nun wieder heimisch sind, mit je einem Vor- und Nachteil.",
+    "a": "<ul><li><strong>Luchs:</strong> Vorteil: Artenvielfalt &amp; Stabilität · Nachteil: Rehe heimlicher/schwerer zu bejagen</li><li><strong>Wolf:</strong> Vorteil: wie Luchs · Nachteil: Schäden Landwirtschaft, Konflikte, hohe Kosten</li></ul>"
+  },
+  {
+    "id": 91,
+    "topic": "tiere",
+    "q": "Nennen Sie zwei Tierarten, die unterirdische Bauten bewohnen.",
+    "a": "<ul><li>Waldmaus, Fuchs, Dachs, Iltis, Fischotter</li><li>Steinmarder, Mauswiesel, Hermelin (nur in fremden Höhlen)</li><li><strong>Nicht:</strong> Baummarder!</li></ul>"
+  },
+  {
+    "id": 92,
+    "topic": "tiere",
+    "q": "Nennen Sie drei Arten, die auf der Roten Liste bedrohter Tiere stehen.",
+    "a": "<ul><li>Fischotter</li><li>Große Hufeisennase</li><li>Wildkatze</li></ul>"
+  },
+  {
+    "id": 93,
+    "topic": "tiere",
+    "q": "Zeigen Sie ein Beziehungsgefüge von min. fünf Tieren auf, eines davon ist die Waldmaus.",
+    "a": "<ul><li>Schnurfüßer → wird gefressen von:</li><li>Lederlaufkäfer →</li><li><strong>Waldmaus</strong> →</li><li>Mauswiesel →</li><li>Fuchs</li></ul>"
+  },
+  {
+    "id": 94,
+    "topic": "tiere",
+    "q": "Aus welchen Gründen sind Ameisen im Ökosystem Wald wichtig?",
+    "a": "<ul><li>Fressen Schädlinge &amp; verwerten Aas</li><li>Tragen zur Humusbildung bei</li><li>Verbreiten Pflanzensamen</li><li>Nahrung für Vögel, Spinnen &amp; Reptilien</li><li>Durchmischen den Boden &amp; belüften Wurzeln</li></ul>"
+  },
+  {
+    "id": 95,
+    "topic": "tiere",
+    "q": "Welche Gefährdung stellt Müll im Wald für die Tiere dar?",
+    "a": "<ul><li>Vergiftung</li><li>Magen füllt sich mit unverdaulichem Müll → Verenden</li><li>Verletzungen oder Verheddern im Müll</li></ul>"
+  },
+  {
+    "id": 96,
+    "topic": "baum",
+    "q": "Erklären Sie in eigenen Worten den Ablauf der Photosynthese.",
+    "a": "<ul><li>Wasser wird über Wurzeln in die Blätter geleitet, CO₂ über Spaltöffnungen aufgenommen</li><li>Chlorophyll (in Chloroplasten) + Sonnenlicht erzeugen Zucker &amp; Sauerstoff</li><li><strong>Formel:</strong> 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</li></ul>"
+  },
+  {
+    "id": 97,
+    "topic": "baum",
+    "q": "Welcher Teil des Baumstammes leitet das Wasser wohin?",
+    "a": "<ul><li><strong>Splintholz:</strong> Wasser von Wurzeln → Krone (Nadelholz ~1,5 m/h über Tracheiden · Laubholz bis ~40 m/h über Gefäße &amp; Tracheiden)</li><li><strong>Bast:</strong> Assimilate (Zucker) von Blättern → nach unten</li><li><strong>Markstrahlen:</strong> Verteilung &amp; Speicherung im Baum</li></ul>"
+  },
+  {
+    "id": 98,
+    "topic": "baum",
+    "q": "Skizzieren Sie den Stammquerschnitt eines Baumes unter Benennung der Schichten.",
+    "a": "<ul><li><strong>Rinde:</strong> Borke (außen) &amp; Bast (innen)</li><li><strong>Kambium:</strong> Wachstumsschicht</li><li><strong>Splintholz:</strong> aktive Wasserleitung, Jahresringe aus hellem Frühholz &amp; dunklem Spätholz</li><li><strong>Kernholz:</strong> totes Festigungsgewebe im Zentrum</li></ul>",
+    "svg": "trunk"
+  },
+  {
+    "id": 99,
+    "topic": "baum",
+    "q": "Was können Sie an einer Stammscheibe alles ablesen?",
+    "a": "<ul><li>Alter des Baumes</li><li>Wuchsbedingungen (Klima, Licht, Konkurrenz, Hanglage/Reaktionsholz)</li><li>Verletzungen</li></ul>"
+  },
+  {
+    "id": 100,
+    "topic": "baum",
+    "q": "Wie unterscheiden sich Fichten- von Tannenzapfen?",
+    "a": "<ul><li><strong>Fichtenzapfen:</strong> hängen nach unten · fallen im Ganzen ab</li><li><strong>Tannenzapfen:</strong> stehen aufrecht · zerfallen am Baum (Spindel bleibt stehen)</li></ul>"
+  },
+  {
+    "id": 101,
+    "topic": "baum",
+    "q": "In welche zwei Gruppen kann man unsere Waldbäume einteilen? Nennen Sie drei Baumarten je Gruppe.",
+    "a": "<ul><li><strong>Laubbäume:</strong> Buche, Bergahorn, Esche</li><li><strong>Nadelbäume:</strong> Fichte, Tanne, Lärche, Waldkiefer</li></ul>"
+  },
+  {
+    "id": 102,
+    "topic": "baum",
+    "q": "Was sind Nackt-, was Bedecktsamer?",
+    "a": "<ul><li><strong>Bedecktsamer:</strong> Blütenpflanzen; Samenanlagen im Fruchtknoten eingeschlossen</li><li><strong>Nacktsamer:</strong> Samenanlagen liegen frei auf den Fruchtblättern (getrennte männl./weibl. Blütenstände, z. B. Nadelbäume)</li></ul>"
+  },
+  {
+    "id": 103,
+    "topic": "baum",
+    "q": "Worin besteht der konstruktive Vorteil von Bäumen im Vergleich zu anderen Pflanzenarten?",
+    "a": "<ul><li>Gut verwurzelt; baut jedes Jahr weiter auf (statt neu zu beginnen)</li><li>Bessere Samenverbreitung durch Höhe &amp; eigenes Ökosystem</li><li>Voluminöser Stamm als Nährstoffspeicher</li><li>Krone schützt Boden vor Austrocknung; düngt sich durch Blattabfall selbst</li></ul>"
+  },
+  {
+    "id": 104,
+    "topic": "baum",
+    "q": "Wie kann man das Alter von Bäumen bestimmen?",
+    "a": "<ul><li>Durch <strong>Jahrringanalysen</strong></li></ul>"
+  },
+  {
+    "id": 105,
+    "topic": "baum",
+    "q": "Welche Funktionen nehmen die Wurzeln eines Baumes wahr?",
+    "a": "<ul><li>Aufnahme von Wasser &amp; Nährsalzen</li><li>Symbiose mit Mykorrhiza</li><li>Verankerung des Baumes</li><li>Befestigung des Bodens</li></ul>"
+  },
+  {
+    "id": 106,
+    "topic": "baum",
+    "q": "Welche Wurzelsysteme gibt es? Nennen Sie zu jedem System eine Baumart.",
+    "a": "<ul><li><strong>Herzwurzelsystem:</strong> Buche</li><li><strong>Flachwurzelsystem mit Senkern:</strong> Fichte</li><li><strong>Pfahlwurzelsystem:</strong> Eiche</li></ul>"
+  },
+  {
+    "id": 107,
+    "topic": "baum",
+    "q": "Welche nicht heimischen Baumarten sind inzwischen in unseren Wäldern vertreten?",
+    "a": "<ul><li>Etabliert: Esskastanie, Robinie, Douglasie, Schwarzkiefer</li><li>Versuche: Flaumeiche, Mannaesche, Baumhasel, Platane, Küstentanne, Mammutbaum, Sitkafichte</li></ul>"
+  },
+  {
+    "id": 108,
+    "topic": "baum",
+    "q": "Was können Vor- und Nachteile beim Anbau nicht heimischer Baumarten sein?",
+    "a": "<ul><li><strong>Vorteile:</strong> Besser angepasst an längere Trockenperioden &amp; Hitze</li><li><strong>Nachteile:</strong> Gefahr der Invasivität (z. B. Robinie), Einschleppung neuer Krankheiten, langfristige Ökosystemfolgen unerforscht</li></ul>"
+  },
+  {
+    "id": 109,
+    "topic": "baum",
+    "q": "Wie unterscheiden sich die Wurzelsysteme von Fichte, Buche und Eiche?",
+    "a": "<ul><li><strong>Fichte:</strong> Flachwurzelsystem mit Senkern</li><li><strong>Buche:</strong> Herzwurzelsystem</li><li><strong>Eiche:</strong> Pfahlwurzelsystem</li></ul>"
+  },
+  {
+    "id": 110,
+    "topic": "holz",
+    "q": "Erläutern Sie zwei Vorteile von Holz als Baustoff.",
+    "a": "<ul><li>CO₂-neutral &amp; thermisch wiederverwertbar</li><li>Giftfrei, reparierbar, isolierend</li><li>Einfache Produktion, heimische Forstwirtschaft</li></ul>"
+  },
+  {
+    "id": 111,
+    "topic": "holz",
+    "q": "Was ist ein Festmeter, was ein Raummeter?",
+    "a": "<ul><li><strong>Festmeter (fm):</strong> Vollholzwürfel mit 1 m Kantenlänge</li><li><strong>Raummeter (rm):</strong> Aufgesetztes Holz in 1 m-Würfel (inkl. Luftzwischenräume)</li><li><strong>Umrechnung:</strong> 1 rm ≈ 0,7 fm | 1 fm ≈ 1,4 rm</li></ul>"
+  },
+  {
+    "id": 112,
+    "topic": "holz",
+    "q": "Welche verschiedenen Maßeinheiten für Holz zur energetischen Nutzung gibt es?",
+    "a": "<ul><li>kg, t</li><li>rm (Raummeter), fm (Festmeter), srm (Schüttraummeter)</li></ul>"
+  },
+  {
+    "id": 113,
+    "topic": "holz",
+    "q": "Weshalb ist die Verwendung von Holz als Baustoff und Energieträger hinsichtlich des Klimaschutzes von Vorteil?",
+    "a": "<ul><li><strong>CO₂-neutral:</strong> Bindet beim Wachsen so viel CO₂ wie bei Verrottung/Verbrennung frei wird</li><li>Im Bauholz dauerhaft konserviert</li><li>Regional beziehbar &amp; weit energieärmere Herstellung als Zement/Ziegel</li></ul>"
+  },
+  {
+    "id": 114,
+    "topic": "holz",
+    "q": "Welche heimischen Holzarten eignen sich für Konstruktionen/Möbel im Außenbereich?",
+    "a": "<ul><li>Lärche, Esskastanie, Eiche</li><li>Robinie, Douglasie</li></ul>"
+  },
+  {
+    "id": 115,
+    "topic": "holz",
+    "q": "Nennen Sie drei Unterschiede im Aufbau von Nadel- und Laubholz.",
+    "a": "<ul><li><strong>Nadelholz:</strong> einfacher Aufbau (~90 % Tracheiden), wenig Parenchymzellen; Tracheiden übernehmen Leitung &amp; Festigung</li><li><strong>Laubholz:</strong> komplexer Aufbau, mehr Parenchymzellen; Festigung durch Libriformfasern, Leitung durch Tracheen</li></ul>"
+  },
+  {
+    "id": 116,
+    "topic": "holz",
+    "q": "Wie ist die Definition von Hart- bzw. Weichlaubholz? Nennen Sie je zwei Baumarten!",
+    "a": "<ul><li><strong>Kriterium:</strong> Anteil an <strong>Libriformfasern</strong> (je höher, desto fester)</li><li><strong>Weichlaubholz:</strong> Weide, Pappel, Linde, Erle, Kirsche, Eberesche</li><li><strong>Hartlaubholz:</strong> Buche, Eiche, Kastanie, Birke, Esche</li></ul>"
+  },
+  {
+    "id": 117,
+    "topic": "holz",
+    "q": "Wie hoch ist der durchschnittliche Holzverbrauch pro Kopf und Jahr in Deutschland?",
+    "a": "<ul><li><strong>1,6 m³ pro Kopf</strong></li><li>Gesamtverbrauch: 126 Mio. m³ (Stand 2020)</li></ul>"
+  },
+  {
+    "id": 118,
+    "topic": "holz",
+    "q": "Wie viel davon wird auch in Deutschland produziert?",
+    "a": "<ul><li><strong>2019:</strong> 69 Mio. m³</li><li><strong>2020:</strong> 80 Mio. m³ (wegen Schadholz)</li></ul>"
+  },
+  {
+    "id": 119,
+    "topic": "holz",
+    "q": "Welche drei wichtigsten Produktgruppen, die aus Holz in Deutschland erzeugt werden, kennen Sie?",
+    "a": "<ul><li>Energieholz</li><li>Konstruktionsholz</li><li>Möbelholz</li><li>Papierholz</li></ul>"
+  },
+  {
+    "id": 120,
+    "topic": "holz",
+    "q": "Nennen Sie drei Unterschiede zwischen dem Holz von Eiche und Fichte!",
+    "a": "<ul><li><strong>Fichte:</strong> Weichholz · keine Tracheen/Libriformfasern · mit Harzgängen</li><li><strong>Eiche:</strong> Hartholz · mit Tracheen/Libriformfasern · keine Harzgänge</li></ul>"
+  },
+  {
+    "id": 121,
+    "topic": "holz",
+    "q": "Das Holz welcher Baumart wird in Deutschland momentan am häufigsten im Hausbau verwendet?",
+    "a": "<ul><li><strong>Fichte</strong></li></ul>"
+  },
+  {
+    "id": 122,
+    "topic": "waldschutz",
+    "q": "Nennen Sie die wichtigsten zwei rindenbrütenden Insekten an Nadelbäumen!",
+    "a": "<ul><li>Buchdrucker</li><li>Kupferstecher</li></ul>"
+  },
+  {
+    "id": 123,
+    "topic": "waldschutz",
+    "q": "Inwiefern kann Wind für den Wald gefährlich werden?",
+    "a": "<ul><li>Windwurf &amp; Windbruch</li><li>Besonders gefährdet: Fichtenreinbestände</li></ul>"
+  },
+  {
+    "id": 124,
+    "topic": "waldschutz",
+    "q": "Welche Gefahren gehen vom Eichenprozessionsspinner aus und wie schützt man sich?",
+    "a": "<ul><li><strong>Gefahren (Nesselgift Thaumetoporin):</strong> Raupendermatitis, Bindehautentzündung, Atemwegsreizungen, Fieber, allergische Reaktionen (auch alte Nester gefährlich)</li><li><strong>Schutz:</strong> Gebiete meiden, Raupen/Nester nicht berühren</li><li><strong>Nach Kontakt:</strong> Sofort duschen, Kleidung wechseln &amp; bei min. <strong>60 °C</strong> waschen</li></ul>"
+  },
+  {
+    "id": 125,
+    "topic": "waldschutz",
+    "q": "Auf welche Weise verursacht der Buchdrucker das Absterben einer Fichte?",
+    "a": "<ul><li>Frisst Gangsystem im <strong>Bast</strong> unter der Rinde</li><li>Nährstofftransport zu den Wurzeln wird unterbrochen</li><li>Wurzeln verhungern → geringere Wasseraufnahme → Baum verdurstet</li></ul>"
+  },
+  {
+    "id": 126,
+    "topic": "waldschutz",
+    "q": "Nennen Sie je zwei Schadinsekten an der Fichte und an der Eiche!",
+    "a": "<ul><li><strong>Fichte:</strong> Buchdrucker, Kupferstecher</li><li><strong>Eiche:</strong> Eichenprozessionsspinner, Frostspanner, Schwammspinner, Grüner Eichenwickler</li></ul>"
+  },
+  {
+    "id": 127,
+    "topic": "waldschutz",
+    "q": "Wodurch sind Fichtenwälder gefährdet und warum gilt dies für Reinbestände besonders?",
+    "a": "<ul><li><strong>Hauptgefahren:</strong> Sturm &amp; Borkenkäfer</li><li><strong>Sturm:</strong> Flachwurzler; ohne Mischbaumarten reißt die erste Reihe die nächste mit</li><li><strong>Käfer:</strong> Finden im Reinbestand sofort Nachbarbäume → große Kalamitäten</li></ul>"
+  },
+  {
+    "id": 128,
+    "topic": "waldschutz",
+    "q": "Was bezeichnet man als Kalamität?",
+    "a": "<ul><li>Massenerkrankung von Waldbeständen mit großflächigen Ausfällen &amp; wirtschaftlichen Folgen (v. a. Monokulturen)</li><li><strong>Biotisch:</strong> Insektenmassenvermehrung (Borkenkäfer, Nonne, Schwammspinner)</li><li><strong>Abiotisch:</strong> Sturmschäden, Schneebruch</li></ul>"
+  },
+  {
+    "id": 129,
+    "topic": "waldschutz",
+    "q": "Was ist ein FFH-Gebiet? Hat dies Auswirkungen auf den Waldbesucher?",
+    "a": "<ul><li>Europäische Schutzgebiete (<strong>Fauna-Flora-Habitat</strong>) zum Erhalt ausgewählter Arten &amp; Lebensräume</li><li><strong>Auswirkungen auf Besucher:</strong> Keine</li></ul>"
+  },
+  {
+    "id": 130,
+    "topic": "rechtliches",
+    "q": "Was ist beim Sammeln von Waldfrüchten zu beachten? Wo ist dies geregelt?",
+    "a": "<ul><li><strong>Gesetz:</strong> § 39 BNatSchG (Aneignungsrecht)</li><li><strong>Regel:</strong> Wild lebende Blumen, Gräser, Früchte, Pilze, Kräuter etc. nur <strong>pfleglich, in geringen Mengen &amp; für persönlichen Bedarf</strong></li><li>Nur an Stellen ohne Betretungsverbot</li></ul>"
+  },
+  {
+    "id": 131,
+    "topic": "rechtliches",
+    "q": "Was ist nur mit Erlaubnis des Grundeigentümers im Wald erlaubt? Nennen Sie Beispiele.",
+    "a": "<ul><li>Gewerbliche Veranstaltungen / Führungen</li><li>Aufstellen/Bewohnen von Zelten oder Wohnwagen</li><li>Offenes Feuer (Kochstelle / Lagerfeuer; Art. 17 BayWaldG beachten)</li><li>Betreten umfriedeter Bereiche</li></ul>"
+  },
+  {
+    "id": 132,
+    "topic": "rechtliches",
+    "q": "Wie ist das Betretungsrecht im Wald geregelt?",
+    "a": "<ul><li><strong>Grundlagen:</strong> § 14 BWaldG, Art. 13 BayWaldG, § 59 BNatSchG, Art. 26 &amp; 32 BayNatSchG</li><li><strong>Grundsatz:</strong> Unentgeltliches Betreten zur Erholung (außer umzäunte Flächen)</li><li><strong>Pflichten:</strong> Wald nicht schädigen, Bewirtschaftung nicht stören</li><li><strong>Radfahren, Reiten, Krankenfahrstühle:</strong> Nur auf geeigneten Wegen; Fußgänger haben Vorrang</li></ul>"
+  },
+  {
+    "id": 133,
+    "topic": "rechtliches",
+    "q": "Welche besonderen Verbote müssen Sie in Naturschutzgebieten i. d. R. beachten?",
+    "a": "<ul><li><strong>§ 23 BNatSchG:</strong> Verbot aller Handlungen, die zerstören, beschädigen, verändern oder nachhaltig stören</li><li>Meist <strong>Wegegebot</strong> (Wege nicht verlassen) laut jeweiliger Verordnung</li></ul>"
+  },
+  {
+    "id": 134,
+    "topic": "rechtliches",
+    "q": "In welcher Zeit besteht im Wald Rauchverbot? Wer darf dies ahnden?",
+    "a": "<ul><li><strong>Zeitraum (Bayern):</strong> <strong>1. März bis 31. Oktober</strong> (Waldbrandsaison; Ausnahmen für Waldarbeiter/Besitzer bis ~Stufe 4)</li><li><strong>Ahndung:</strong> Polizei, Forst-/Jagdverwaltung (ggf. Naturschutzwacht nach Art. 49 BayNatSchG)</li><li><strong>Ausweis / Festhalten:</strong> Ausweis nur Polizei; vorläufiges Festhalten theoretisch nach § 127 StPO (Jedermannsrecht)</li></ul>"
+  },
+  {
+    "id": 135,
+    "topic": "rechtliches",
+    "q": "Was ist ein Naturschutzgebiet?",
+    "a": "<ul><li><strong>§ 23 BNatSchG:</strong> Rechtsverbindlich festgesetztes Schutzgebiet für Natur &amp; Landschaft</li><li><strong>Gründe:</strong> Erhalt von Arten/Biotopen, wissenschaftlich/landeskundlich oder Seltenheit/Schönheit</li><li>Zerstörung/Veränderung ist verboten</li></ul>"
+  },
+  {
+    "id": 136,
+    "topic": "rechtliches",
+    "q": "Wem obliegt die \"Verkehrssicherungspflicht\" und was ist damit verbunden?",
+    "a": "<ul><li><strong>Träger:</strong> Waldeigentümer (oder wer Gefahrenquelle schafft/unterhält)</li><li><strong>Geltung:</strong> Öffentliche Straßen, Bahnlinien, Bebauung &amp; Erholungseinrichtungen (regelmäßige Kontrolle)</li><li><strong>Abseits davon:</strong> Betreten auf eigene Gefahr (keine Haftung für waldtypische Gefahren)</li></ul>"
+  },
+  {
+    "id": 137,
+    "topic": "rechtliches",
+    "q": "Was sind typische, was atypische Gefahren nach der Verkehrssicherungspflicht? Nennen Sie je ein Beispiel!",
+    "a": "<ul><li><strong>Typische Gefahren (keine Haftung):</strong> herabfallende Äste, Wurzeln, Wegschäden, Tot-/Altholz, ordnungsgemäße Bewirtschaftung</li><li><strong>Atypische Gefahren (Sicherungspflicht!):</strong> künstliche Bauwerke, Holzpolter, Brücken, Stege, Geländer, Wegschranken</li></ul>"
+  },
+  {
+    "id": 138,
+    "topic": "rechtliches",
+    "q": "Was ist ein Bannwald?",
+    "a": "<ul><li><strong>Art. 11 BayWaldG:</strong> Unersetzlicher Wald (v. a. in Verdichtungsräumen) → muss in Flächensubstanz erhalten bleiben</li><li><strong>Bedeutung:</strong> Klima, Wasserhaushalt, Luftreinigung, Immissionsschutz</li><li><strong>Rodung:</strong> Nur bei direkter, gleichwertiger Neubegründung</li></ul>"
+  },
+  {
+    "id": 139,
+    "topic": "pilze",
+    "q": "Was ist ein Pilzmyzel?",
+    "a": "<ul><li>Eigentlicher Pilzorganismus: haardünnes Fadengeflecht (einzelner Faden = <strong>Hyphe</strong>)</li><li>Lebt im Boden, in Streu oder Holz</li><li>Bildet bei günstigen Bedingungen oberirdische Fruchtkörper („Pilz“)</li></ul>"
+  },
+  {
+    "id": 140,
+    "topic": "pilze",
+    "q": "Was verursacht der Hallimasch?",
+    "a": "<ul><li>Infiziert geschwächte Bäume über schnurförmige <strong>Rhizomorphen</strong> im Boden</li><li>Wächst als Rindenparasit (<strong>„Kambiumkiller“</strong>) mit weißen Myzelmatten unter der Rinde</li><li>Kernfäule-/Weißfäuleerreger (baut Lignin &amp; Zellulose ab)</li></ul>"
+  },
+  {
+    "id": 141,
+    "topic": "pilze",
+    "q": "Was für Haupternährungstypen gibt es bei Pilzen? Nennen Sie je einen Vertreter.",
+    "a": "<ul><li><strong>Saprophyten</strong> (totes organisches Material): Champignon, Parasol, Birkenporling</li><li><strong>Parasiten</strong> (lebende Organismen): Hallimasch, Zunderschwamm, Austernseitling</li><li><strong>Symbionten</strong> (gegenseitiger Nutzen): Steinpilz, Maronenröhrling, Pfifferling</li></ul>"
+  },
+  {
+    "id": 142,
+    "topic": "pilze",
+    "q": "Beschreiben Sie das Zusammenspiel von Mykorrhiza und Baum.",
+    "a": "<ul><li><strong>Mykorrhiza</strong> („Pilzwurzel“): Symbiose aus Pilzgeflecht &amp; Baumfeinwurzeln</li><li><strong>Pilz → Baum:</strong> liefert Wasser &amp; gelöste Nährstoffe</li><li><strong>Baum → Pilz:</strong> liefert <strong>Zucker</strong> (Photosyntheseprodukt)</li></ul>"
+  },
+  {
+    "id": 143,
+    "topic": "pilze",
+    "q": "Nennen Sie drei Arten von Baumpilzen.",
+    "a": "<ul><li>Hallimasch</li><li>Stockschwämmchen</li><li>Zunderschwamm (holzbesiedelnde/lignicole Pilze)</li></ul>"
+  },
+  {
+    "id": 144,
+    "topic": "pilze",
+    "q": "Wofür sind Baumpilze in der Regel ein Zeichen?",
+    "a": "<ul><li>Baum ist geschwächt &amp; von Zerstörung bedroht</li><li>Oder der Baum ist bereits tot</li></ul>"
+  },
+  {
+    "id": 145,
+    "topic": "pilze",
+    "q": "Welche unterschiedlichen Pilzformen gibt es?",
+    "a": "<ul><li>Porlinge, Röhrlinge, Blätterpilze, Schlauchpilze, Leistenpilze</li><li>Gallertpilze, Bauchpilze, Korallenpilze, Becherpilze, Keulenpilze</li></ul>"
+  },
+  {
+    "id": 146,
+    "topic": "gefahren",
+    "q": "Wie können Sie die Rettungskette im Wald sicherstellen?",
+    "a": "<ul><li><strong>1. Erstversorgung:</strong> Ein Kollege bleibt beim Verletzten &amp; beruhigt ihn</li><li><strong>2. Notruf:</strong> Zweiter markiert Rettungsweg &amp; wählt <strong>112</strong></li><li><strong>3. Lotsen:</strong> Dritter wartet am <strong>Rettungstreffpunkt</strong> (~12.000 in Bayern) &amp; lotst Rettungsdienst hin</li><li><strong>Hilfsmittel:</strong> App <em>Hilfe im Wald</em></li></ul>"
+  },
+  {
+    "id": 147,
+    "topic": "gefahren",
+    "q": "Was ist ein Rettungspunkt?",
+    "a": "<ul><li>Definierte Anfahrtsstelle für Rettungsfahrzeuge</li><li><strong>Schild:</strong> Referenzcode (z. B. AB-L-1026), Notrufnummer 112, oft Koordinaten &amp; Ortsname</li></ul>"
+  },
+  {
+    "id": 148,
+    "topic": "gefahren",
+    "q": "Nennen Sie drei Gefahren, auf die Sie beim Aufenthalt im Wald achten sollten.",
+    "a": "<ul><li>Herabfallende Äste</li><li>Ausrutschen auf nassem Holz</li><li>Umstürzende Bäume (v. a. bei Sturm)</li><li>Blitzschlag bei Gewitter</li></ul>"
+  },
+  {
+    "id": 149,
+    "topic": "gefahren",
+    "q": "Beschreiben Sie den Entwicklungszyklus des Fuchsbandwurms (typisch und atypisch), Infektionswege und Vorbeugung.",
+    "a": "<ul><li><strong>Typisch:</strong> Endwirt (Fuchs, selten Hund/Katze) scheidet Eier aus → Zwischenwirt (Kleinnager) nimmt Eier auf → Finnen in Leber → Fuchs frisst Nager</li><li><strong>Atypisch (Mensch):</strong> Mensch ist <strong>Fehl-/Blindwirt</strong> (keine Übertragung Mensch → Mensch)</li><li><strong>Vorbeugung:</strong> Haustiere entwurmen, keine Beeren nahe Fuchsmarkierungen, Obst/Salat waschen, Hände waschen</li></ul>"
+  },
+  {
+    "id": 150,
+    "topic": "gefahren",
+    "q": "Welche Krankheiten werden durch Zecken übertragen? Wie können Sie sich davor schützen?",
+    "a": "<ul><li><strong>FSME:</strong> Virus (Hirn-/Hirnhautentzündung) · <strong>Impfung möglich</strong></li><li><strong>Borreliose:</strong> Bakterien (Haut, Gelenke, Organe, Nerven) · keine Impfung, Antibiotika nötig</li><li><strong>Schutz:</strong> geschlossene Kleidung, abends absuchen, sofort entfernen (steckender Kopf nicht infektiös)</li></ul>"
+  },
+  {
+    "id": 151,
+    "topic": "gefahren",
+    "q": "Wie gehen Sie vor, wenn ein Kind bei einer Ihrer Veranstaltungen einen Zeckenstich aufweist?",
+    "a": "<ul><li>Zecke <strong>sofort entfernen!</strong></li><li>Vorher mit der Lehrkraft absprechen, wer es durchführt</li></ul>"
+  },
+  {
+    "id": 152,
+    "topic": "gefahren",
+    "q": "Was für Gefahren können bei einem aufkommenden Gewitter entstehen? Was können Sie dagegen tun?",
+    "a": "<ul><li><strong>Gefahren:</strong> Starke Windböen (Äste/umstürzende Bäume) &amp; Blitzschlag</li><li><strong>Maßnahmen:</strong> Wald rechtzeitig verlassen</li><li><strong>Falls nicht möglich:</strong> Platz abseits von Totholz, Füße eng zusammen, in die Hocke gehen, <strong>keine Panik verbreiten!</strong></li></ul>"
+  },
+  {
+    "id": 153,
+    "topic": "oekologie",
+    "q": "Beschreiben Sie kurz die Bedeutung der Begriffe Produzenten, Konsumenten und Destruenten.",
+    "a": "<ul><li><strong>Produzenten (Erzeuger):</strong> Pflanzen/Bäume – bilden durch Photosynthese organische Substanz</li><li><strong>Konsumenten (Verbraucher):</strong> Pflanzen-/Fleischfresser – ernähren sich von Biomasse</li><li><strong>Destruenten (Zersetzer):</strong> bauen organische Stoffe ab → Mineralstoffe &amp; CO₂ für Produzenten</li></ul>"
+  },
+  {
+    "id": 154,
+    "topic": "oekologie",
+    "q": "Was ist unter dem Begriff \"ökologisches Gleichgewicht\" zu verstehen? Nennen Sie ein Beispiel.",
+    "a": "<ul><li><strong>Definition:</strong> Ausgewogenes, selbstreguliertes Verhältnis zwischen Tier- &amp; Pflanzenarten (artenreicher = stabiler)</li><li><strong>Beispiel:</strong> Artenreiche Pflanzen → viele Insekten → Vögel/Igel → Greifvögel &amp; Marder</li></ul>"
+  },
+  {
+    "id": 155,
+    "topic": "oekologie",
+    "q": "Warum ist Wald im Vergleich zu anderen Lebensräumen so artenreich und vielfältig?",
+    "a": "<ul><li><strong>Vertikale Struktur:</strong> Boden, Stamm/Rinde, Krone</li><li>Wechsel aus hellen &amp; dunklen Bereichen (Waldrand vs. Inneres)</li><li>Vielfältiges Nahrungs-/Brutangebot &amp; artenreiches Bodenleben</li></ul>"
+  },
+  {
+    "id": 156,
+    "topic": "oekologie",
+    "q": "Skizzieren Sie den Stockwerkaufbau eines Waldes.",
+    "a": "<ul><li><strong>Baumschicht:</strong> Kronendach (steuert Lichteinfall)</li><li><strong>Strauchschicht (bis ca. 3 m):</strong> Sträucher &amp; Jungbäume</li><li><strong>Krautschicht (bis ca. 1 m):</strong> Gräser, Farne, Blütenpflanzen</li><li><strong>Moos-/Bodenschicht:</strong> Moose, Pilze, niedere Blütenpflanzen</li><li><strong>Wurzelschicht:</strong> Wurzeln, Rhizome, Knollen</li></ul>",
+    "svg": "layers"
+  }
+];
 
       var SVG_MAP = {
         triangle: '<svg width="260" height="210" viewBox="0 0 260 210" xmlns="http://www.w3.org/2000/svg"><polygon points="130,22 28,178 232,178" fill="#e3ede6" stroke="#1f4d36" stroke-width="3" stroke-linejoin="round"/><circle cx="130" cy="122" r="24" fill="#1f4d36"/><text x="130" y="120" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Nach-</text><text x="130" y="131" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">haltigkeit</text><text x="130" y="14" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Ökologie</text><text x="36" y="198" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Ökonomie</text><text x="224" y="198" text-anchor="middle" fill="#1f4d36" font-size="13" font-weight="700">Soziales</text></svg>',
@@ -1080,25 +1797,17 @@
         isFlipped: false
       };
 
-      function el(id) {
-        return document.getElementById(id);
-      }
+      function el(id) { return document.getElementById(id); }
 
       function safeGetStorage(key, fallback) {
         try {
           var v = window.localStorage.getItem(key);
           return v ? JSON.parse(v) : fallback;
-        } catch (e) {
-          return fallback;
-        }
+        } catch (e) { return fallback; }
       }
 
       function safeSetStorage(key, value) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          // ignore storage errors in restricted contexts
-        }
+        try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
       }
 
       function showToast(msg) {
@@ -1106,9 +1815,7 @@
         t.textContent = msg;
         t.classList.add("show");
         window.clearTimeout(t._timer);
-        t._timer = window.setTimeout(function () {
-          t.classList.remove("show");
-        }, 2000);
+        t._timer = window.setTimeout(function () { t.classList.remove("show"); }, 2000);
       }
 
       function getTopicName(topicId) {
@@ -1118,9 +1825,7 @@
         return topicId;
       }
 
-      function getStatus(cardId) {
-        return state.progress[String(cardId)] || "open";
-      }
+      function getStatus(cardId) { return state.progress[String(cardId)] || "open"; }
 
       function statusLabel(st) {
         if (st === "known") return "Gewusst";
@@ -1140,10 +1845,7 @@
       }
 
       function updateGlobalProgress() {
-        var known = 0;
-        var unsure = 0;
-        var again = 0;
-        var total = CARDS.length;
+        var known = 0, unsure = 0, again = 0, total = CARDS.length;
         for (var i = 0; i < total; i++) {
           var st = getStatus(CARDS[i].id);
           if (st === "known") known++;
@@ -1165,9 +1867,7 @@
         for (var i = 0; i < TOPICS.length; i++) {
           (function (topic) {
             var cards = CARDS.filter(function (c) { return c.topic === topic.id; });
-            var known = 0;
-            var unsure = 0;
-            var again = 0;
+            var known = 0, unsure = 0, again = 0;
             for (var j = 0; j < cards.length; j++) {
               var st = getStatus(cards[j].id);
               if (st === "known") known++;
@@ -1193,9 +1893,7 @@
                 '<span>Fragen ' + topic.range + '</span>' +
                 '<span>' + known + '/' + total + ' (' + pct + '%)</span>' +
               '</div>';
-            tile.addEventListener("click", function () {
-              startDeck(cards, topic.name);
-            });
+            tile.addEventListener("click", function () { startDeck(cards, topic.name); });
             grid.appendChild(tile);
           })(TOPICS[i]);
         }
@@ -1205,9 +1903,7 @@
         var copy = arr.slice();
         for (var i = copy.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
         }
         return copy;
       }
@@ -1220,10 +1916,7 @@
       }
 
       function startDeck(cards, title, startIndex) {
-        if (!cards || cards.length === 0) {
-          showToast("Keine Karten in dieser Auswahl.");
-          return;
-        }
+        if (!cards || cards.length === 0) { showToast("Keine Karten in dieser Auswahl."); return; }
         state.deck = cards.slice();
         state.deckTitle = title;
         state.currentIndex = typeof startIndex === "number" ? startIndex : 0;
@@ -1264,23 +1957,19 @@
         el("cardCounter").textContent = "Karte " + (state.currentIndex + 1) + " von " + state.deck.length;
         el("btnPrevCard").disabled = state.currentIndex === 0;
         el("btnNextCard").disabled = state.currentIndex >= state.deck.length - 1;
-
         setFlipped(false);
       }
 
       function setFlipped(flipped) {
         state.isFlipped = flipped;
-        var inner = el("cardInner");
-        var flipBtn = el("btnFlipCard");
-        var ratingRow = el("ratingRow");
         if (flipped) {
-          inner.classList.add("is-flipped");
-          flipBtn.textContent = "Frage zeigen";
-          ratingRow.classList.remove("hidden");
+          el("cardInner").classList.add("is-flipped");
+          el("btnFlipCard").textContent = "Frage zeigen";
+          el("ratingRow").classList.remove("hidden");
         } else {
-          inner.classList.remove("is-flipped");
-          flipBtn.textContent = "Antwort zeigen";
-          ratingRow.classList.add("hidden");
+          el("cardInner").classList.remove("is-flipped");
+          el("btnFlipCard").textContent = "Antwort zeigen";
+          el("ratingRow").classList.add("hidden");
         }
       }
 
@@ -1372,9 +2061,7 @@
           renderTopics();
           el("dataModal").classList.add("hidden");
           showToast("Lernstand erfolgreich importiert.");
-        } catch (e) {
-          showToast("Fehler: Ungültiges JSON-Format.");
-        }
+        } catch (e) { showToast("Fehler: Ungültiges JSON-Format."); }
       }
 
       function init() {
@@ -1386,7 +2073,6 @@
         updateGlobalProgress();
         renderTopics();
 
-        // Navigation & Header
         el("btnHomeLogo").addEventListener("click", showDashboard);
         el("btnBackDashboard").addEventListener("click", showDashboard);
         el("btnTheme").addEventListener("click", function () {
@@ -1395,87 +2081,45 @@
           safeSetStorage(THEME_KEY, !isDark);
         });
 
-        // Quick start buttons
-        el("btnStartAll").addEventListener("click", function () {
-          startDeck(shuffleArray(CARDS), "Alle 156 Karten (gemischt)");
-        });
+        el("btnStartAll").addEventListener("click", function () { startDeck(shuffleArray(CARDS), "Alle 156 Karten (gemischt)"); });
         el("btnStartOpen").addEventListener("click", function () {
-          var filtered = CARDS.filter(function (c) {
-            var st = getStatus(c.id);
-            return st === "open" || st === "unsure" || st === "again";
-          });
+          var filtered = CARDS.filter(function (c) { var st = getStatus(c.id); return st === "open" || st === "unsure" || st === "again"; });
           startDeck(shuffleArray(filtered), "Offene & unsichere Karten");
         });
         el("btnStartAgain").addEventListener("click", function () {
-          var filtered = CARDS.filter(function (c) {
-            return getStatus(c.id) === "again";
-          });
+          var filtered = CARDS.filter(function (c) { return getStatus(c.id) === "again"; });
           startDeck(shuffleArray(filtered), "„Nochmal“-Karten");
         });
 
-        // Card controls
         el("cardInner").addEventListener("click", function (ev) {
           if (state.isFlipped && ev.target.closest(".card-back")) return;
           setFlipped(!state.isFlipped);
         });
-        el("btnFlipCard").addEventListener("click", function () {
-          setFlipped(!state.isFlipped);
-        });
+        el("btnFlipCard").addEventListener("click", function () { setFlipped(!state.isFlipped); });
         el("btnRateAgain").addEventListener("click", function () { rateCurrentCard("again"); });
         el("btnRateUnsure").addEventListener("click", function () { rateCurrentCard("unsure"); });
         el("btnRateKnown").addEventListener("click", function () { rateCurrentCard("known"); });
-        el("btnPrevCard").addEventListener("click", function () {
-          if (state.currentIndex > 0) {
-            state.currentIndex--;
-            renderCurrentCard();
-          }
-        });
-        el("btnNextCard").addEventListener("click", function () {
-          if (state.currentIndex < state.deck.length - 1) {
-            state.currentIndex++;
-            renderCurrentCard();
-          }
-        });
-        el("btnShuffle").addEventListener("click", function () {
-          state.deck = shuffleArray(state.deck);
-          state.currentIndex = 0;
-          renderCurrentCard();
-          showToast("Deck neu gemischt.");
-        });
+        el("btnPrevCard").addEventListener("click", function () { if (state.currentIndex > 0) { state.currentIndex--; renderCurrentCard(); } });
+        el("btnNextCard").addEventListener("click", function () { if (state.currentIndex < state.deck.length - 1) { state.currentIndex++; renderCurrentCard(); } });
+        el("btnShuffle").addEventListener("click", function () { state.deck = shuffleArray(state.deck); state.currentIndex = 0; renderCurrentCard(); showToast("Deck neu gemischt."); });
 
-        // Search modal
-        el("btnOpenSearch").addEventListener("click", function () {
-          renderSearchList();
-          el("searchModal").classList.remove("hidden");
-          el("searchInput").focus();
-        });
-        el("btnCloseSearch").addEventListener("click", function () {
-          el("searchModal").classList.add("hidden");
-        });
+        el("btnOpenSearch").addEventListener("click", function () { renderSearchList(); el("searchModal").classList.remove("hidden"); el("searchInput").focus(); });
+        el("btnCloseSearch").addEventListener("click", function () { el("searchModal").classList.add("hidden"); });
         el("searchInput").addEventListener("input", renderSearchList);
         el("filterTopic").addEventListener("change", renderSearchList);
         el("filterStatus").addEventListener("change", renderSearchList);
 
-        // Data modal
-        el("btnOpenData").addEventListener("click", function () {
-          el("dataModal").classList.remove("hidden");
-        });
-        el("btnCloseData").addEventListener("click", function () {
-          el("dataModal").classList.add("hidden");
-        });
+        el("btnOpenData").addEventListener("click", function () { el("dataModal").classList.remove("hidden"); });
+        el("btnCloseData").addEventListener("click", function () { el("dataModal").classList.add("hidden"); });
         el("btnExportJson").addEventListener("click", exportProgress);
         el("importFile").addEventListener("change", function (ev) {
           var file = ev.target.files && ev.target.files[0];
           if (!file) return;
           var reader = new FileReader();
-          reader.onload = function (e) {
-            el("importText").value = String(e.target.result || "");
-          };
+          reader.onload = function (e) { el("importText").value = String(e.target.result || ""); };
           reader.readAsText(file);
         });
-        el("btnImportJson").addEventListener("click", function () {
-          applyImportedJson(el("importText").value.trim());
-        });
+        el("btnImportJson").addEventListener("click", function () { applyImportedJson(el("importText").value.trim()); });
         el("btnResetProgress").addEventListener("click", function () {
           state.progress = {};
           safeSetStorage(STORAGE_KEY, state.progress);
@@ -1485,63 +2129,36 @@
           showToast("Lernstand zurückgesetzt.");
         });
 
-        // Close modals on backdrop click
-        el("searchModal").addEventListener("click", function (ev) {
-          if (ev.target === el("searchModal")) el("searchModal").classList.add("hidden");
-        });
-        el("dataModal").addEventListener("click", function (ev) {
-          if (ev.target === el("dataModal")) el("dataModal").classList.add("hidden");
-        });
+        el("searchModal").addEventListener("click", function (ev) { if (ev.target === el("searchModal")) el("searchModal").classList.add("hidden"); });
+        el("dataModal").addEventListener("click", function (ev) { if (ev.target === el("dataModal")) el("dataModal").classList.add("hidden"); });
 
-        // Keyboard shortcuts
         document.addEventListener("keydown", function (ev) {
           var inInput = ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA" || ev.target.tagName === "SELECT");
           if (inInput) return;
           if (!el("searchModal").classList.contains("hidden") || !el("dataModal").classList.contains("hidden")) {
-            if (ev.key === "Escape") {
-              el("searchModal").classList.add("hidden");
-              el("dataModal").classList.add("hidden");
-            }
+            if (ev.key === "Escape") { el("searchModal").classList.add("hidden"); el("dataModal").classList.add("hidden"); }
             return;
           }
           if (el("studyView").classList.contains("hidden")) return;
-
-          if (ev.code === "Space") {
-            ev.preventDefault();
-            setFlipped(!state.isFlipped);
-          } else if (ev.key === "ArrowRight") {
-            if (state.currentIndex < state.deck.length - 1) {
-              state.currentIndex++;
-              renderCurrentCard();
-            }
-          } else if (ev.key === "ArrowLeft") {
-            if (state.currentIndex > 0) {
-              state.currentIndex--;
-              renderCurrentCard();
-            }
-          } else if (state.isFlipped && ev.key === "1") {
-            rateCurrentCard("again");
-          } else if (state.isFlipped && ev.key === "2") {
-            rateCurrentCard("unsure");
-          } else if (state.isFlipped && ev.key === "3") {
-            rateCurrentCard("known");
-          }
+          if (ev.code === "Space") { ev.preventDefault(); setFlipped(!state.isFlipped); }
+          else if (ev.key === "ArrowRight") { if (state.currentIndex < state.deck.length - 1) { state.currentIndex++; renderCurrentCard(); } }
+          else if (ev.key === "ArrowLeft") { if (state.currentIndex > 0) { state.currentIndex--; renderCurrentCard(); } }
+          else if (state.isFlipped && ev.key === "1") { rateCurrentCard("again"); }
+          else if (state.isFlipped && ev.key === "2") { rateCurrentCard("unsure"); }
+          else if (state.isFlipped && ev.key === "3") { rateCurrentCard("known"); }
         });
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
+      if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); }
+      else { init(); }
     })();
   </script>
   <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js");
-    });
-  }
-</script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
 </body>
 </html>
